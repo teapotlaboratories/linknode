@@ -1,0 +1,79 @@
+"""T86 (owner 2026-11-27): PCBWay fab + assembly files from hardware/kicad/linknode.kicad_pcb / .kicad_sch.
+Outputs in hardware/kicad/production/: gerbers/ (copper F/In1/In2/B, masks, pastes, silks, Edge.Cuts; Protel
+extensions; zones refilled on export), drill/ (Excellon PTH + NPTH, mm, Gerber X2 drill map), linknode_pos.csv
+(fitted parts only, both sides, mm), linknode_bom_pcbway.csv (PCBWay BOM template columns). Fitted = not DNP, not
+exclude-from-BOM, not board-only, not MH/TP/LOGO/J501 (same rules as docs/reports/cost/build.py).
+Manufacturer/MPN come from docs/reports/cost/cost.json (LCSC data, 2026-11-23); missing ones are reported."""
+import os, sys, csv, json, subprocess, collections, zipfile, xml.etree.ElementTree as ET
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+K = os.path.join(ROOT, 'hardware', 'kicad'); P = os.path.join(K, 'production'); BRD = os.path.join(K, 'linknode.kicad_pcb')
+SCH = os.path.join(K, 'linknode.kicad_sch'); G = os.path.join(P, 'gerbers'); D = os.path.join(P, 'drill')
+for d in (G, D): os.makedirs(d, exist_ok=True)
+def run(*a): r = subprocess.run(['kicad-cli', *a], capture_output=True, text=True); print(' '.join(a[:3]), '->', r.returncode); assert r.returncode == 0, r.stderr[-800:]
+LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
+# Gerbers from a temporary copy with no solder paste on DNP pads (R26, R27, R403): the stencil must not print on
+# pads nobody fills. The design file is not changed.
+import tempfile, shutil, pcbnew as _pn
+TMP = tempfile.mkdtemp(prefix='t86'); TB = os.path.join(TMP, 'linknode.kicad_pcb')
+for f_ in os.listdir(K):
+    if f_.startswith('linknode.kicad_') or f_ in ('fp-lib-table', 'sym-lib-table'): shutil.copy(os.path.join(K, f_), TMP)
+_b = _pn.LoadBoard(TB); dnp = []
+for _f in _b.GetFootprints():
+    if not _f.IsDNP(): continue
+    dnp.append(_f.GetReference())
+    for _p in _f.Pads():
+        ls = _p.GetLayerSet(); ls.removeLayer(_pn.F_Paste); ls.removeLayer(_pn.B_Paste); _p.SetLayerSet(ls)
+_pn.ZONE_FILLER(_b).Fill(_b.Zones()); _b.Save(TB); print('no paste on DNP pads:', dnp)
+run('pcb', 'export', 'gerbers', '--layers', LAYERS, '--subtract-soldermask', '-o', G + '/', TB)
+shutil.rmtree(TMP)
+run('pcb', 'export', 'drill', '--format', 'excellon', '--excellon-units', 'mm', '--excellon-separate-th', '--generate-map', '--map-format', 'gerberx2', '-o', D + '/', BRD)
+pos_all = os.path.join(P, '_pos_all.csv')
+run('pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--side', 'both', '--exclude-dnp', '-o', pos_all, BRD)
+xmlp = os.path.join(P, '_netlist.xml'); run('sch', 'export', 'netlist', '--format', 'kicadxml', '-o', xmlp, SCH)
+import pcbnew
+b = pcbnew.LoadBoard(BRD); fit = {}
+for f in b.GetFootprints():
+    a = f.GetAttributes(); r = f.GetReference()
+    if f.IsDNP() or a & pcbnew.FP_EXCLUDE_FROM_BOM or a & pcbnew.FP_BOARD_ONLY or r.startswith(('MH', 'TP', 'LOGO')) or r == 'J501': continue
+    fit[r] = dict(side='bottom' if f.IsFlipped() else 'top', tht=bool(a & pcbnew.FP_THROUGH_HOLE), fp=f.GetFPIDAsString().split(':')[-1])
+rows = list(csv.DictReader(open(pos_all)))
+with open(os.path.join(P, 'linknode_pos.csv'), 'w', newline='') as fo:
+    w = csv.writer(fo); w.writerow(['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Rotation', 'Layer', 'Value', 'Package'])
+    n = 0
+    for r in rows:
+        if r['Ref'] not in fit: continue
+        w.writerow([r['Ref'], r['PosX'], r['PosY'], r['Rot'], 'Top' if r['Side'] == 'top' else 'Bottom', r['Val'], r['Package']]); n += 1
+os.remove(pos_all)
+OVERRIDE = {'C11092': {'brand': 'JUSHUO', 'mpn': 'AFC07-S24ECC-00'}}   # FPC A/B (T55; requirement H-17): newer than cost.json
+cost = {x['lcsc']: x for x in json.load(open(os.path.join(ROOT, 'docs', 'reports', 'cost', 'cost.json')))['bom_lines'] if x.get('lcsc')}
+hal = [x for x in json.load(open(os.path.join(ROOT, 'docs', 'reports', 'cost', 'cost.json')))['bom_lines'] if 'HT-HC01' in x['value']]
+cost.update(OVERRIDE)
+root = ET.parse(xmlp).getroot(); groups = collections.OrderedDict(); missing = []
+for c in root.iter('comp'):
+    ref = c.get('ref')
+    if ref not in fit: continue
+    fl = {f.get('name'): (f.text or '') for f in c.iter('field')}
+    val = c.findtext('value') or ''; lc = fl.get('LCSC', '').strip()
+    key = lc or (val + '|' + fit[ref]['fp'])
+    g = groups.setdefault(key, dict(refs=[], val=val, fp=fit[ref]['fp'], lcsc=lc, tht=fit[ref]['tht'], sides=set()))
+    g['refs'].append(ref); g['sides'].add(fit[ref]['side'])
+os.remove(xmlp)
+natural = lambda r: (''.join(ch for ch in r if ch.isalpha()), int(''.join(ch for ch in r if ch.isdigit()) or 0))
+with open(os.path.join(P, 'linknode_bom_pcbway.csv'), 'w', newline='') as fo:
+    w = csv.writer(fo)
+    w.writerow(['Item #', 'Designator', 'Qty', 'Manufacturer', 'Mfg Part #', 'Description / Value', 'Package / Footprint', 'Type', 'LCSC Part #', 'Notes'])
+    for i, (k, g) in enumerate(sorted(groups.items(), key=lambda kv: natural(sorted(kv[1]['refs'], key=natural)[0])), 1):
+        c = cost.get(g['lcsc']); note = ''
+        if g['lcsc'] and c: man, mpn = c.get('brand', ''), c.get('mpn', '')
+        elif 'HT-HC01' in g['val']: man, mpn = 'Heltec', 'HT-HC01 V2 (902-928 MHz)'; note = 'Not stocked by LCSC: consigned by the customer (heltec.org). Please confirm receipt before assembly.'
+        else: man, mpn = '', ''; missing.append((g['refs'], g['val'], g['lcsc']))
+        if g['sides'] == {'bottom'}: note = (note + ' ' if note else '') + 'Bottom side.'
+        elif len(g['sides']) > 1: note = (note + ' ' if note else '') + 'Both sides.'
+        w.writerow([i, ','.join(sorted(g['refs'], key=natural)), len(g['refs']), man, mpn, g['val'], g['fp'], 'THT' if g['tht'] else 'SMD', g['lcsc'], note])
+print('placements', n, 'fitted', len(fit), 'bom lines', len(groups), 'qty', sum(len(g['refs']) for g in groups.values()))
+print('missing mfr/MPN:', missing)
+z = os.path.join(P, 'linknode_gerbers_drill.zip')
+with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
+    for d in (G, D):
+        for f in sorted(os.listdir(d)): zf.write(os.path.join(d, f), f)
+print('zip', z, len(zipfile.ZipFile(z).namelist()), 'files')
