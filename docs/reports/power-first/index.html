@@ -1,0 +1,1265 @@
+<title>LinkNode Power-First Layout</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f4f6f3; --paper:#ffffff; --fg:#17201b; --muted:#56635b; --line:#d5ddd6;
+  --copper:#8a4a17; --copper-soft:#f6e9dc; --ok:#1d6a46; --ok-soft:#e3efe7; --warn:#7a4600; --warn-soft:#fbeed6;
+  --note:#3d5a8a; --note-soft:#e5ebf5; --sheet:#ffffff;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101614; --paper:#17201c; --fg:#e4ebe6; --muted:#9aa89f; --line:#2b3732;
+  --copper:#e09a5c; --copper-soft:#3a2a1c; --ok:#5fc08c; --ok-soft:#1c3328; --warn:#e8b25a; --warn-soft:#3a2c14;
+  --note:#9bb6e6; --note-soft:#1d2738; --sheet:#f7f7f2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101614; --paper:#17201c; --fg:#e4ebe6; --muted:#9aa89f; --line:#2b3732;
+  --copper:#e09a5c; --copper-soft:#3a2a1c; --ok:#5fc08c; --ok-soft:#1c3328; --warn:#e8b25a; --warn-soft:#3a2c14;
+  --note:#9bb6e6; --note-soft:#1d2738; --sheet:#f7f7f2; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15.5px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem;display:grid;gap:2.4rem}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{padding-block:2rem 1.5rem;gap:.6rem}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+h1{font-family:var(--f-display);font-size:clamp(1.9rem,4.6vw,2.5rem);line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-family:var(--f-display);font-size:1.35rem;margin:0;text-wrap:balance}
+p{margin:0} .lede{color:var(--muted);font-size:1.03rem;max-width:68ch}
+code{font-family:var(--f-mono);font-size:.86em}
+section{display:grid;gap:1rem;min-width:0}
+.num{font-family:var(--f-mono);font-size:.78rem;color:var(--copper)}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.72rem;border-radius:4px;padding:.2rem .6rem;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.wait{background:var(--warn-soft);color:var(--warn)}
+.tablewrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:620px}
+th,td{padding:.55rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--f-mono);font-weight:500;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.good{color:var(--ok);font-weight:600}
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.6rem;display:grid;gap:.45rem;min-width:0}
+figure img{display:block;width:100%;height:auto;border-radius:3px;background:var(--sheet)}
+figcaption{font-size:.84rem;color:var(--muted)} figcaption b{color:var(--fg)}
+.tldr{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:.8rem 1rem;display:grid;gap:.35rem}
+.tldr b{font-family:var(--f-display)}
+ul.tight{margin:0;padding-left:1.1rem;display:grid;gap:.25rem}
+.ask{border:1px dashed var(--warn);background:var(--warn-soft);border-radius:6px;padding:.8rem 1rem;display:grid;gap:.35rem}
+.ask b{color:var(--warn)}
+section.current{border:2px solid var(--copper);border-radius:10px;padding:1rem;background:color-mix(in srgb,var(--copper-soft) 40%,transparent)}
+section{scroll-margin-top:1rem}
+.status{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.86rem;color:var(--muted);align-items:center}
+section.approved{border:1px solid var(--line);border-radius:10px;padding:1rem;background:var(--paper)}
+.done{color:var(--ok)} .status a{color:var(--fg)}
+figure img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 35%,#000 65%);display:grid;grid-template-rows:auto 1fr auto}
+.lb[hidden]{display:none!important}
+.lb-bar{display:flex;gap:.4rem;align-items:center;justify-content:flex-end;padding:calc(.5rem + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) .5rem max(12px,env(safe-area-inset-left,0px))}
+.lb-bar button{font-family:var(--f-mono);font-size:.9rem;min-width:2.4rem;height:2.2rem;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--fg);cursor:pointer}
+.lb-bar .z{font-family:var(--f-mono);font-size:.8rem;color:#fff;margin-right:auto;opacity:.85}
+.lb-stage{position:relative;overflow:hidden;touch-action:none;cursor:grab}
+.lb-stage.drag{cursor:grabbing}
+.lb-stage img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;background:var(--sheet);user-select:none;-webkit-user-drag:none;border-radius:2px}
+.lb-cap{color:#fff;font-size:.86rem;padding:.5rem max(12px,env(safe-area-inset-right,0px)) calc(.6rem + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));max-height:22vh;overflow:auto}
+.lb-cap code{color:#fff}
+.lb-bar .n{font-family:var(--f-mono);font-size:.8rem;color:#fff;opacity:.85;margin-right:.9rem}
+.lb-nav{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(16,22,20,.34);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:.72;transition:opacity .15s,background-color .15s}
+.lb-nav:hover,.lb-nav:focus-visible{opacity:1;background:rgba(16,22,20,.6)}
+.lb-nav:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lb-nav[disabled]{opacity:.16;cursor:default}
+.lb-nav svg{width:1.4rem;height:1.4rem}
+.lb-nav.prev{left:max(12px,env(safe-area-inset-left,0px))}
+.lb-nav.next{right:max(12px,env(safe-area-inset-right,0px))}
+
+/* laptop and wider: figure grid, height-capped plots, readable text width, sticky section list */
+.figs{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:start;min-width:0}
+figure img{max-height:min(78vh,60rem);object-fit:contain}
+section>:not(.figs):not(.tablewrap):not(figure){max-width:92ch}
+.toc{display:none}
+@media (min-width:1180px){
+  body{padding-left:17rem}
+  main.wrap{padding-top:1.6rem}
+  .wrap{max-width:1320px}
+  header .status{display:none}
+  .toc{display:block;box-sizing:border-box;position:fixed;z-index:20;top:0;bottom:0;left:0;width:17rem;overflow-y:auto;background:var(--paper);border-right:1px solid var(--line);
+    padding:calc(1.2rem + env(safe-area-inset-top,0px)) .9rem calc(1.2rem + env(safe-area-inset-bottom,0px)) max(.9rem,env(safe-area-inset-left,0px))}
+  .toc-h{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin:0 0 .6rem .5rem}
+  .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+  .toc a{display:grid;gap:.15rem;padding:.4rem .5rem;border-radius:6px;color:var(--fg);text-decoration:none;font-size:.86rem;line-height:1.3;border-left:3px solid transparent}
+  .toc a:hover{background:var(--bg)}
+  .toc a.on{background:var(--bg);border-left-color:var(--copper);font-weight:600}
+  .toc .pill{justify-self:start;font-size:.72rem;padding:.05rem .45rem}
+  .lb{z-index:60}
+}
+@media (min-width:1600px){.figs{grid-template-columns:repeat(auto-fit,minmax(26rem,1fr))}}
+</style>
+
+<nav class="toc" aria-label="Sections"><div class="toc-h">Sections</div><ol>
+<li><a href="#brief"><span class="t">Brief</span><span class="pill ok">✓ decided</span></a></li>
+<li><a href="#baseline"><span class="t">Baseline today</span><span class="pill ok">✓ measured</span></a></li>
+<li><a href="#p1"><span class="t">Concept P1</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#v1"><span class="t">Placement v1 + A/B</span><span class="pill ok">✓ done</span></a></li>
+<li><a href="#a"><span class="t">Option A · power routed</span><span class="pill">set aside</span></a></li>
+<li><a href="#b"><span class="t">Option B · power routed</span><span class="pill ok">✓ chosen</span></a></li>
+<li><a href="#b2"><span class="t">B · widths + edge rule</span><span class="pill ok">✓ decided</span></a></li>
+<li><a href="#q"><span class="t">B · Q1/Q2 re-placed</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t91"><span class="t">B · track angles</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t92a"><span class="t">B · signals 4a</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t93"><span class="t">B · enable pins + silk rule</span><span class="pill ok">✓ applied</span></a></li>
+<li><a href="#t92b"><span class="t">B · signals 4b USB</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t92c"><span class="t">B · signals 4c microSD</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t92d"><span class="t">B · signals 4d audio</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t96"><span class="t">B · SDIO GND reference</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t97"><span class="t">B · wasted copper / U801 pocket</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t98"><span class="t">B · longest nets</span><span class="pill ok">info</span></a></li>
+<li><a href="#t99"><span class="t">B · group lines + labels</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t100"><span class="t">B · Indonesia map, bottom</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t101"><span class="t">B · SDIO strip notch filled</span><span class="pill ok">✓ approved</span></a></li>
+<li><a href="#t102"><span class="t">B · PCBWay quote</span><span class="pill ok">info</span></a></li>
+<li><a href="#t103"><span class="t">B · Cost-down options</span><span class="pill ok">info</span></a></li>
+<li><a href="#t104"><span class="t">B · RV1106 power modes</span><span class="pill ok">info</span></a></li>
+<li><a href="#t105"><span class="t">B · radio wake lines on GPIO0</span><span class="pill ok">✓ approved</span></a></li>
+</ol></nav>
+<header><div class="wrap">
+  <div class="eyebrow">LinkNode Rev 1 · power-first re-layout · branch power-first · 2026-12-01</div>
+  <h1>LinkNode: power-first layout</h1>
+  <p class="lede">Starting the placement again with one priority: the shortest possible power paths, without hurting signal integrity. Each step is reviewed here before the next. The routed board on <code>section-4a</code> stays untouched as the baseline.</p>
+  <div class="status"><a href="#brief">Brief</a> <span class="pill ok">✓ decided</span> <a href="#baseline">Baseline today</a> <span class="pill ok">✓ measured</span> <a href="#p1">Concept P1</a> <span class="pill ok">✓ approved</span> <a href="#v1">Placement v1 + A/B</a> <span class="pill ok">✓ done</span> <a href="#a">Option A · power routed</a> <span class="pill">set aside</span> <a href="#b">Option B · power routed</a> <span class="pill ok">✓ chosen</span> <a href="#b2">B · widths + edge rule</a> <span class="pill ok">✓ decided</span> <a href="#q">B · Q1/Q2 re-placed</a> <span class="pill ok">✓ approved</span> <a href="#t91">B · track angles</a> <span class="pill ok">✓ approved</span> <a href="#t92a">B · signals 4a</a> <span class="pill ok">✓ approved</span> <a href="#t93">B · enable pins + silk rule</a> <span class="pill ok">✓ applied</span> <a href="#t92b">B · signals 4b USB</a> <span class="pill ok">✓ approved</span> <a href="#t92c">B · signals 4c microSD</a> <span class="pill ok">✓ approved</span> <a href="#t92d">B · signals 4d audio</a> <span class="pill ok">✓ approved</span> <a href="#t96">B · SDIO GND reference</a> <span class="pill ok">✓ approved</span> <a href="#t97">B · wasted copper / U801 pocket</a> <span class="pill ok">✓ approved</span> <a href="#t98">B · longest nets</a> <span class="pill ok">info</span> <a href="#t99">B · group lines + labels</a> <span class="pill ok">✓ approved</span> <a href="#t100">B · Indonesia map, bottom</a> <span class="pill ok">✓ approved</span> <a href="#t101">B · SDIO strip notch filled</a> <span class="pill ok">✓ approved</span> <a href="#t102">B · PCBWay quote</a> <span class="pill ok">info</span> <a href="#t103">B · Cost-down options</a> <span class="pill ok">info</span> <a href="#t104">B · RV1106 power modes</a> <span class="pill ok">info</span> <a href="#t105">B · radio wake lines on GPIO0</a> <span class="pill ok">✓ approved</span></div>
+</div></header>
+<main class="wrap">
+
+<section id="brief" class="approved">
+  <span class="num">Brief · your decisions (2026-12-01)</span>
+  <h2>What may change, and what the layout is built around</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Topic</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td>What is fixed</td><td>Nothing: board size and shape, mounting holes and every connector may move. Concept P1 keeps 78 × 62 mm and the four M3 holes because everything fits.</td></tr>
+      <tr><td>Stack-up</td><td>PCBWay’s cheapest standard 4-layer build, no impedance control: 7628 prepreg 0.1855 mm. Widths as T79: RF 0.28 mm, USB 0.21 / 0.127 mm, SD/SDIO 0.17 mm.</td></tr>
+      <tr><td>Power distribution</td><td>Each buck next to the part it feeds; the 5 V system bus is the In2 plane, so the long haul is plane, not track.</td></tr>
+      <tr><td>Where</td><td>Branch <code>power-first</code>, a copy of the board, and this report.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="baseline" class="approved">
+  <span class="num">Baseline · today’s routed board (8e1b17a)</span>
+  <h2>Today the regulators sit in one block in the north-west corner, so the rails cross the board</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Rail</th><th>From → main load</th><th>Copper today</th><th>Peak current</th></tr></thead>
+    <tbody>
+      <tr><td><code>VSYS</code></td><td>charger U2 → GPS LDOs U21/U22</td><td class=n>104–114 mm</td><td class=n>≈ 0.1 A</td></tr>
+      <tr><td><code>VCC3V3_C5</code></td><td>buck L10 → ESP32-C5</td><td class=n>106.5 mm</td><td class=n>313 mA</td></tr>
+      <tr><td><code>VCC_1V8</code></td><td>buck L7 → RV1106 1.8 V pins</td><td class=n>99–108 mm</td><td class=n>39 mA</td></tr>
+      <tr><td><code>VDD_FEM</code></td><td>switch Q7 → HaLow FEM</td><td class=n>57.0 mm</td><td class=n>400 mA</td></tr>
+      <tr><td><code>VCC_3V3</code></td><td>buck L8 → RV1106 (farthest pin)</td><td class=n>52.4 mm</td><td class=n>94 mA + SD card</td></tr>
+      <tr><td><code>VCC_DDR</code></td><td>buck L6 → RV1106 DDR pins</td><td class=n>45.8 mm</td><td class=n>243 mA</td></tr>
+      <tr><td><code>VCC3V3_HALOW</code></td><td>buck L11 → HaLow module</td><td class=n>23.5 mm</td><td class=n>62 mA</td></tr>
+      <tr><td><code>VDD_0V9</code></td><td>buck L5 → RV1106 core</td><td class=n>In2 island</td><td class=n>1.085 A</td></tr>
+    </tbody></table></div>
+  <p style="color:var(--muted)">Copper lengths: <code>scratch/t80/feeds.py</code> (T80). Peaks: <code>docs/power-budget.md</code> (Rockchip power report peaks; ESP32-C5 datasheet Table 6-9; HT-HC01 V2 Table 3.2.4.1).</p>
+  <div class="figs">
+  <figure><img src="img/baseline_power_longest.png" alt="Today's longest power runs" width="2284" height="1443" loading="lazy"><figcaption><b>Today</b>: the longest pad-to-pad run of the 12 longest power rails (T87).</figcaption></figure>
+  </div>
+</section>
+
+<section id="p1" class="approved">
+  <div><span class="pill ok">✓ approved (2026-12-01, “continue”)</span> <span class="num">Step 1 · floorplan concept P1</span></div>
+  <h2>Concept P1: power enters on the west edge, every buck sits against its load, 5 V crosses the board on In2</h2>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>West column, source side</b>: DC IN, battery and NTC on the west edge; charger, battery protection, hold-off and the 5 V boost stacked beside them. The boost output drops straight into the In2 plane.</li>
+    <li><b>Centre</b>: the RV1106 with its four bucks against it.
+      <ul class="tight">
+        <li>VDD_0V9, VCC_3V3 and VCC_1V8 on its west side, where the power column already is.</li>
+        <li>VCC_DDR below the south side, where all three DDR supply pins are.</li>
+        <li>VDD_0V9 keeps its In2 island under the chip.</li>
+      </ul></li>
+    <li><b>Radios with their own supplies</b>:
+      <ul class="tight">
+        <li>HaLow on the north edge, with its buck and FEM switch at the module’s VBAT / VFEM pins.</li>
+        <li>ESP32-C5 on the east edge, with its buck directly below its 3V3 pin.</li>
+      </ul></li>
+    <li><b>GPS in the north-west corner</b>: its LDOs take VSYS about 22 mm from the charger, as far as this board allows from the switchers and the HaLow PA.</li>
+    <li><b>I/O next to its pins</b>: USB-C beside the RV1106’s USB pins and the charger; microSD below the SD pins; HaLow SDIO goes north, C5 SPI south-east. The two FPCs stay on the bottom.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/p1_concept.png" alt="Concept P1 floorplan" width="1330" height="1100" loading="lazy"><figcaption><b>Concept P1</b>, top view, blocks to scale from today’s part areas. Arrows: rail from source to load with the estimated length. Blue = SoC rails, green = radio rails, red = VSYS, orange = 5 V (In2 plane).</figcaption></figure>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Rail</th><th>Today</th><th>P1 estimate</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td><code>VCC3V3_C5</code></td><td class=n>106.5 mm</td><td class="n good">≈ 5 mm</td><td>buck below the C5’s 3V3 pin; 5 V from In2</td></tr>
+      <tr><td><code>VSYS</code> → GPS</td><td class=n>104–114 mm</td><td class="n good">≈ 22 mm</td><td>GPS beside the source column</td></tr>
+      <tr><td><code>VCC_1V8</code></td><td class=n>99–108 mm</td><td class="n good">≈ 4–15 mm</td><td>buck at the west side; the S/E pins by a short In2 or bottom link</td></tr>
+      <tr><td><code>VDD_FEM</code></td><td class=n>57.0 mm</td><td class="n good">≈ 4 mm</td><td>FEM switch at the module; 5 V from In2</td></tr>
+      <tr><td><code>VCC_3V3</code></td><td class=n>52.4 mm</td><td class="n good">≈ 6–20 mm</td><td>buck at the north-west corner of the chip; SD socket and FPCs within 20 mm</td></tr>
+      <tr><td><code>VCC_DDR</code></td><td class=n>45.8 mm</td><td class="n good">≈ 3 mm</td><td>buck under the DDR pins</td></tr>
+      <tr><td><code>VCC3V3_HALOW</code></td><td class=n>23.5 mm</td><td class="n good">≈ 4 mm</td><td>buck at the module</td></tr>
+      <tr><td><code>VDD_0V9</code></td><td>In2 island</td><td>In2 island, buck ≈ 5 mm from it</td><td>unchanged principle</td></tr>
+    </tbody></table></div>
+  <h2>Signal-integrity checks the concept must still pass</h2>
+  <ul class="tight">
+    <li><b>Switchers vs sensitive parts</b>: buck inductors ≥ 5 mm from the HaLow module (as today), away from Y501/Y502 (HDG p.41 item 11) and from the GPS; the GPS has only LDOs next to it.</li>
+    <li><b>RV1106 escape channels</b>: the bucks take the west side, so the buses use the other three. SDIO goes north to the HaLow, the SD bus south to the socket, the C5 SPI south-east, and the expansion east to the FPCs. USB leaves south-west to the USB-C.</li>
+    <li><b>Reference planes</b>: In1 stays solid GND; In2 holds the 5 V plane, the VDD_0V9 island and GND reference zones under the bottom-layer SD/SDIO buses (as approved in T56/T59).</li>
+    <li><b>Antennas</b>: HaLow U.FL at the north edge, GPS U.FL at the north-west corner, C5 U.FL on the east edge, so all three are apart. The HaLow low-pass filter stays at the module pin.</li>
+    <li><b>Charger hot loops</b>: kept as TI Fig 8-21 / Fig 11-1 tiles; only their position changes.</li>
+  </ul>
+  
+</section>
+
+
+<section id="v1" class="approved">
+  <div><span class="pill wait">◷ for review</span> <span class="num">Step 2 · placement v1 on a copy · all routing removed</span></div>
+  <h2>Placement v1 shortens the radio supplies; the RV1106 rails need a bigger re-pack</h2>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>All tracks and vias removed</b> (2605 items), and the zones that followed old routes (SD/SDIO GND references, VCC_1V8 island). Planes, pours, the VDD_0V9 island and the crystal keep-outs stay. DRC: library warnings and 2 plane islands (no vias yet) only; parity 0.</li>
+    <li><b>Moved</b>:
+      <ul class="tight">
+        <li>C5 buck under the C5 (straight line to its 3V3 pin 74 → 10 mm).</li>
+        <li>FEM switch Q7 between the HaLow module and the board edge, next to VDD_FEM pin 32 (23 → 7 mm); Q8, C121 and TP22 east of the HaLow antenna connector.</li>
+        <li>Three board labels clear of the new parts.</li>
+      </ul></li>
+    <li><b>Kept</b>:
+      <ul class="tight">
+        <li>The HaLow buck: it already sits at the module’s VBAT pin 19 on the west edge (10 mm).</li>
+        <li>The GPS on the east: the west half has no room for it next to the power column (P1 needs about 2100 mm² there, about 2050 is free), and its VSYS feed carries about 30 mA (a few mV drop).</li>
+      </ul></li>
+    <li><b>The RV1106 rails do not shrink in v1</b>: their bucks are still 31–41 mm away in a straight line. The only free space near the chip is south of it, and a trial swap there collides:
+      <ul class="tight">
+        <li>The SoC bucks would land on the 24 MHz crystal Y501 (HDG p.41 item 11: keep switchers away from crystals).</li>
+        <li>The microSD socket moved to the north-west top edge would land on the battery connectors J3/J4 and push the HaLow buck off its pin.</li>
+      </ul></li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/v1_kicad.png" alt="Placement v1" width="4681" height="4107" loading="lazy"><figcaption><b>Placement v1</b>, KiCad plot of the copy (no routing yet), with notes.</figcaption></figure>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Rail</th><th>From → to</th><th>Straight line today</th><th>v1</th></tr></thead>
+    <tbody>
+      <tr><td><code>VCC3V3_C5</code></td><td>L10 → U801 pin 2</td><td class=n>74.2 mm</td><td class="n good">9.8 mm</td></tr>
+      <tr><td><code>VDD_FEM</code></td><td>Q7 → U701 pin 32</td><td class=n>22.7 mm</td><td class="n good">6.8 mm</td></tr>
+      <tr><td><code>VCC3V3_HALOW</code></td><td>L11 → U701 pins 19 / 25</td><td class=n>9.9 / 18.2 mm</td><td class=n>same</td></tr>
+      <tr><td><code>VCC_DDR</code></td><td>L6 → U100 pin 50</td><td class=n>31.4 mm</td><td class=n>same</td></tr>
+      <tr><td><code>VCC_1V8</code></td><td>L7 → U100 pins 31 / 70</td><td class=n>31.7 / 40.5 mm</td><td class=n>same (routing will cut today’s 99–108 mm loop)</td></tr>
+      <tr><td><code>VCC_3V3</code></td><td>L8 → U100 pin 61</td><td class=n>37.0 mm</td><td class=n>same</td></tr>
+      <tr><td><code>VDD_0V9</code></td><td>L5 → U100 pin 67</td><td class=n>30.8 mm</td><td class=n>same (In2 island carries it)</td></tr>
+      <tr><td><code>VSYS</code></td><td>U2 → GPS LDOs</td><td class=n>47–51 mm</td><td class=n>same</td></tr>
+    </tbody></table></div>
+  <div class="figs">
+  <figure><img src="img/plan2.png" alt="Trial swap" width="1211" height="967" loading="lazy"><figcaption><b>Trial swap</b> (orange): SoC buck grid under the RV1106, microSD socket on the north-west top edge, HaLow buck moved down. Collisions: SoC grid with crystal Y501 and the FPC B audio capacitors; microSD with J3/J4 and the HaLow buck.</figcaption></figure>
+  </div>
+  <div class="ask"><b>Your call:</b>
+    <ul class="tight">
+      <li><b>A. Keep v1 and route power next.</b> Radio supplies short; SoC rails routed directly (about 30–45 mm each, no more 100 mm loops).</li>
+      <li><b>B. Full re-pack for v2.</b> Re-arrange the whole west column (battery connectors, hold-off, charger, DC input, boost) and move the microSD slot to another edge, so the SoC bucks can sit at the chip (target ≤ 10 mm). Bigger change, new connector positions for the enclosure, more review rounds.</li>
+    </ul></div>
+</section>
+
+<section id="a" class="approved">
+  <div><span class="pill ok">✓ shown</span> <span class="num">Step 3 · option A · power routed on placement v1</span></div>
+  <h2>Option A, power routed: the radio supplies are short, the long 1.8 V loop is gone, and the RV1106 rails stay about 45 mm</h2>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>Converter tiles kept as approved</b>: each buck, the boost, the charger, battery, hold-off, DC and USB inputs got their own internal copper back (switch nodes, feedback, hot loops per TI). Same for the RV1106’s power fan-out and decoupling ring, the VDD_0V9 and VCC_1V8 In2 islands, and the radios’ local decoupling. Old long runs were left out.</li>
+    <li><b>Feeds routed by my router, one net at a time</b>: no top copper under the HaLow, C5 and GPS modules. A net was kept only if DRC showed no new clearance, short or crossing; VBAT, VBUS and VSYS came back from today’s board (those cells did not move). 5 V and GND pads tap into the planes with vias.</li>
+    <li><b>Checks</b>: DRC only the library warnings plus dangling ends of the not-yet-routed signals; parity 0. One power link left open: RV1106 pin 28 (VCC_3V3), which belongs with the signal escapes.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/a_rails.png" alt="Option A power rails" width="1993" height="1248" loading="lazy"><figcaption><b>Every power rail on option A</b>, coloured by net (solid top, dashed bottom, dotted In2), with each rail’s track length.</figcaption></figure>
+  </div>
+  <ul class="tight">
+    <li><b>ESP32-C5 3.3 V</b>: buck → module 106.5 → <b>16.1 mm</b>; rail total 136 → 51 mm.</li>
+    <li><b>HaLow FEM 5 V</b>: switch → FEM pin 57.0 → <b>8.3 mm</b>; rail total 61.5 → 21.7 mm.</li>
+    <li><b>RV1106 1.8 V</b>: the 99 mm loop is gone; the buck reaches the pins through the In2 VCC_1V8 island, longest pad-to-pad run 135.8 → <b>46.5 mm</b>.</li>
+    <li><b>HaLow 3.3 V</b>: 10.7 / 23.5 mm (unchanged, the buck already sits at pin 19).</li>
+    <li><b>RV1106 DDR / 3.3 V</b>: 43.0 / 50.9 mm (about as today: the bucks did not move).</li>
+    <li><b>VSYS to the GPS</b>: 114 mm (unchanged, about 30 mA).</li>
+  </ul>
+  <div class="figs">
+  <figure><img src="img/a_kicad.png" alt="Option A KiCad plot" width="4681" height="4033" loading="lazy"><figcaption><b>Whole board, KiCad plot</b> of option A (power only; signals not routed yet).</figcaption></figure>
+  <figure><img src="img/a_in2.png" alt="Option A In2" width="2232" height="1248" loading="lazy"><figcaption><b>In2 by net</b>: 5 V plane, VDD_0V9 and VCC_1V8 islands. The SD/SDIO GND reference zones come back with the signal routing.</figcaption></figure>
+  <figure><img src="img/a_inner.png" alt="Option A inner layers" width="6392" height="2708" loading="lazy"><figcaption><b>Inner layers</b>: In1 solid GND with the top tracks over it, In2 with the bottom tracks over it.</figcaption></figure>
+  <figure><img src="img/a_kicad_inner.png" alt="Option A KiCad inner" width="4810" height="2063" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b>.</figcaption></figure>
+  <figure><img src="img/a_3d_top.jpg" alt="3D top" width="3252" height="2613" loading="lazy"><figcaption><b>3D, top.</b></figcaption></figure>
+  <figure><img src="img/a_3d_bottom.jpg" alt="3D bottom" width="3252" height="2613" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR: options compared</b><ul class="tight">
+    <li><b>A (shown above)</b>: radio supplies short (C5 16 mm, FEM 8 mm), the 1.8 V loop gone; RV1106 DDR / 3.3 V stay about 45–50 mm. Connectors and enclosure unchanged. Next: route the signals on this placement.</li>
+    <li><b>B (full re-pack)</b>: everything in A, plus the RV1106 bucks at the chip (target ≤ 10 mm). Costs a west-column re-pack, a new microSD edge, new connector positions, and redoing this power step.</li>
+    <li><b>My pick: A</b>, unless the DDR / 3.3 V feeds matter to you more than the connector positions.</li>
+  </ul></div>
+</section>
+
+<section id="b" class="approved">
+  <div><span class="pill ok">✓ shown</span> <span class="num">Step 3 · option B · SoC bucks under the RV1106, board 78 × 72 mm</span></div>
+  <h2>Option B, power routed: the four SoC bucks sit under the RV1106 and every RV1106 feed is now 8–16 mm; the board is 10 mm taller</h2>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>Board 78 × 72 mm</b>: grown 10 mm on the south edge. microSD, USB-C, DC IN, PWR, FPC B and the two lower holes moved down with it.</li>
+    <li><b>Buck grid under the chip</b>: top row 0.9 V and DDR (the two heaviest rails: 1085 mA and 243 mA peak), each turned 180° so its output faces the chip; bottom row 1.8 V and 3.3 V. Every tile kept its own approved copper (hot loop, switch node, feedback).</li>
+    <li><b>VDD_0V9 In2 island</b> cut back from y 143.2 to 140.8 mm, so the top-row bucks’ 5 V vias sit on the 5 V plane again. Corners filleted 1 mm; corner check 0.</li>
+    <li><b>RV1106 feeds</b>: DDR 0.4 mm, 3.3 V 0.2 mm, 1.8 V 0.15 mm (peaks 94 mA and 39 mA, <code>docs/power-budget.md</code>). 0.9 V and 1.8 V reach the pins through their In2 islands.</li>
+    <li><b>VSYS to the GPS</b> goes round the north of the RV1106 and crosses the HaLow SDIO corridor on the <b>top</b> layer, so the bottom-layer SDIO bus keeps its In2 reference. A first route that ran under the RV1106 body (inside its courtyard) was removed; it was DRC-clean but not acceptable.</li>
+    <li><b>USB input</b>: 0.5 mm VBUS trunk from the USB-C to the input FET; the USBLC6 VBUS pin leaves on a 0.3 mm stub, 0.6 mm clear of D+/D−.</li>
+    <li><b>Checks</b>: DRC only the library warnings and dangling ends of signal nets not routed yet; parity 0; no power net open; 45° check 0. No power track runs under a part it doesn’t connect to, apart from three small courtyard-edge clips (C622, R604, TP15) with full copper clearance.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/b_rails.png" alt="Option B power rails" width="1809" height="1263" loading="lazy"><figcaption><b>Every power rail on option B</b>, coloured by net (solid top, dashed bottom, dotted In2), with each rail’s track length.</figcaption></figure>
+  <figure><img src="img/b_core.png" alt="Option B buck grid" width="1924" height="2780" loading="lazy"><figcaption><b>Buck grid under the RV1106</b>, KiCad plot: 0.9 V (1) and DDR (2) face the chip, 1.8 V (3) and 3.3 V (4) behind them.</figcaption></figure>
+  </div>
+  <ul class="tight">
+    <li><b>RV1106 DDR 1.35 V</b>: 43.0 → <b>15.7 mm</b> of copper (12.7 mm to the nearest pin).</li>
+    <li><b>RV1106 3.3 V</b>: buck → nearest pin 50.9 → <b>15.4 mm</b>. The far west pins stay about 50 mm round the chip on both options (under 0.1 A, a few mV).</li>
+    <li><b>RV1106 0.9 V</b> (through the In2 island): buck 28 → <b>8 mm</b> from the chip pins.</li>
+    <li><b>RV1106 1.8 V</b> (through the In2 island): buck 38 → <b>13 mm</b> from the chip pins.</li>
+    <li><b>C5 3.3 V</b>: 16.1 → <b>12.0 mm</b>. <b>HaLow FEM 5 V</b>: 8.3 mm on both.</li>
+    <li><b>VSYS to the GPS LDO</b>: 103.7 → <b>65.9 mm</b> (about 30 mA).</li>
+    <li><b>Worse on B</b>: VBUS from the USB-C to the input FET 2.8 → <b>14.8 mm</b>, because the USB-C moved 10 mm down (0.5 mm track, about 20 mV at 1.5 A; can be widened).</li>
+  </ul>
+  <div class="figs">
+  <figure><img src="img/b_kicad.png" alt="Option B KiCad plot" width="4681" height="4782" loading="lazy"><figcaption><b>Whole board, KiCad plot</b> of option B (power only; signals not routed yet).</figcaption></figure>
+  <figure><img src="img/b_in2.png" alt="Option B In2" width="2048" height="1263" loading="lazy"><figcaption><b>In2 by net</b>: 5 V plane, VDD_0V9 island (now ending above the buck grid) and VCC_1V8 island.</figcaption></figure>
+  <figure><img src="img/b_inner.png" alt="Option B inner layers" width="6312" height="3068" loading="lazy"><figcaption><b>Inner layers</b>: In1 solid GND with the top tracks over it, In2 with the bottom tracks over it.</figcaption></figure>
+  <figure><img src="img/b_kicad_inner.png" alt="Option B KiCad inner" width="4752" height="2334" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b>.</figcaption></figure>
+  <figure><img src="img/b_3d_top.jpg" alt="Option B 3D top" width="3252" height="3025" loading="lazy"><figcaption><b>3D, top.</b></figcaption></figure>
+  <figure><img src="img/b_3d_bottom.jpg" alt="Option B 3D bottom" width="3252" height="3025" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  <figure><img src="img/b_3d_core.jpg" alt="Option B 3D close-up" width="1318" height="1741" loading="lazy"><figcaption><b>3D close-up</b>: RV1106 with the buck grid below it.</figcaption></figure>
+  </div>
+  <ul class="tight">
+    <li><b>For the signal step</b>: the microSD bus now runs 10 mm further south, past the buck grid. It must keep clear of the four switch nodes, so route it round the grid’s west side, not between the tiles.</li>
+    <li>The “SD” silkscreen label was left at its old spot; it moves with the signal step.</li>
+  </ul>
+  <div class="tldr"><b>TL;DR · Question: option A or option B?</b><ul class="tight">
+    <li><b>A</b>: 78 × 62 mm, connectors where they are today. Radio feeds short (C5 16 mm, FEM 8 mm). RV1106 feeds stay long: DDR 43 mm, 3.3 V 51 mm, bucks 28–38 mm from the chip.</li>
+    <li><b>B</b>: 78 × 72 mm. RV1106 feeds 8–16 mm, C5 12 mm, FEM 8 mm, VSYS to the GPS 66 mm. VBUS to the input FET is longer (15 mm), and the microSD bus has a longer run past the bucks.</li>
+    <li><b>Cost</b>: both boards stay under 100 × 100 mm; B is 16 % more area. Check it on the PCBWay quote.</li>
+    <li><b>My pick: B</b>. The RV1106 rails carry the most current (0.9 V up to 1.1 A), and B puts their bucks at the chip. Pick A if the 78 × 62 mm size has to stay.</li>
+  </ul></div>
+</section>
+
+<section id="b2" class="approved">
+  <div><span class="pill ok">✓ decided (2026-12-01)</span> <span class="num">Step 3b · option B · trace widths and the edge rule, board 80 × 74 mm</span></div>
+  <h2>The power traces now carry their current, and only connectors sit within 2.5 mm of the edge; B grows to 80 × 74 mm</h2>
+  <div class="tldr"><b>Your question: were the traces sized properly?</b><ul class="tight">
+    <li><b>SoC and radio rails: yes.</b> 0.04–1.6 A each; every feed was already wider than it needs.</li>
+    <li><b>Input, charger and battery: no.</b> These carry 2–3.3 A. USB VBUS was 0.5 mm over 15 mm at 3 A, about 52 °C hotter than the board by IPC-2221. The Q1→Q2 FET link was 0.6 mm with one via at each end, BAT 0.45 mm, SYS 0.5–0.6 mm, and the DC input 1.0 mm (21 °C).</li>
+    <li><b>Now:</b> each main path is at the IPC-2221 width for a 10 °C rise wherever it fits: 3.3 A → 1.6 mm, 3 A → 1.4 mm, 2.1 A → 0.85 mm. Three short spots fall short, listed below.</li>
+  </ul></div>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>New rule H-18 (yours):</b> no part within 2.5 mm of the edge (courtyard to outline), except connectors, the microSD socket, the PWR button and the corner holes. Twelve parts were inside the band: the FEM switch on the top edge (Q7, C121, TP22, C120, R120), the hold-off parts on the left edge (U30, U31, C301, R302, R309, R311) and the ESP32-C5 at 2.45 mm.</li>
+    <li><b>No room to move them in:</b> the nearest legal spots were 2–12 mm away, inside other blocks. So the board grew 2 mm on the top and 2 mm on the left, to <b>80 × 74 mm</b>. The corner holes and J3 (battery) moved with the edges, and J4 (NTC) stays 1.5 mm in from the edge. The ESP32-C5 moved 0.1 mm inward.</li>
+    <li><b>Widened in place</b> with a clearance check on each step (0.2 mm to other nets, 0.5 mm to USB data). <b>C1</b> (100 nF on VBUS) moved 0.6 mm west, so VBUS now runs straight from the USB-C at 1.4 mm instead of zig-zagging through C1’s pad. The VBUS sense trace beside the Q1→Q2 link was thinned to 0.25 mm (it carries µA), which let the link widen, and each end got a second via.</li>
+    <li><b>New rule H-19 (accepted 2026-12-01):</b> size power paths by IPC-2221 for 10 °C at peak current, 1 oz copper, and allow about 1 A per 0.2 mm via.</li>
+    <li><b>Checks:</b> DRC unchanged (library warnings and unrouted-signal ends only), parity 0, no power net open, unconnected 201 (signals), 45° check 0, sharp zone corners 0, no new power copper under parts. Edge audit: only the exempt parts.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/b2_widths.png" alt="Power path widths before and after" width="1950" height="1590" loading="lazy"><figcaption><b>Main current paths by temperature rise</b>, before and after: green ≤ 10 °C, amber 10–20 °C, red above. The red dashes left at the charger IC are its 0.2 mm pins, which the chip fixes. The red link along the USB-C pin row carries about half the current (both VBUS pin pairs feed in), so it runs near 11 °C, not the 52 °C its colour shows.</figcaption></figure>
+  <figure><img src="img/b2_edges.png" alt="Edge band before and after" width="2100" height="1080" loading="lazy"><figcaption><b>The 2.5 mm edge band</b>: twelve parts inside it before, none after (blue = exempt connectors, microSD, PWR, holes).</figcaption></figure>
+  <figure><img src="img/b2_route.png" alt="Power input nets" width="4400" height="3743" loading="lazy"><figcaption><b>Input, charger and battery nets</b>, coloured by net, with names on the pads.</figcaption></figure>
+  <figure><img src="img/b2_power.png" alt="KiCad plot of the power input area" width="2164" height="3760" loading="lazy"><figcaption><b>KiCad plot of the area</b>: (1) VBUS 1.4 mm straight, (2) C1 moved, (3) Q1→Q2 0.75 mm with two vias at each end, (4) DC in 1.6 mm, (5) Q3→Q4 1.6 mm, (6) BAT 0.85 mm, (7) SYS 0.85 mm.</figcaption></figure>
+  </div>
+  <ul class="tight">
+    <li><b>Still short of 10 °C</b> (short runs, which spread heat into the pads, so they run cooler than the formula says):
+      <ul class="tight">
+        <li>Q1→Q2 bottom link: 0.75 mm × 4 mm at 3 A, about 27 °C. Fixing it means re-placing Q1/Q2 so their sources face each other on the top layer.</li>
+        <li>Q2/Q4 into the charger’s VBUS pins: 0.85 mm × 1.4 mm, 22–27 °C, hemmed in by the charger’s pin row.</li>
+        <li>VBUS at the USB-C pin row: 0.65 mm × 1.8 mm. It stays narrow so the ground pour still reaches the connector’s ground pin.</li>
+      </ul></li>
+    <li><b>Vias at layer changes</b>: Q3→Q4 3 × 0.3 mm each end; Q1→Q2 now 2 (0.3 + 0.2) each end; charger SW1/SW2 3 × 0.2 at the inductor, 2 × 0.2 at the chip; battery 2 × 0.3. There was no room for more at the chip end of SW1/SW2 or at PMID.</li>
+    <li>USB 3 A is a real case: firmware sets IINDPM to 3.0 A when CC shows a 3 A source (F-10).</li>
+  </ul>
+  <div class="figs">
+  <figure><img src="img/b2_kicad.png" alt="Whole board KiCad plot" width="4804" height="4845" loading="lazy"><figcaption><b>Whole board, KiCad plot</b>, 80 × 74 mm: the grown top and left edges, J3 moved, and the straight VBUS.</figcaption></figure>
+  <figure><img src="img/b2_inner.png" alt="Inner layers" width="6552" height="3188" loading="lazy"><figcaption><b>Inner layers</b>: In1 solid GND with the top tracks over it; In2 (5 V plane, 0.9 V and 1.8 V islands) with the bottom tracks over it. Both planes fill the new 2 mm strips.</figcaption></figure>
+  <figure><img src="img/b2_kicad_inner.png" alt="KiCad inner layers" width="4930" height="2423" loading="lazy"><figcaption><b>KiCad plot of In1 / In2.</b></figcaption></figure>
+  <figure><img src="img/b2_3d_top.jpg" width="3252" height="3011" alt="3D top" loading="lazy"><figcaption><b>3D, top.</b></figcaption></figure>
+  <figure><img src="img/b2_3d_bottom.jpg" width="3252" height="3011" alt="3D bottom" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  <figure><img src="img/b2_3d_power.jpg" width="1285" height="2329" alt="3D close-up of the power input" loading="lazy"><figcaption><b>3D close-up</b>: DC in, USB input, charger and battery.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>Traces</b>: the 2–3.3 A input, charger and battery paths were undersized; they now meet the 10 °C width almost everywhere. Three short spots remain at 20–27 °C (Q1→Q2 link, the charger VBUS pins, the USB-C pin row).</li>
+    <li><b>Edge rule</b>: met. B is now 80 × 74 mm (+5 % area, still under 100 × 100). A has the same twelve parts at its edges, so A would grow the same way, to 80 × 64.</li>
+    <li><b>Question 1: keep these widths, or re-place Q1/Q2 first?</b> Your answer: <b>re-place</b>. Done in Step 3c below.</li>
+    <li><b>Question 2: accept H-19?</b> Your answer: <b>yes</b>. It is now a requirement.</li>
+    <li><b>Question 3: option A or option B?</b> Your answer: <b>B</b>. A is set aside.</li>
+  </ul></div>
+</section>
+<section id="q" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-02</span> <span class="num">Step 3c · option B · USB input FET pair Q1/Q2 re-placed (T90)</span></div>
+  <h2>Q1 and Q2 now sit in one column, so the 3 A link between them is 2 mm of top copper at 1.4 mm, with no vias</h2>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>Why it was short before:</b> the two FETs are back to back (common source, common gate). Their source pins faced away from each other, so the 3 A link ran 4.7 mm round the parts on the bottom layer at 0.75 mm, through two vias at each end (about 27 °C rise).</li>
+    <li><b>New placement:</b>
+      <ul class="tight">
+        <li>Q1 turned to 270° at (128.0, 147.75): its VBUS pin faces south, straight onto the 1.4 mm VBUS run from the USB-C.</li>
+        <li>Q2 turned to 90° at (126.1, 143.75): its drain faces north towards the charger.</li>
+        <li>The two source pins now line up at x 127.05, 2.1 mm apart.</li>
+      </ul></li>
+    <li><b>Power copper:</b> Q1→Q2 1.4 mm on the top layer, no vias (≤ 10 °C). Q2’s drain goes 1.4 mm west into the existing run to the charger’s VBUS pins and Q4.</li>
+    <li><b>Small nets re-routed</b> (45° router):
+      <ul class="tight">
+        <li>Gate: the two gate pins sit on opposite sides of the pair, as they must for back-to-back SOT-23s on one side. The gate link crosses under the pair on the bottom layer; it carries no current.</li>
+        <li>The D4 zener (gate to source) moved beside the pair. Its anode, which only clamps, is now fed by a 0.3 mm trace instead of the 1.35 mm one before.</li>
+        <li>D5-K (DC-input FET gate) and the VBUS sense line also re-routed. The sense line runs east of the pair, which cut the ground pour off U402’s pin 3, so that pin is now tied by a short trace to U402’s other GND pin and its via.</li>
+      </ul></li>
+    <li><b>Checks:</b> DRC unchanged (library warnings and unrouted-signal ends only), parity 0, unconnected 201 (signals, as before), 45° check 0, sharp zone corners 0, no new power copper under parts, edge audit only the exempt parts.</li>
+    <li><b>Still short, unchanged:</b> the 0.85 mm run into the charger’s VBUS pins (its 0.2 mm pins set the limit) and the 0.65 mm VBUS stretch at the USB-C pin row.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/q_widths.png" alt="Q1/Q2 path widths before and after" width="1950" height="1110" loading="lazy"><figcaption><b>Main current paths by temperature rise</b>, before and after. The Q1→Q2 link (centre right) goes from a dashed bottom-layer run at ~27 °C to one short green top-layer run.</figcaption></figure>
+  <figure><img src="img/q_route_before.png" alt="Nets before" width="4400" height="2460" loading="lazy"><figcaption><b>Before</b>: the changed nets coloured, with names on the pads; top and bottom copper.</figcaption></figure>
+  <figure><img src="img/q_route.png" alt="Nets after" width="4400" height="2460" loading="lazy"><figcaption><b>After</b>: the same nets.</figcaption></figure>
+  <figure><img src="img/q_kicad_area.png" alt="KiCad plot of the Q1/Q2 area" width="1204" height="1460" loading="lazy"><figcaption><b>KiCad plot of the area</b>, top copper red, bottom blue: (1) Q1→Q2 link, (2) Q2 drain, (3) D4, (4) gate link, (5) U402 GND tie.</figcaption></figure>
+  <figure><img src="img/q_kicad.png" alt="Whole board KiCad plot" width="4802" height="4533" loading="lazy"><figcaption><b>Whole board, KiCad plot</b>, 80 × 74 mm.</figcaption></figure>
+  <figure><img src="img/q_inner.png" alt="Inner layers" width="1672" height="1012" loading="lazy"><figcaption><b>Inner layers of the area</b>: In1 solid GND with the top tracks over it, In2 (5 V plane) with the bottom tracks over it.</figcaption></figure>
+  <figure><img src="img/q_kicad_inner.png" alt="KiCad inner layers" width="1272" height="774" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b> of the area.</figcaption></figure>
+  <figure><img src="img/q_3d_top.jpg" width="3252" height="3031" alt="3D top" loading="lazy"><figcaption><b>3D, top.</b></figcaption></figure>
+  <figure><img src="img/q_3d_bottom.jpg" width="3252" height="3031" alt="3D bottom" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  <figure><img src="img/q_3d_power.jpg" width="883" height="1051" alt="3D close-up of Q1/Q2" loading="lazy"><figcaption><b>3D close-up</b>: the charger (top), Q2 above Q1 in one column, D4 to their left, the VBUS run from the USB-C below.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>Decision</b>: approved by you on 2026-12-02 (“yes”), together with Step 3d.</li>
+  </ul></div>
+</section>
+<section id="t91" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-02</span> <span class="num">Step 3d · option B · track angles cleaned (T91, new rule H-20)</span></div>
+  <h2>No track on the board now meets another at less than 90°, and every corner is a 45° bend</h2>
+  <div class="tldr"><b>Your questions (2026-12-02)</b><ul class="tight">
+    <li><b>“Trace width is ok?”</b> Yes, except four short stretches beside fine-pitch pins: Q2/Q4 into the charger’s VBUS pins 0.85 mm (22–27 °C), the USB-C pin row 0.65 mm (34 °C), charger SW1/SW2 to L1 1.0 mm on the bottom (~21 °C), charger SYS to Q9 0.6 mm (17 °C), each 1–3 mm long. Your answer: <b>accept</b>. They are recorded in H-19 as accepted exceptions.</li>
+    <li><b>“No 90° or acute trace?”</b> Not before this step. Every segment was at 0/45/90° and bend45 passed, but bend45 never looks at a corner where the width changes or one that sits on a pad or via, and it never looks at junctions. A new check (<code>hardware/tools/angles.py</code>) found 80 spots.</li>
+    <li><b>Where a branch cannot start from a pad or via, may it join at a 90° T?</b> Your answer: <b>yes</b>. That is now rule H-20.</li>
+  </ul></div>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>What the new check found on the T90 board</b> (80):
+      <ul class="tight">
+        <li>44 overlaps: two copies of the same connection lying on top of each other, 3–200 µm apart, or a track doubling back over itself. Copper is the same net, so they were harmless electrically, just untidy. They come from earlier routing passes.</li>
+        <li>31 Y-branches: a track joining another at 45°, which leaves a 45° wedge.</li>
+        <li>1 open 90° corner: the VBUS sense line on the bottom, where 0.2 mm meets 0.15 mm (the width change hid it from bend45).</li>
+        <li>4 slivers shorter than 0.02 mm (5–15 µm jogs).</li>
+        <li>My earlier quick count in chat (87 Y-branches, 5 overlaps) used a rougher scan. It counted legs hidden inside pad or via copper, and a duplicate lying a few µm off its twin showed up as a “45°” junction. The new check counts those correctly.</li>
+      </ul></li>
+    <li><b>How it was fixed</b> (all pcbnew Python, on a copy):
+      <ul class="tight">
+        <li><b>Overlaps</b>: where a narrower track lies inside a wider one of the same net and direction, the hidden part was cut away (<code>scratch/t91/normalize.py</code>). The copper outline does not change.</li>
+        <li><b>Y-branches</b>: 31 turned automatically into a 45° bend plus a 90° T onto the other track (<code>tfix.py</code>). Each was checked for 0.15 mm clearance to other nets, and kept only if the angle count dropped.</li>
+        <li><b>By hand</b> (<code>hand.py</code>, 16 spots): duplicate parallel routes merged into one, the 90° corner made into two 45° bends, branches moved onto a pad or via where there was room, slivers removed.</li>
+      </ul></li>
+    <li><b>Copper only got shorter</b>: 25 nets touched (power and small signal nets; no SD, USB data or RF net), the same 299 vias, 1175 → 1178 segments, and each changed net is 0.07–3.6 mm shorter.</li>
+    <li><b>Checks</b>: angles.py 0, bend45 0, DRC the same as T90 (library warnings 4, unrouted-signal ends 7), parity 0, unconnected 201 (signals, as before), sharp zone corners 0, no new power copper under parts, edge audit unchanged. Power paths: the same widths. The charger SYS run now leaves U2’s pin through 0.4 mm of 0.25 mm trace instead of 0.2 mm, inside the pin-neck allowance.</li>
+    <li><b>From now on</b>: <code>angles.py &lt;board&gt; --check</code> runs after every routing section, next to bend45.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t91_map.png" alt="Map of the 80 angle findings" width="1950" height="1983" loading="lazy"><figcaption><b>Where the 80 findings were</b> on the T90 board: circles are Y-branches, squares overlaps, the diamond the 90° corner, triangles slivers. All fixed.</figcaption></figure>
+  <figure><img src="img/t91_closeups_1.png" alt="Before and after, spots 1-4" width="1080" height="2556" loading="lazy"><figcaption><b>Before / after, spots 1–4</b>: the VBUS joins at the USB-C and on the 1.4 mm trunk, VSYS at Q9, VCC_DDR at the RV1106. Orange = removed or changed, green = new.</figcaption></figure>
+  <figure><img src="img/t91_closeups_2.png" alt="Before and after, spots 5-8" width="1080" height="2556" loading="lazy"><figcaption><b>Before / after, spots 5–8</b>: VSYS at the charger’s SYS pin, the VBUS sense corner, VCC3V3_HALOW at its vias, VCC_1V8 at R510.</figcaption></figure>
+  <figure><img src="img/t91_nets.png" alt="The changed nets" width="4400" height="2295" loading="lazy"><figcaption><b>The changed nets</b>, coloured with names on the pads; top and bottom copper.</figcaption></figure>
+  <figure><img src="img/t91_kicad.png" alt="Whole board KiCad plot" width="4802" height="4533" loading="lazy"><figcaption><b>Whole board, KiCad plot</b>, 80 × 74 mm.</figcaption></figure>
+  <figure><img src="img/t91_inner.png" alt="Inner layers" width="1672" height="852" loading="lazy"><figcaption><b>Inner layers</b> where the one In2 track changed (the VCC_1V8 escape, now two 90° T’s instead of a 45° cross): In1 GND with the top tracks over it, In2 with the bottom tracks over it.</figcaption></figure>
+  <figure><img src="img/t91_kicad_inner.png" alt="KiCad inner layers" width="1272" height="654" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b> of the same area.</figcaption></figure>
+  <figure><img src="img/t91_3d_top.jpg" width="3252" height="3031" alt="3D top" loading="lazy"><figcaption><b>3D, top.</b></figcaption></figure>
+  <figure><img src="img/t91_3d_bottom.jpg" width="3252" height="3031" alt="3D bottom" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  <figure><img src="img/t91_3d_power.jpg" width="883" height="1051" alt="3D close-up of the power area" loading="lazy"><figcaption><b>3D close-up</b> of the power area, where most of the fixes are.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>Widths</b>: accepted as they are (your answer). <b>Angles</b>: 0 left, under the new rule H-20 and its check.</li>
+    <li><b>Decision</b>: approved by you on 2026-12-02 (“yes”); the signal routing starts from this board (Step 4a).</li>
+  </ul></div>
+</section>
+<section id="t92a" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-02</span> <span class="num">Step 4a · option B · signals, first section (T92)</span></div>
+  <h2>Signals are done on 78 of the 107 open nets: the approved routes come back wherever the parts did not move</h2>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>Idea</b>: 233 of the 324 parts are exactly where they were on the routed section-4a board: the RV1106 with all its decoupling, both crystals, HaLow, GPS, FPC A. Their signal routes were already reviewed and approved (USB, SD and SDIO at 50 Ω, crystals, fan-out), so they are brought back as they were instead of being routed again. This is the same idea as the power copper in Step 3.
+      <ul class="tight">
+        <li>Each connected piece of old copper is copied only if every end still lands in the same pad on the new board.</li>
+        <li>Then a DRC (zones refilled) runs. Any piece that touches the new power copper is dropped, and the check repeats until it is clean.</li>
+      </ul></li>
+    <li><b>Power links moved out of the signals’ way</b>: four of the new power links ran through old signal paths. All four carry little current, so they were lifted, the signals restored, then the links routed again:
+      <ul class="tight">
+        <li><b>VSYS → GPS LDOs</b> (0.15 A): it cut across 20 signals north of the RV1106. Re-routed at 0.15 mm (IPC-2221 needs far less; about 10 mV drop at the GPS’s ~30 mA). 64.7 mm, was 65.9.</li>
+        <li><b>VCC_1V8 to the west pull-ups</b> (R504/R505 I²C, R510, TP17, and R602 to the VCCIO7 pin): it ran diagonally through the bottom decoupling under the chip. Now two short In2 hops of 7.8 mm and 3.3 mm at 0.12 mm (pull-up and filter current only), like the VCC_1V8 escape T88 already has.</li>
+        <li><b>VCC3V3_HALOW to the SDIO pull-ups</b>: it crossed the SDIO D0/CLK escapes. Re-routed beside them.</li>
+        <li><b>VCC3V3_C5 to R802</b> (C5 BOOT pull-up): a 0.5 mm diagonal under the C5 module walled off its east pad row (SPI, EN). Now 0.2 mm round the module.</li>
+      </ul></li>
+    <li><b>Re-routed signals</b>: 11 signals still met new power copper (the SoC rail feeds from the buck tiles under the chip, VCELL at the charger). They were routed again, fresh or around the obstacle, with the 45° router:
+      <ul class="tight">
+        <li>Same or nearly the same as before: SDRV 5.7 mm, TS 49.2 (was 52.2), C5_EN 42.9, C5_SPI_MISO 40.2, SD_DET 13.2 (11.4).</li>
+        <li>Longer: C5_SPI_CS 47.7 mm with 6 vias (was 43.7 with 2), C5_SPI_MOSI 39.1 with 4 (37.7 with 2), CHG_INT 47.1 (44.5), I2C_SDA 26.8 (21.6), DRAM_ZQ 10.8 (6.6).</li>
+        <li><b>24 MHz crystal input</b>: U100 → Y501 is still direct on the top layer. The leg to R502/C502 on the bottom now needs 3 vias instead of 1, because the DDR buck feed sits on its old path. 11.3 mm, was 10.9.</li>
+      </ul></li>
+    <li><b>Nets whose parts moved</b> (routed new): the FEM gate network at the new FEM corner (Q7-G, Q8-D); the C5 SPI clock through R512 (U100 → R512 24.4 mm + R512 → C5 22.1 mm, was 8 + 33); the power button line QON from the charger to SW1 at the bottom edge (43.5 mm, 2 vias). QON needed a hand-placed exit via between the charger’s CE and ACDRV1 vias.</li>
+    <li><b>One sense line narrowed</b>: the 1.0 mm VCELL branch from Q13 to R4 is only the charger’s BATP sense (R4 = 100 Ω into U2 BATP, no current). It is now 0.15 mm, which lets CHG_INT through. The main VCELL path keeps its width.</li>
+    <li><b>Clean-up</b>: duplicate pieces merged, slivers and dangling ends removed. Three groups of bottom decoupling caps under the RV1106 (C625/C630/C637, C610/C629, C633/C634) had lost their ground when the restored tracks cut the bottom pour; each got a via or a short trace to one. Angle rule H-20: 51 findings → 0.</li>
+    <li><b>Checks</b> (<code>scratch/t92/t92a.kicad_pcb</code>):
+      <ul class="tight">
+        <li>DRC: library warnings 4 plus one USB skew note. The skew is because USB_SOC_DP waits for the USB section.</li>
+        <li>Parity 0. Unconnected 201 → 54. angles.py 0, bend45 0.</li>
+        <li>Power nets: the same lengths and widths. The only change is a few nm of straightening, plus dead stubs removed on VCC_DDR.</li>
+      </ul></li>
+    <li><b>Still open (54)</b>: USB with CC and the BC1.2 links (Step 4b, KiCad diff-pair router); the microSD bus and card detect (4c, 50 Ω, new In2 GND reference); the expansion audio on FPC B (4d, last); and the two radio enables, now moved to new pins and routed (<a href="#t93">next section</a>).</li>
+  </ul></div>
+  <div class="tldr"><b>The two radio enables</b><ul class="tight">
+    <li>C5_PWR_EN (pin 3) and HALOW_FEM_EN (pin 58) could not reach their parts, which moved to the far side in Step 3. Your decision: move them to pins 64 and 117 and change Q8 to an AO3400A. Done in <a href="#t93">the next section</a>.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t92a_nets.png" alt="Nets of step 4a" width="4400" height="2728" loading="lazy"><figcaption><b>The nets of this section</b>, coloured with names on the pads; top and bottom copper. Dashed lines are the two open radio enables.</figcaption></figure>
+  <figure><img src="img/t92a_kicad.png" alt="Whole board KiCad plot" width="4802" height="5058" loading="lazy"><figcaption><b>Whole board, KiCad plot</b>, top copper red, bottom blue: (1) VSYS → GPS feed start, (2) VCC_1V8 In2 escapes, (3) the narrowed VCELL sense branch, (4) QON exit, (5) crystal leg with 3 vias, (6) C5 SPI/EN back on their paths, (7) the two open enables.</figcaption></figure>
+  <figure><img src="img/t92a_inner.png" alt="Inner layers" width="4072" height="2038" loading="lazy"><figcaption><b>Inner layers, whole board</b>: In1 solid GND with the top tracks over it, In2 (5 V plane and islands) with the bottom tracks over it.</figcaption></figure>
+  <figure><img src="img/t92a_kicad_inner.png" alt="KiCad inner layers" width="1994" height="975" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b> west of the RV1106: the two new VCC_1V8 In2 hops (the horizontal and the short vertical with their clearance outline).</figcaption></figure>
+  <figure><img src="img/t92a_3d_top.jpg" width="3252" height="3031" alt="3D top" loading="lazy"><figcaption><b>3D, top.</b></figcaption></figure>
+  <figure><img src="img/t92a_3d_bottom.jpg" width="3252" height="3031" alt="3D bottom" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  <figure><img src="img/t92a_3d_core.jpg" width="1365" height="1293" alt="3D close-up of the RV1106" loading="lazy"><figcaption><b>3D close-up</b> of the RV1106, the 24 MHz crystal (right) and the buck tiles below it.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>Section 4a</b>: 78 of 107 nets routed, mostly with routes you had already approved. Every check passes.</li>
+    <li><b>Decision</b>: approved by you on 2026-12-02 (“let’s do your recommendation”), with the pin swap for the two radio enables.</li>
+  </ul></div>
+</section>
+<section id="t93" class="approved">
+  <div><span class="pill ok">✓ applied 2026-12-02</span> <span class="num">Step 4a+ · option B · enable pins (T93) and silkscreen rule (T94)</span></div>
+  <h2>Both radio enables are on their new pins and routed, and no silkscreen text is within 1 mm of the board edge</h2>
+  <div class="tldr"><b>Enable pins (T93), your pick</b><ul class="tight">
+    <li><b>Schematic</b> (edited directly in the <code>.kicad_sch</code> text, minimal changes; backup in <code>hardware/kicad/backup/T93_pre/</code>):
+      <ul class="tight">
+        <li><b>C5_PWR_EN</b>: RV1106 pin 3 (GPIO3_C5) → <b>pin 64</b> (GPIO0_A5). Pulled down at reset, plus R100 100k, so the C5 buck stays off at boot.</li>
+        <li><b>HALOW_FEM_EN</b>: pin 58 (GPIO0_A0) → <b>pin 117</b> (GPIO3_B0, 1.8 V). Pulled down at reset, plus R122 100k. Pin 117 is on the U100 unit on the SoC Power sheet, so the line now leaves that sheet. On the top sheet its pin moved to the right side of Radio Power, and its wire runs beside C5_PWR_EN.</li>
+        <li><b>Q8</b>: 2N7002 (C8545) → <b>AO3400A</b> (C20917, already on the BOM as Q13). It turns on fully from the 1.8 V pin (VGS(th) 1.45 V max, <code>AOS_AO3400A.pdf</code> p.2). Same SOT-23 pinout, so the footprint is unchanged.</li>
+        <li>Pins 3 and 58 now have no-connect flags. <code>docs/rv1106-pinmap.md</code> is updated: its HALOW_FEM_EN row still said pin 72 from an older map.</li>
+      </ul></li>
+    <li><b>Board</b> (<code>scratch/t92/t92b3.kicad_pcb</code>): C5_PWR_EN 35.6 mm and HALOW_FEM_EN 41.6 mm, 5 vias each.
+      <ul class="tight">
+        <li>The C5_PWR_EN run on the bottom layer beside C61 (the C5 buck’s enable capacitor) cut C61’s ground pad off the bottom pour. It got its own GND via 0.6 mm away (not in the pad).</li>
+        <li>One 0.08 mm off-angle jog was straightened.</li>
+      </ul></li>
+    <li><b>Checks</b>:
+      <ul class="tight">
+        <li>ERC 0, as before. Netlist diff: only the four U100 pins and the Q8 part.</li>
+        <li>Board: parity 0, DRC unchanged (library warnings 4 plus the USB skew note), unconnected 54 → 52, angles 0, bend45 0.</li>
+      </ul></li>
+    <li><b>Device tree</b>: there is no Linux tree in the repo yet. The pin map is the reference for it: C5 power is GPIO0_A5, the FEM enable is GPIO3_B0, both active high.</li>
+  </ul></div>
+  <div class="tldr"><b>Silkscreen rule (T94, new requirement H-21)</b><ul class="tight">
+    <li><b>Rule</b>: no silkscreen text or label within <b>1.0 mm</b> of the board outline, measured on the printed silk. For knockout labels that is the filled box, not just the letters. It covers board labels, connector and antenna names, and part references or values when shown. Edge-connector outlines are not text and keep their 0.15 mm clip.</li>
+    <li><b>Why 1.0 mm</b>: it is clear of the fab’s edge tolerance and of any silk clipping at the edge, and only one label had to move.</li>
+    <li><b>Check</b>: a new script, <code>hardware/tools/silkedge.py &lt;board&gt; --check</code>, measures KiCad’s own silk shape of every text against the outline. KiCad’s DRC can’t do it: I tried a 1 mm silk-to-edge rule, and KiCad flagged connector outline lines but never a text. The rule is in the project rules and <code>docs/requirements.md</code> (H-21), next to the angle check.</li>
+    <li><b>Result</b>: 19 silk texts on board B. One was too close: “WiFi 2.4GHz 5GHz” at the bottom edge, 0.74 mm. It moved 0.4 mm north and is now at 1.14 mm, with no new silk warnings. The next closest are BAT (2.72 mm) and NTC (3.22 mm). The main board already passes.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t93_sch_unit.png" alt="SoC Power sheet, U100 unit" width="900" height="600" loading="lazy"><figcaption><b>Schematic, SoC Power sheet</b>: HALOW_FEM_EN now on pin 117 and C5_PWR_EN on pin 64; pin 3 has a no-connect flag.</figcaption></figure>
+  <figure><img src="img/t93_sch_root.png" alt="Top sheet wiring" width="2970" height="1430" loading="lazy"><figcaption><b>Schematic, top sheet</b>: HALOW_FEM_EN leaves SoC Power beside C5_PWR_EN and enters Radio Power on its right side. The SoC block no longer has it.</figcaption></figure>
+  <figure><img src="img/t93_nets.png" alt="The two enable nets" width="4400" height="3835" loading="lazy"><figcaption><b>The two enable nets</b>, coloured with names on the pads; top and bottom copper. FEM_EN runs north from pin 117 to Q8; PWR_EN runs south from pin 64 to the C5 buck.</figcaption></figure>
+  <figure><img src="img/t93_kicad.png" alt="KiCad plot of the area" width="1924" height="3300" loading="lazy"><figcaption><b>KiCad plot of the area</b>, top copper red, bottom blue, with the numbered spots.</figcaption></figure>
+  <figure><img src="img/t93_board.png" alt="Whole board KiCad plot" width="4804" height="4845" loading="lazy"><figcaption><b>Whole board, KiCad plot</b>, with the enable ends, the new GND via and the moved label.</figcaption></figure>
+  <figure><img src="img/t93_inner.png" alt="Inner layers" width="2632" height="2268" loading="lazy"><figcaption><b>Inner layers</b> of the area: In1 GND with the top tracks over it, In2 with the bottom tracks over it. Both enables cross the planes without splitting them.</figcaption></figure>
+  <figure><img src="img/t93_kicad_inner.png" alt="KiCad inner layers" width="1992" height="1670" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b> of the same area.</figcaption></figure>
+  <figure><img src="img/t94_label.png" alt="Label before and after" width="1681" height="954" loading="lazy"><figcaption><b>The moved label</b>, KiCad plot (silk yellow, edge grey): before 0.74 mm, after 1.14 mm from the edge.</figcaption></figure>
+  <figure><img src="img/t93_3d_top.jpg" alt="3D top" width="3252" height="3031" loading="lazy"><figcaption><b>3D, top.</b></figcaption></figure>
+  <figure><img src="img/t93_3d_bottom.jpg" alt="3D bottom" width="3252" height="3031" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  <figure><img src="img/t93_3d_area.jpg" alt="3D close-up" width="1285" height="2102" loading="lazy"><figcaption><b>3D close-up</b> of the enable area, RV1106 to the HaLow module and the C5 buck.</figcaption></figure>
+  <figure><img src="img/t94_3d_label.jpg" alt="3D label" width="1125" height="344" loading="lazy"><figcaption><b>3D close-up</b> of the moved label at the bottom edge.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>Enable pins</b>: your pick is applied (pins 64 and 117, Q8 AO3400A). Schematic and board agree, and all checks pass.</li>
+    <li><b>Silkscreen</b>: new rule H-21 (text ≥ 1.0 mm from the edge) with its own check. One label moved.</li>
+    <li><b>No question this time.</b> Next: <a href="#t92b">Step 4b</a>, USB with KiCad’s diff-pair router.</li>
+  </ul></div>
+</section>
+<section id="t92b" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-02</span> <span class="num">Step 4b · option B · USB (T92)</span></div>
+  <h2>USB is routed with KiCad’s own diff-pair router: skew 0.06 mm, 2 vias per line, and a GND strip under the bottom run</h2>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>The pair</b> (R508/R509 → J1, then on to the RV1106): routed with KiCad’s interactive diff-pair router, driven on a virtual screen, as the rule asks.
+      <ul class="tight">
+        <li>Top layer from the series resistors, down through one via pair next to U5, along the bottom layer west of the 5 V buck, back up through a second via pair and into J1.</li>
+        <li>Two vias per line (rule: at most 6, fewer than 4 recommended, HDG p.48).</li>
+        <li>Lengths, signal path only (<code>pathlen.py</code>): D+ 3.78 + 25.93 = <b>29.71 mm</b>, D− 3.49 + 26.16 = <b>29.65 mm</b>. Skew <b>0.06 mm</b>.</li>
+        <li>Two small smooth deskew bumps on D− near R509 (the one exception to the 45° rule, as approved for USB before).</li>
+        <li>Other signals stay ≥ 0.5 mm (20 mil) from the pair; DRC checks it with the custom rule.</li>
+      </ul></li>
+    <li><b>The charger’s BC1.2 taps</b>: CHG_DN from U2 pin 7 to R26 on the top layer; CHG_DP from U2 pin 6 to R27, also on top, under CHG_DN, no vias. R26/R27 join the pair just before its first via pair.</li>
+    <li><b>Your pick 1: Q2, D4, Q1 and C1 moved 0.25 mm south</b> as one group with their copper. That opened the row under CHG_DN for CHG_DP.
+      <ul class="tight">
+        <li>D4’s cathode line had two bottom paths to Q1’s gate; they are now one, and Q1’s gate via moved off its pad to (128.3, 147.35).</li>
+        <li>The 1.4 mm power tracks still land on their pads. DRC, courtyards and every rule are clean.</li>
+      </ul></li>
+    <li><b>Your pick 2: USB_GND_REF</b>, a GND zone on In2 under the bottom run, so the pair sees ground on both sides of the board, not the 5 V plane.
+      <ul class="tight">
+        <li>Same settings as the microSD strip (priority 3), built with <code>cleanzone.py</code>: straight edges, corners 90/135°, 1.0 mm fillet. 1.145 mm from the pair’s edges after the fillet.</li>
+        <li>U5’s 5 V feed vias sat in the strip, so they moved about 1.6 mm east to (134.85, 142.5) and (135.45, 142.5).</li>
+        <li>Two GND stitching vias beside the USB vias (east side; the west side has CC2 on the bottom layer).</li>
+      </ul></li>
+    <li><b>CC1, CC2 and the power button (QON)</b>: routed with my router, keeping 0.35 mm from the pair, then straightened with a new tool, <code>hardware/tools/destair.py</code> (router stairs → straight 45° runs; 153 segments removed). The ends at J1 and R1/R2 were redone by hand. CC1 33.3 mm, 5 vias; CC2 31.6 mm, 3 vias; QON 43.5 mm, 2 vias.</li>
+    <li><b>VBUS sense</b> (the thin line to the charger’s VAC pin, not the power path): moved to the bottom layer so the taps could pass.</li>
+    <li><b>Checks</b> (<code>scratch/t92/t92b6.kicad_pcb</code>, zones filled and saved):
+      <ul class="tight">
+        <li>DRC: the 4 library warnings only (saved and refilled agree). Parity 0. Unconnected 52 → <b>37</b>, all in later sections.</li>
+        <li>angles 0, bend45 0, silk to edge 0, zone corners 0.</li>
+        <li>Jagged-route check on the USB nets: CC/QON 0. Three small jogs remain on the pair. They are on purpose: two offset the line to its via, one enters R509’s pad.</li>
+      </ul></li>
+    <li><b>Still open (37)</b>: the microSD bus and card detect (4c) and the expansion audio on FPC B (4d, last).</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t92b_nets.png" alt="USB nets" width="4400" height="5165" loading="lazy"><figcaption><b>The nets of this section</b>, coloured with names on the pads; top and bottom copper.</figcaption></figure>
+  <figure><img src="img/t92b_kicad.png" alt="KiCad plot of the USB area" width="1204" height="2757" loading="lazy"><figcaption><b>KiCad plot of the USB area</b>, top red, bottom blue: (1) deskew bumps, (2) first via pair, (3) second via pair, (4) the moved Q2 group, (5) charger D+ under D−, (6) VBUS sense on the bottom, (7) U5’s 5 V vias moved, (8) GND stitch, (9) QON.</figcaption></figure>
+  <figure><img src="img/t92b_board.png" alt="Whole board KiCad plot" width="4804" height="4537" loading="lazy"><figcaption><b>Whole board, KiCad plot</b>, with all routing so far.</figcaption></figure>
+  <figure><img src="img/t92b_inner.png" alt="Inner layers" width="1672" height="1772" loading="lazy"><figcaption><b>Inner layers</b> of the area: In1 solid GND under the top tracks; In2 with the new USB_GND_REF strip under the bottom run of the pair.</figcaption></figure>
+  <figure><img src="img/t92b_kicad_inner.png" alt="KiCad inner layers" width="1272" height="1280" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b> of the same area, zones filled.</figcaption></figure>
+  <figure><img src="img/t92b_3d_top.jpg" alt="3D top" width="3252" height="3031" loading="lazy"><figcaption><b>3D, top.</b></figcaption></figure>
+  <figure><img src="img/t92b_3d_bottom.jpg" alt="3D bottom" width="3252" height="3031" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  <figure><img src="img/t92b_3d_area.jpg" alt="3D close-up" width="803" height="1577" loading="lazy"><figcaption><b>3D close-up</b> of the USB area: J1 at the bottom, the charger on the left, U5 on the right.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>USB pair</b>: KiCad diff-pair router, 2 vias per line, skew 0.06 mm.</li>
+    <li><b>Your two picks</b> are in: the Q2 group moved 0.25 mm south, and a GND strip on In2 under the pair.</li>
+    <li><b>Taps, CC and QON</b> routed and straightened; all checks pass, 37 connections left for 4c and 4d.</li>
+    <li><b>Decision</b>: approved by you on 2026-12-02 (“approved”). Next: <a href="#t92c">4c microSD</a>.</li>
+  </ul></div>
+</section>
+<section id="t92c" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-02</span> <span class="num">Step 4c · option B · microSD (T92)</span></div>
+  <h2>The microSD bus runs on the bottom from the RV1106 to J401, through both ESD arrays, over a new GND strip on In2</h2>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>The bus</b> (CLK, CMD, D0–D3, card detect), 50 Ω class SD50 (0.17 mm), 0.51 mm pitch (2W):
+      <ul class="tight">
+        <li>Short top-layer stubs from the RV1106 pins to a row of seven vias, then straight south on the bottom layer beside the C630/C637/C625 column.</li>
+        <li>East under L5, then south through the gap between the buck tile columns.</li>
+        <li><b>Your pick: short In2 hops.</b> CLK, CMD, D3 and D2 drop to In2 just past U402 and come up under J401’s pads. DET, D1 and D0 stay on the bottom through U401.</li>
+        <li>Lengths, RV1106 pin to J401 pad (<code>pathlen.py</code>): CLK 21.96 + 15.00 = <b>36.96</b>, CMD 35.29, D0 37.73, D1 38.45, D2 36.94, D3 35.08 mm. Spread <b>3.4 mm</b> (limit 12 mm, H-14). All well under 4 in (HDG p.46).</li>
+      </ul></li>
+    <li><b>Your pick: ESD on the bottom, between the tiles</b>:
+      <ul class="tight">
+        <li><b>U401</b> (DET, D1, D0) sits right at J401. <b>U402</b> (CLK, CMD, D3, D2) sits in the band between the tile rows, about 6 mm from J401.</li>
+        <li>Flow-through: each line enters pin 1/2/4/5 and leaves by the opposite NC pin (10/9/7/6). TI allows this: “Not connected; used for optional straight-through routing” (<code>TI_TPD4E05U06.pdf</code> Table 4-2, p.4). The DOWO part has the same pinout (<code>DOWO_TPD4E05U06DQAR.pdf</code> p.1).</li>
+        <li>TI says to place the array “as close to the connector as possible” (same table, note 2). U401 meets that; U402 is the trade-off of your pick.</li>
+      </ul></li>
+    <li><b>R511</b> (the CLK series resistor) moved to the RV1106 end of the bus (141.8, 143.6), where a source resistor belongs. KiCad’s skew rule can’t add the two clock nets either side of R511, so the candidate rules file drops the clock from the skew group and <code>pathlen.py</code> checks it, as on the HaLow bus. The rules file is proven to load: a probe rule that must fail fired 396 times.</li>
+    <li><b>SD_GND_REF</b> on In2 under the whole bottom run, so the bus has GND above it, not the 5 V plane or the VDD_0V9 island:
+      <ul class="tight">
+        <li>Built with <code>cleanzone.py</code>: straight edges, corners 90/135/225/270°, 1.0 mm fillet. It stays 0.815 mm from the lane edges after the fillet.</li>
+        <li>It also takes in two dead 5 V pockets beside the In2 hops (new <code>--extra</code> option).</li>
+        <li>Priority 4: it overlaps USB_GND_REF (same net) on the west.</li>
+      </ul></li>
+    <li><b>GND stitching</b>: six new GND vias. Every dive via, every J401 via and every U401 via has a GND via 0.54–0.92 mm away.</li>
+    <li><b>Small moves, all DRC-checked</b>:
+      <ul class="tight">
+        <li>C630/C637/C625 0.14 mm east, so the seven lanes run straight; C630’s 3V3 via 0.53 mm north.</li>
+        <li>R10 moved, with new CHG_INT and 3V3 stubs.</li>
+        <li>VCC_1V8 west link by one In2 hop; 1V8 feed to C72 on top plus a via.</li>
+        <li>VBUSDET via, VDD_0V9 sense line and GPIO4_A7 re-routed round the bus.</li>
+        <li>U5 and U6 5 V vias moved out of the lanes; one dangling 5 V via removed; 3V3 top rejoin.</li>
+        <li>C402/C404 3V3 feed straightened.</li>
+        <li>U8’s input (C80, U8 pin 4, R80) was left on a 5 V island between two In2 hops. It now has its own via into the plane at (148.9, 151.3), east of the hops.</li>
+      </ul></li>
+    <li><b>Schematic, microSD sheet</b>: U401 and U402 rewired to match the board (U401: DET, D1, D0, pin 2 spare; U402: CLK, CMD, D3, D2; NC pins tied to their partners); R402 moved along the DET line.
+      <ul class="tight">
+        <li>The netlist diff shows only the 13 ESD pins. ERC is the same as before (library warnings only, no errors).</li>
+        <li>Layout lint: 0 overlaps, 0 wires over symbols, 0 orphaned wires.</li>
+      </ul></li>
+    <li><b>Checks</b> (<code>scratch/t92/t92c1.kicad_pcb</code>, zones filled and saved):
+      <ul class="tight">
+        <li>DRC: the 4 library warnings only (saved and refilled agree). Parity 0. Unconnected 37 → <b>22</b>, all expansion audio (4d).</li>
+        <li>angles 0, bend45 0, silk to edge 0, zone corners 0.</li>
+        <li>Jagged-route check: no new hits; totals below the 4b board (7 short / 32 zigzag, was 11 / 34).</li>
+      </ul></li>
+  </ul></div>
+  <div class="tldr"><b>Accepted gap</b><ul class="tight"><li>The RV1106 escape vias have their nearest GND via 1.3–2.9 mm away, not within 1 mm: no free spot on all four layers (bottom lanes at 0.51 mm pitch, top stubs at the pin pitch). Accepted for board B with the section.</li></ul></div>
+  <div class="figs">
+  <figure><img src="img/t92c_nets.png" alt="microSD nets" width="4400" height="4323" loading="lazy"><figcaption><b>The nets of this section</b>, coloured with names on the pads; top and bottom copper (the In2 hops show in the inner-layer figures).</figcaption></figure>
+  <figure><img src="img/t92c_kicad.png" alt="KiCad plot of the microSD area" width="1384" height="2520" loading="lazy"><figcaption><b>KiCad plot of the microSD area</b>, top red, bottom blue: (1) escape vias, top to bottom; (2) R511 at the SoC end; (3) U402 on the bottom; (4) dive vias to In2; (5) In2 hops come up into J401; (6) U401 at J401; (7) the cap column 0.14 mm east; (8) R10 moved; (9) U8’s new 5 V via.</figcaption></figure>
+  <figure><img src="img/t92c_board.png" alt="Whole board KiCad plot" width="4804" height="4537" loading="lazy"><figcaption><b>Whole board, KiCad plot</b>, with all routing so far.</figcaption></figure>
+  <figure><img src="img/t92c_inner.png" alt="Inner layers" width="1912" height="1622" loading="lazy"><figcaption><b>Inner layers</b> of the area: In1 solid GND under the top tracks; In2 with SD_GND_REF (green) under the bottom run, joining USB_GND_REF on the west; the In2 hops into J401 at the bottom right.</figcaption></figure>
+  <figure><img src="img/t92c_kicad_inner.png" alt="KiCad inner layers" width="1452" height="1160" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b> of the same area, zones filled.</figcaption></figure>
+  <figure><img src="img/t92c_3d_top.jpg" alt="3D top" width="3252" height="3031" loading="lazy"><figcaption><b>3D, top.</b></figcaption></figure>
+  <figure><img src="img/t92c_3d_bottom.jpg" alt="3D bottom" width="3252" height="3031" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  <figure><img src="img/t92c_3d_area.jpg" alt="3D close-up" width="924" height="1414" loading="lazy"><figcaption><b>3D close-up</b> of the area from the bottom (mirrored): the bus comes down from the RV1106 at the top; U402 in the middle, U401 above J401’s contacts at the bottom.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>microSD bus routed</b> on the bottom, with your two picks: ESD between the tiles, short In2 hops into J401.</li>
+    <li><b>Lengths</b> 35.1–38.5 mm, spread 3.4 mm; R511 at the SoC end.</li>
+    <li><b>New GND strip on In2</b> under the bus, plus six stitching vias.</li>
+    <li><b>Schematic updated</b> to the new ESD pin use; all checks pass, parity 0, 22 connections left (4d audio).</li>
+    <li><b>Accepted gap</b>: the RV1106 escape vias have GND vias 1.3–2.9 mm away, not within 1 mm.</li>
+    <li><b>Decision</b>: approved by you on 2026-12-02 (“approve”). Next: 4d, the FPC B audio.</li>
+  </ul></div>
+</section>
+<section id="t92d" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-03</span> <span class="num">Step 4d · option B · FPC B audio (T92)</span></div>
+  <h2>The six audio lines run from the RV1106 through the AC caps to the ESD arrays and FPC B, out of the pocket’s new west exit</h2>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>Your pick: move the tap and C50.</b> Both changes were needed to open the west exit of the pocket next to the RV1106 audio pins:
+      <ul class="tight">
+        <li><b>USB D+ BC1.2 tap</b> to R27 runs 0.5 mm further north (y 142.27). The knee keeps its old shape: via, 0.23 mm south, one 45°, then west. The USB signal path is unchanged (<code>pathlen.py</code>: D+ 25.93, D− 26.16 mm, connector side, the same as 4b). KiCad’s net length for D+ drops 0.01 mm (33.51 → 33.50 mm), and the skew rule still passes.</li>
+        <li><b>C50</b> (U5 input cap) moved to (133.67, 146.10). That is a little west of the spot first suggested, because at (134.2, 145.5) its courtyard overlaps U5’s. The 5 V link to U5.VIN is redrawn with one 45°, and pad 2 has its own GND via.</li>
+        <li>The dead-end GND stubs at x 132 are gone. Their USB_GND_REF stitching via moves to (134.2, 151.3).</li>
+      </ul></li>
+    <li><b>The route</b>: 0.12 mm tracks, 0.25 mm pitch:
+      <ul class="tight">
+        <li>MIC0N/P and MIC1N/P go from pins 33–36 to <b>C1001–C1004</b>, now staggered in the pocket 1.6–2.5 mm from the pins. LINEOUT (pin 29) and MICBIAS (pin 32) run down the pocket’s west side.</li>
+        <li>The six lines leave west under the D+ tap and over C50, go down the west lobe on top (over solid In1 GND), and turn east into a <b>column of six vias</b> at x 134.79.</li>
+        <li>On the bottom they run south through the gap beside C72/R71/R72 (0.135 mm), then up to the top through a second via field.</li>
+        <li>On the top they run east under the microSD socket (its drawing marks no keep-out, <code>ShouHan_TF-PUSH.pdf</code> p.1) and drop through one via each onto the U1007/U1006 flow-through stubs, straight into J1002.</li>
+        <li>Lengths: LINEOUT 39.7, MICBIAS 39.3, MIC0 33.8/35.0, MIC1 36.2/37.3 mm, 3 vias each. Pin to cap 2.0–4.4 mm. These are audio signals, so the lengths don’t need matching.</li>
+      </ul></li>
+    <li><b>Found and fixed on the way: the In2 split.</b> In my first draft the six vias sat in a diagonal row 0.56 mm apart. Their In2 clearances merged into one slot across the 2.4 mm-wide 5 V neck between USB_GND_REF and the GND zone, and that cut U5’s 5 V input off the plane. Now the vias stand in one north–south column inside USB_GND_REF. The slot runs alongside the USB pair, 0.8 mm from it, and the 5 V neck is whole again (inner-layer figure).</li>
+    <li><b>Small moves</b>:
+      <ul class="tight">
+        <li>The USB return via beside the bottom USB vias moved 0.09 mm west and 0.15 mm south. Lane 0 now keeps the 0.15 mm Power clearance from it, and it is still next to the USB vias.</li>
+        <li>Each ESD array’s GND pins tie straight down to the FPC GND pads (pads 22 and 15), like the signal pins.</li>
+        <li>The drop vias are staggered by 0.18 mm where the pins are 0.5 mm apart.</li>
+      </ul></li>
+    <li><b>Checks</b> (<code>scratch/t92/t92d1.kicad_pcb</code>, zones filled and saved):
+      <ul class="tight">
+        <li>DRC: the 4 library warnings only (saved and refilled agree). Parity 0. Unconnected 22 → <b>0</b>.</li>
+        <li>angles 0, bend45 0, silk to edge 0, zone corners 0. Jagged-route check: 7 short / 32 zigzag, the same as 4c (no new hits).</li>
+      </ul></li>
+  </ul></div>
+  <div class="tldr"><b>Worth knowing</b><ul class="tight">
+    <li>On the bottom, the lines have GND (USB_GND_REF) above them only for the first half. The last ~5 mm run over the 5 V plane. That is fine for audio, but it is not a GND reference.</li>
+    <li>The second via field (bottom to top, at 135–136.4, 156–159) also merges into a short slot. It sits in open 5 V plane and cuts nothing off.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t92d_nets.png" alt="Audio nets" width="4400" height="4687" loading="lazy"><figcaption><b>The nets of this section</b>, coloured, with net names on the pads. Top and bottom copper; USB D+ and 5 V are included so the tap and C50 moves show.</figcaption></figure>
+  <figure><img src="img/t92d_kicad.png" alt="KiCad plot of the audio area" width="1084" height="2260" loading="lazy"><figcaption><b>KiCad plot of the audio area</b>, top red, bottom blue: (1) the six lines leave U100; (2) C1001–C1004 in the pocket; (3) USB D+ tap 0.5 mm north; (4) C50 at (133.67, 146.10); (5) the west exit; (6) top-to-bottom via column inside USB_GND_REF; (7) USB return via nudged; (8) bottom-to-top via field; (9) top rows under the microSD socket; (10) drop vias onto the ESD/FPC stubs.</figcaption></figure>
+  <figure><img src="img/t92d_board.png" alt="Whole board KiCad plot" width="4804" height="4537" loading="lazy"><figcaption><b>Whole board, KiCad plot</b>, with all routing so far. Nothing is left unrouted.</figcaption></figure>
+  <figure><img src="img/t92d_inner.png" alt="Inner layers" width="1512" height="1408" loading="lazy"><figcaption><b>Inner layers</b> of the area. In1 is solid GND under the top-layer lines. On In2, the via column sits at the east edge of USB_GND_REF (green), and the 5 V neck east of it, which feeds U5, stays connected.</figcaption></figure>
+  <figure><img src="img/t92d_kicad_inner.png" alt="KiCad inner layers" width="1152" height="1010" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b> of the same area, zones filled.</figcaption></figure>
+  <figure><img src="img/t92d_3d_top.jpg" alt="3D top" width="3252" height="3031" loading="lazy"><figcaption><b>3D, top.</b></figcaption></figure>
+  <figure><img src="img/t92d_3d_bottom.jpg" alt="3D bottom" width="3252" height="3031" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  <figure><img src="img/t92d_3d_area_top.jpg" alt="3D close-up top" width="723" height="1212" loading="lazy"><figcaption><b>3D close-up, top</b>: the four AC caps staggered under the RV1106, the lines heading west round U5, and the microSD socket at the bottom right.</figcaption></figure>
+  <figure><img src="img/t92d_3d_area_bottom.jpg" alt="3D close-up bottom" width="723" height="1212" loading="lazy"><figcaption><b>3D close-up, bottom</b> (mirrored): the six lines come down beside the buck tiles to U1007/U1006 and J1002 at the bottom left.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>Audio routed</b>: all six lines, from the RV1106 through C1001–C1004 to the ESD arrays and FPC B.</li>
+    <li><b>Your pick applied</b>: D+ tap 0.5 mm north. C50 went to (133.67, 146.10), a bit west of my first suggestion, to stay out of U5’s courtyard.</li>
+    <li><b>In2 kept whole</b>: the vias stand in a column, so U5’s 5 V feed stays on the plane.</li>
+    <li><b>All checks pass</b>: DRC clean, parity 0, <b>0 connections left</b>. The USB path is unchanged.</li>
+    <li><b>Decision</b>: approved by you on 2026-12-03 (“approve”).</li>
+    <li><b>Installed</b> on the main board on 2026-12-03 after a clean whole-board pass. Main DRC is clean (parity 0, 0 unconnected), and the PCBWay files are regenerated for the 80 × 74 mm board.</li>
+  </ul></div>
+</section>
+<section id="t96" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-03</span> <span class="num">Fix after the SI audit · HaLow SDIO GND reference (T95/T96)</span></div>
+  <h2>The HaLow SDIO bus gets its In2 GND strip back, so its bottom-layer run no longer sits on the 5 V plane or crosses into VDD_0V9</h2>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>The problem (SI audit, T95):</b> on board B, 70–80 % of the HaLow SDIO bottom-layer run sat over the In2 5 V plane, and its last 2–4 mm crossed onto the VDD_0V9 island. Crossing a plane split forces the return current to detour through capacitors. On the old board the GND strip <code>SDIO_GND_REF</code> (T59) fixed this, but it was deleted at placement v1 and never rebuilt.</li>
+    <li><b>The fix:</b> a new In2 GND zone <code>SDIO_GND_REF</code>, priority 5, with the same settings as <code>SD_GND_REF</code>. It is built with <code>cleanzone.py</code> from the seven SDIO nets’ bottom-layer lanes (margin 0.9 mm) plus three extra lanes:
+      <ul class="tight">
+        <li>one fills the 5 V notch that would have poked in between the two lane groups (note 3);</li>
+        <li>two fill the VDD_0V9 tongue between the groups at the RV1106 end (note 5).</li>
+      </ul>
+      The result is one outline with 23 corners (90/135/225/270°, 1.0 mm fillets), 0.815 mm from the SDIO track edges.</li>
+    <li><b>No routing changed:</b> tracks, vias and parts are byte-identical to the main board (2750 items, same hash). Only the zone was added.</li>
+    <li><b>Stitching:</b> 12 of the 13 SDIO vias have a GND via within 0.56–0.99 mm. The CMD via at the RV1106 end (142.84, 122.3) has its nearest one at 1.58 mm. A search out to 1.5 mm found no spot that keeps clearance on every layer. This is the same kind of gap you accepted at the microSD escape row.</li>
+    <li><b>Checks</b> (zones filled and saved; now the main board):
+      <ul class="tight">
+        <li>DRC: the 4 library warnings only, saved and refilled agree. Parity 0, unconnected 0.</li>
+        <li>Planes: every fill piece touches its own net (81 pieces, 0 dead). The 5 V plane has the same two pieces as before: the main plane, plus a 7.8 mm² piece at (146.6, 151.4) that was already there and has its own via. VDD_0V9 is one piece. Zone corners: 0 sharp.</li>
+        <li>SI audit after the fix: every SDIO bottom-layer segment runs over GND. The only gaps are via clearance holes, all within 0.40 mm of a hole.</li>
+      </ul></li>
+  </ul></div>
+  <div class="tldr"><b>Worth knowing</b><ul class="tight">
+    <li>The 5 V plane now passes the strip to the north (about 3 mm to the board edge) and south of the VDD_0V9 island. Only the HaLow FEM (0.4 A) is fed past the north side, and 3 mm of In2 copper is ample for that.</li>
+    <li>Not fixed here, from the same audit: the ESP32-C5 SPI clock and the expansion SPI0 lines also run on the bottom over the 5 V plane. They are slower and shorter, so I left them as they are. SD/SDIO crosstalk is higher than planned on PCBWay’s thicker layers (about 0.22 vs 0.08). That would mean a re-route, so the plan is to test it on the first boards.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t96_nets.png" alt="SDIO nets" width="4400" height="3469" loading="lazy"><figcaption><b>The nets of this section</b>, coloured, with net names on the pads: the seven SDIO nets and GND. The routing is unchanged.</figcaption></figure>
+  <figure><img src="img/t96_kicad.png" alt="KiCad plot of the SDIO area" width="1684" height="2180" loading="lazy"><figcaption><b>KiCad plot of the SDIO area</b>, top red, bottom blue. In2 is not shown here, so notes 3–5 and 8 point at In2 features (see the inner-layer figures): (1) HaLow-end vias, GND via 0.56 mm each; (2) west-group vias, GND via 0.56–0.71 mm; (3) the 5 V notch filled; (4) In2 GND under the whole bottom run; (5) the VDD_0V9 tongue filled; (6) RV1106-end vias, GND via 0.57 mm; (7) CMD via, nearest GND via 1.58 mm; (8) the VDD_0V9 island keeps its vias.</figcaption></figure>
+  <figure><img src="img/t96_board.png" alt="Whole board KiCad plot" width="4804" height="4537" loading="lazy"><figcaption><b>Whole board, KiCad plot.</b> Routing is the same as installed.</figcaption></figure>
+  <figure><img src="img/t96_inner.png" alt="Inner layers" width="2312" height="1424" loading="lazy"><figcaption><b>Inner layers</b> of the area. On In2 (right), the new GND strip (green) lies under every bottom-layer SDIO line from the HaLow module down to the RV1106 vias. The 5 V plane (blue) and the VDD_0V9 island (orange) wrap around it in one piece each. In1 (left) is solid GND under the top-layer ends.</figcaption></figure>
+  <figure><img src="img/t96_kicad_inner.png" alt="KiCad inner layers" width="1752" height="1010" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b> of the same area, zones filled.</figcaption></figure>
+  <figure><img src="img/t96_3d_top.jpg" alt="3D top" width="3252" height="3031" loading="lazy"><figcaption><b>3D, top.</b> Unchanged, because the fix is on an inner layer.</figcaption></figure>
+  <figure><img src="img/t96_3d_bottom.jpg" alt="3D bottom" width="3252" height="3031" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored).</figcaption></figure>
+  <figure><img src="img/t96_3d_area_top.jpg" alt="3D close-up top" width="1125" height="1213" loading="lazy"><figcaption><b>3D close-up, top</b>: the HaLow module (top) and the RV1106 (bottom).</figcaption></figure>
+  <figure><img src="img/t96_3d_area_bottom.jpg" alt="3D close-up bottom" width="1125" height="1213" loading="lazy"><figcaption><b>3D close-up, bottom</b> (mirrored): the SDIO run between them.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>Fixed</b>: the HaLow SDIO bus has In2 GND under its whole bottom-layer run again, and no longer crosses the 5 V / VDD_0V9 split.</li>
+    <li><b>Only a zone was added</b>: no tracks, vias or parts moved.</li>
+    <li><b>All checks pass</b>: DRC clean, parity 0, 0 unconnected. The 5 V plane and the VDD_0V9 island are each still in one piece.</li>
+    <li><b>One gap</b>: the CMD via at the RV1106 end has its nearest GND via at 1.58 mm. There is no room for a closer one.</li>
+    <li><b>Decision</b>: approved by you on 2026-12-03 (“yes”).</li>
+    <li><b>Installed</b> on the main board on 2026-12-03. Main DRC is clean (parity 0, 0 unconnected), and the PCBWay files are regenerated. Only the In2 Gerber changed; BOM and placement files are identical.</li>
+  </ul></div>
+</section>
+<section id="t97" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-03, installed</span> <span class="num">Wasted copper · the U801 pocket above REVISION 1 (T97)</span></div>
+  <h2>The C5 3.3 V branch now hugs C5_EN, so the empty pocket under the ESP32-C5 fills with GND; 23 vias bring back most of the other dead pour</h2>
+  <div class="tldr"><b>What was done</b><ul class="tight">
+    <li><b>Why the area was empty:</b> the bottom-layer GND pour under U801 (x 156–173, y 131–139, about 96 mm²) was walled in by the C5 tracks and had no GND via inside. KiCad removes pour like that as an island.</li>
+    <li><b>Your pick: re-trace the top track</b> (instead of vias in the pocket). The VCC3V3_C5 branch to R802 (BOOT pull-up) used to run west along y 131.6 and diagonally down the east side. It now runs on the bottom next to C5_EN: along the C5_EN row at y 138.65 (0.39 mm edge gap), then up its west side at x 156.05 (0.19 mm gap), straight into R802. It stays 0.2 mm wide, every bend is 45°, and it is 25.2 mm long. That is fine for a pull-up feed. With the north and east walls gone, the pocket fills from the pour to the north.</li>
+    <li><b>R802 turned 90°</b> (your ask): it now stands upright at (157.5, 131.79) on the bottom. Pad 1 (3.3 V) sits on the end of the branch row at y 132.3, so the old three-bend hook into the pad is now one straight run. Pad 2 (C5_BOOT) takes its track from the BOOT via with one 45° bend, 0.38 mm longer than before.</li>
+    <li><b>REVISION 1 text moved</b> (your ask: bottom right, by DC IN, as seen from the bottom). It is now on the bottom silkscreen centred over the DC IN terminal J2, at (112.55, 156.98), in the clear area above it. Before, it sat over C802, 2 vias and 3 tracks, so the solder-mask openings would have cut pieces out of the letters. Now the whole 18.2 × 4.2 mm text is on plain copper with at least 0.3 mm to every via, pad, part outline and other silk. Size and text unchanged.</li>
+    <li><b>Bottom logo moved</b> (your ask: the empty space on the right, centred). The teapot logo with “Teapotlabs” and “LinkNode” (19.5 × 7.9 mm) moved as one block, same size, to the large clear area at the board’s west side. That is the right side when you look at the bottom. It is centred in that clear area (x 108.8–129.3, y 106.7–120.4), which keeps 0.3 mm or more from every pad, via, part outline and other silk.</li>
+    <li><b>Teapot logo copied to the top</b> (your ask: between BAT and HaLow, larger, centred). It is a new board-only footprint, LOGO2, using a new library footprint <code>linknode:TeapotLogo_Top</code> (the same logo at 1.5×, 12.3 × 8.3 mm; 2× was too large). It is centred in the clear area between the BAT connector J3 and the HaLow module U701, at (121.05, 114.0). That area runs x 112.8–129.3, y 107.6–120.4, so the logo has about 2 mm of space on every side and 0.3 mm or more from every pad, via, part outline and the BAT “+/−” marks. It is not in the BOM or the placement file, like the bottom logo.</li>
+    <li><b>WiFi label moved</b> (your ask). “WiFi 2.4GHz 5GHz” sat by the bottom edge next to the microSD socket, about 21 mm from the ESP32-C5 antenna connector. That U.FL is on the module itself (WROOM-1U, south-west corner). The label is now just below the module, right under the connector, at (156.63, 151.85). At 1.0 mm it doesn’t fit anywhere near: the free strip between the module and U10/C100/L10 is only 2.5 mm tall and 12 mm wide. So it is now 0.8 mm text with a 0.16 mm stroke, the same as the PWR label. It still has 0.3 mm or more to every via, pad, part outline and other silk.</li>
+    <li><b>Dropped with it:</b> the stitching vias in the pocket, and the two EPAD thermal vias Espressif shows (datasheet p.55, Fig. 11-2). The new track runs exactly on that row of the EPAD gaps. Espressif says soldering the EPAD to the base board is “not a must” (p.50).</li>
+    <li><b>Rest of the board:</b> one GND via (0.4/0.2, the board’s stitching via) in each removed island of 1.5 mm² or more, wherever a point is free. Free means it keeps the 0.15 mm Power clearance on all four layers and the hole-to-hole rule, sits 1 mm or more from other vias where In2 is a power plane (so the plane clearances don’t merge into slots), and is outside every part courtyard. <b>23 vias</b> placed (figure: via map).</li>
+    <li><b>Result:</b> pour removed as islands went from <b>336 mm² to 127 mm²</b> (top 146 → 69, bottom 187 → 56; turning R802 adds 0.3 mm² of sliver).
+      <ul class="tight">
+        <li>What remains is 161 small slivers, mostly under 1.5 mm², between dense tracks where no via fits.</li>
+        <li>The largest left is 11.9 mm² on the bottom between the HaLow SDIO lines, under the U701 module’s courtyard. I didn’t put vias under the HaLow module without Heltec guidance.</li>
+      </ul></li>
+    <li><b>Checks</b> (<code>scratch/t97/drc_r8/linknode.kicad_pcb</code>, zones filled and saved): DRC shows the 4 library warnings only, saved and refilled agree. Parity 0, unconnected 0. Every fill piece touches its own net (104 pieces, 0 dead). Track angles 0, 45° bends 0, silk near the edge 0.</li>
+    <li><b>Installed on the main board</b> (2026-12-03, your “approve”). The main board is now this copy, plus the new logo footprint <code>linknode:TeapotLogo_Top</code> in the project library; the old board and fab files are kept in <code>hardware/kicad/backup/T97_install_pre/</code>. DRC on the main board, saved and refilled: the 4 library warnings only, parity 0, unconnected 0. PCBWay files regenerated: 23 more drill holes (546 plated), new copper, mask and silkscreen layers, and R802’s new position and angle in the placement file. The BOM and the job file are unchanged.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t97_bfill_before.png" alt="Bottom fill before" width="720" height="672" loading="lazy"><figcaption><b>Bottom-layer GND fill, before</b> (light blue = copper). Red box: the REVISION 1 text as it was, over C802, vias and tracks. The white pocket under U801 above it is walled in by the old VCC3V3_C5 route along y 131.6 and the diagonal.</figcaption></figure>
+  <figure><img src="img/t97_bfill_after.png" alt="Bottom fill after" width="720" height="672" loading="lazy"><figcaption><b>Bottom-layer GND fill, after.</b> The branch hugs C5_EN, the pocket is GND, joined to the pour to the north, and the REVISION 1 text has moved away to DC IN.</figcaption></figure>
+  <figure><img src="img/t97_viamap.png" alt="Via map" width="2298" height="1100" loading="lazy"><figcaption><b>Where the 23 new GND vias went</b> (red rings), over the top and bottom GND fill after the change. Each one reconnects an island on one or both outer layers.</figcaption></figure>
+  <figure><img src="img/t97_nets.png" alt="C5 nets" width="4400" height="3460" loading="lazy"><figcaption><b>The nets of this section</b>, coloured, with net names on the pads: VCC3V3_C5, the C5 control and SPI lines, and GND.</figcaption></figure>
+  <figure><img src="img/t97_kicad.png" alt="KiCad plot of the U801 area" width="1801" height="2300" loading="lazy"><figcaption><b>KiCad plot of the U801 area</b>, top red, bottom blue: (1) R802, turned 90°, with pad 1 on the branch end; (2) new: up the west side along C5_EN; (3) new: along the C5_EN row; (4) joins the old track to U801 3V3; (5) old route along y 131.6 removed; (6) old diagonal removed, pocket now GND; (7) the REVISION 1 text was here; (8) WiFi label, moved under the C5 antenna connector.</figcaption></figure>
+  <figure><img src="img/t97_board.png" alt="Whole board KiCad plot" width="4804" height="4537" loading="lazy"><figcaption><b>Whole board, KiCad plot</b>, with the new vias.</figcaption></figure>
+  <figure><img src="img/t97_inner.png" alt="Inner layers" width="2472" height="1468" loading="lazy"><figcaption><b>Inner layers</b> of the area. In1 is solid GND. In2 is the 5 V plane under the C5 bottom tracks, unchanged.</figcaption></figure>
+  <figure><img src="img/t97_kicad_inner.png" alt="KiCad inner layers" width="1872" height="1070" loading="lazy"><figcaption><b>KiCad plot of In1 / In2</b> of the same area, zones filled.</figcaption></figure>
+  <figure><img src="img/t97_3d_top.jpg" alt="3D top" width="3252" height="3031" loading="lazy"><figcaption><b>3D, top:</b> the 1.5× teapot logo between BAT and the HaLow module (upper left).</figcaption></figure>
+  <figure><img src="img/t97_3d_bottom.jpg" alt="3D bottom" width="3252" height="3031" loading="lazy"><figcaption><b>3D, bottom</b> (mirrored, as you see it from below): the logo block on the right, REVISION 1 above DC IN at the lower right.</figcaption></figure>
+  <figure><img src="img/t97_3d_area_top.jpg" alt="3D close-up top" width="1205" height="1294" loading="lazy"><figcaption><b>3D close-up, top</b>: U801, the ESP32-C5 module, with the WiFi label under its antenna connector.</figcaption></figure>
+  <figure><img src="img/t97_3d_area_bottom.jpg" alt="3D close-up bottom" width="1204" height="1294" loading="lazy"><figcaption><b>3D close-up, bottom</b> (mirrored): the old pocket is now copper and the re-routed branch runs beside C5_EN.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>Area above REVISION 1 fixed</b>: the 3.3 V branch to R802 now hugs C5_EN, so the 96 mm² pocket is GND.</li>
+    <li><b>Less wasted copper</b>: 23 GND vias, and dead pour goes from 336 to 127 mm². What remains is slivers with no room for a via.</li>
+    <li><b>Dropped</b>: the EPAD thermal vias, because the new track uses their row. Espressif calls EPAD soldering optional.</li>
+    <li><b>Silkscreen tidied</b>: R802 turned 90°, the WiFi label sits under the C5 antenna, the logo block moved to the clear area at the board's west side, a 1.5× teapot logo is on top, and REVISION 1 sits above DC IN.</li>
+    <li><b>All checks pass</b>: DRC clean, parity 0, 0 unconnected, no dead copper.</li>
+    <li><b>Installed</b> on the main board 2026-12-03; PCBWay files regenerated (546 plated holes).</li>
+  </ul></div>
+</section>
+
+<section id="t98" class="approved">
+  <div><span class="pill ok">info</span> <span class="num">Longest nets on the installed board (T98)</span></div>
+  <h2>VCC_3V3 has the most track, 119.7 mm; VSYS has the longest single run, 95.3 mm; the longest signal is the battery TS line, 49.2 mm</h2>
+  <div class="tldr"><b>What was measured</b><ul class="tight">
+    <li><b>Two lengths per net</b> (<code>hardware/tools/netlenmap.py</code>, pcbnew on <code>hardware/kicad/linknode.kicad_pcb</code>):
+      <ul class="tight">
+        <li><b>Total</b>: every track of the net, all layers and branches added up. This is what KiCad's Net Inspector shows (via barrels not counted).</li>
+        <li><b>Longest pad-to-pad</b>: the longest copper path between any two pads of the net. Copper pours and planes are not counted, so plane nets (VCC5V0_SYS, VDD_0V9, GND) show only their short track stubs.</li>
+      </ul></li>
+    <li><b>Longest nets overall</b> (GND left out: its 104 mm of track is short stubs into the pour):
+      <ul class="tight">
+        <li>VCC_3V3: 119.7 mm total, 36 pads; longest run 68.5 mm (FPC B J1002 pin 10 to C630).</li>
+        <li>VSYS: 108.5 mm total; longest run <b>95.3 mm</b>, from the hold-off divider R303 at the west edge to the GPS backup LDO U22 in the north-east corner. This is the longest single run on the board: the 0.15 mm VSYS feed to the GPS rails (T92a).</li>
+        <li>VCC_1V8 93.2 mm, VBUS 71.2 mm, VCC3V3_HALOW 68.1 mm, VCC3V3_C5 58.9 mm.</li>
+      </ul></li>
+    <li><b>Longest signal nets</b>: TS (battery thermistor) 49.2 mm, GPS_PWR_EN 48.1 mm, C5_SPI_CS 47.7 mm, CHG_INT 43.9 mm, QON (PWR button) 43.5 mm, C5_EN 42.9 mm, HALOW_FEM_EN 41.6 mm, C5_SPI_MISO 40.2 mm.
+      <ul class="tight">
+        <li>All but the C5 SPI lines are slow control or sense lines, where length does not matter.</li>
+        <li>The C5 SPI lines (CS 47.7, MISO 40.2, MOSI 39.1 mm) are the longest fast signals. At roughly 6–7 ps/mm that is about 0.3 ns of delay, small even if the SPI clock ran at 40 MHz (25 ns period).</li>
+      </ul></li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/longest_all.png" alt="Longest nets map" width="2522" height="1818" loading="lazy"><figcaption><b>The 8 longest nets</b> (GND left out), each in its own colour, with all other copper in grey. Both copper layers and the inner hops are drawn; dots are pads and vias.</figcaption></figure>
+  <figure><img src="img/longest_sig.png" alt="Longest signal nets map" width="2522" height="1818" loading="lazy"><figcaption><b>The 8 longest signal nets</b> (power nets left out). Blue is the battery TS line from the NTC connector to the charger; teal, red and dark green are the RV1106 → ESP32-C5 SPI CS, MISO and EN lines.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li><b>Most track</b>: VCC_3V3, 119.7 mm over 36 pads.</li>
+    <li><b>Longest single run</b>: VSYS, 95.3 mm, from the hold-off at the west edge to the GPS LDO in the north-east.</li>
+    <li><b>Longest signal</b>: battery TS, 49.2 mm (slow). The longest fast signal is C5_SPI_CS, 47.7 mm, which is fine for SPI.</li>
+    <li><b>Full list</b>: <code>scratch/t98/longest_all.csv</code> and <code>longest_sig.csv</code> (top 20 each).</li>
+  </ul></div>
+</section>
+<section id="t99" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-03, installed</span> <span class="num">Group lines and labels on the top silkscreen (T99)</span></div>
+  <h2>The top side is split into 10 labelled groups with dash-dot lines, in the bwlc1a tracker-c0 style; silkscreen only</h2>
+  <div class="tldr"><b>What changed</b> (copy <code>scratch/t99/drc_c/linknode.kicad_pcb</code>, script <code>scratch/t99/zones.py</code>)<ul class="tight">
+    <li><b>Style copied from tracker-c0</b> (<code>~/Developments/bwlc1a/tracker-c0/hardware/kicad/tracker-c0.kicad_pcb</code>):
+      <ul class="tight">
+        <li>Lines: F.Silkscreen, 0.15 mm wide, dash-dot-dot, horizontal and vertical only, ending at parts or 1 mm from the edge.</li>
+        <li>Labels: 1.0 mm bold knockout text (white box, letters cut out), flat or turned 90° where the space is tall. This matches the existing BAT/USB/DC IN labels.</li>
+      </ul></li>
+    <li><b>Groups follow the schematic sheets</b> of the top-side parts:
+      <ul class="tight">
+        <li><b>BATT</b>: J3, J4, protection U3/Q5/Q6.</li>
+        <li><b>HOLD-OFF</b>: comparator U30/U31 and Q9/Q10/Q12.</li>
+        <li><b>5V</b>: the TPS61089 boost U4/L2 and its capacitors.</li>
+        <li><b>CHARGER</b>: BQ25798 U2/L1, input FETs, DC IN, USB-C, PWR.</li>
+        <li><b>HALOW</b>: U701, its 3.3 V buck U11, the FEM switches and the antenna match.</li>
+        <li><b>RV1106</b>: U100 and its crystals.</li>
+        <li><b>SOC PWR</b>: the four SoC bucks U5–U8.</li>
+        <li><b>GNSS</b>: U20, its LDOs and its U.FL.</li>
+        <li><b>ESP32-C5</b>: U801 and its 3.3 V buck U10.</li>
+        <li><b>microSD</b>: J401.</li>
+      </ul></li>
+    <li><b>Lines stop where two groups touch.</b> The breaks are at R1006/U20, U21/U801, R512 and the U701 pin-1 mark, as tracker-c0 does. The logo area between BAT and HaLow belongs to no group.</li>
+    <li><b>"SD" label moved.</b> It was still at (153.7, 143.3) from the old board, among the SoC bucks and 11 mm from the card slot. It is replaced by a vertical "microSD" beside J401.</li>
+    <li><b>Antenna labels removed</b> (owner 2026-12-03): "WiFi HaLow", "GPS" and "WiFi 2.4GHz 5GHz" are gone. Each U.FL now sits inside its group (HALOW, GNSS, ESP32-C5).</li>
+    <li><b>Kept as they were</b>: the connector labels BAT, NTC, DC IN, PWR and USB.</li>
+    <li><b>Logo area, bottom-right corner reversed</b> (owner 2026-12-03): the RV1106 group used to step up into the logo area at y 118.6 (x 124.6–129.9). Now the logo area steps down instead: its east side is x 128.75 and it drops to y 126.5, into the empty patch west of the RV1106, beside the 5V group. The logo itself has not moved.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t99_3d_top.jpg" alt="3D render, top, with group lines and labels" width="3252" height="3031" loading="lazy"><figcaption><b>3D, top.</b> The 10 groups with their dash-dot lines and bold labels.</figcaption></figure>
+  <figure><img src="img/t99_3d_logo.jpg" alt="3D close-up of the logo area" width="1285" height="1213" loading="lazy"><figcaption><b>3D close-up, logo area.</b> The bottom-right corner now steps down to y 126.5 beside the 5V group, so the logo has free board below and to the right.</figcaption></figure>
+  <figure><img src="img/t99_board.png" alt="KiCad plot, whole board, with group lines" width="4804" height="4537" loading="lazy"><figcaption><b>Whole board, KiCad plot</b>, with the silkscreen in yellow over the copper.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>Checks</b><ul class="tight">
+    <li><b>Placement check</b> (zones.py): no line or label within 0.15 mm of a top pad, over a part body, within 0.1 mm of other silkscreen, or within 1 mm of the edge. Labels also keep 0.15 mm from every line.</li>
+    <li><b>silkedge</b>: 0 texts closer than 1.0 mm to the edge (H-21).</li>
+    <li><b>DRC</b>, saved and refilled: lib_footprint_mismatch 4 only (unchanged); parity 0; unconnected 0.</li>
+    <li><b>Copper untouched</b>: tracks, vias, footprints and zones identical to main. The diff is the 43 line segments and 10 labels added, minus the old "SD" text and the 3 antenna labels.</li>
+  </ul></div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li>The top side now has 10 labelled groups (BATT, HOLD-OFF, 5V, CHARGER, HALOW, RV1106, SOC PWR, GNSS, ESP32-C5, microSD), drawn in the tracker-c0 style.</li>
+    <li>Silkscreen only. DRC, parity and unconnected are the same as main.</li>
+    <li>The stale "SD" label is now "microSD" beside the card slot. The WiFi HaLow, GPS and WiFi 2.4GHz 5GHz labels are removed.</li>
+    <li>The logo area's bottom-right corner now steps down rather than up, so the logo has more room.</li>
+    <li><b>Approved 2026-12-03 together with T100 and installed on main</b>; the fab files are regenerated (see T100).</li>
+  </ul></div>
+</section>
+<section id="t100" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-03, installed</span> <span class="num">Indonesian archipelago on the bottom silkscreen (T100)</span></div>
+  <h2>A 23.5 mm silhouette of Indonesia at 45°, Sumatra high and Papua low, in the lower-left area seen from below</h2>
+  <div class="tldr"><b>What changed</b> (copy <code>scratch/t100/drc_e/linknode.kicad_pcb</code>, built on the T99 copy)<ul class="tight">
+    <li><b>Outline</b>: Natural Earth 1:50m countries (public domain), the Indonesia feature. That includes Kalimantan, Papua and West Timor, as the country is usually drawn.
+      <ul class="tight">
+        <li>Projected flat (fine this close to the equator) and scaled to 23.5 mm wide.</li>
+        <li>Smoothed to 0.015 mm.</li>
+        <li>36 islands kept. 97 islands under 0.04 mm² were dropped because they are too small to print.</li>
+      </ul></li>
+    <li><b>New library footprint</b> <code>linknode:IndonesiaMap</code> (filled silkscreen; board-only, not in the BOM or the pick-and-place), made by <code>scratch/t100/mkmap.py</code>. On the board it is LOGO3, on the bottom.</li>
+    <li><b>Where and how</b> (owner 2026-12-03: "put in on an 45 angle in the bottom left area", then "sumatra high papua low", then "move the map a bit up and left so its centered around the empty space", then "bit more to the top left"):
+      <ul class="tight">
+        <li>Seen from below, it is in the empty lower-left area, towards its upper left, with clear space above FPC B (board x 154.2–169.2, y 132.7–154.7, under the ESP32-C5).</li>
+        <li>It is turned 45° so the archipelago falls to the right: Sumatra stands at the top left and Papua sits at the bottom right. It is mirrored so it reads correctly from below, with north towards the upper right.</li>
+        <li><code>scratch/t100/fitmap.py --fall</code> searched the bottom free space for the largest map at this angle: full size fits. The centre was then moved, as the owner asked, 2.3 mm left and 3.95 mm up seen from below, to (161.7, 143.7). That spot is inside the range where it fits, and no vias end up under it.</li>
+        <li>Footgun: KiCad's left/right flip leaves the footprint mirrored top-to-bottom plus 180°, so the orientation for this turn is −135°, not 45°.</li>
+      </ul></li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t100_3d_bottom.jpg" alt="3D render, bottom, with the Indonesia silhouette at 45 degrees" width="3252" height="3031" loading="lazy"><figcaption><b>3D, bottom</b> (seen from below). The map is in the empty lower-left area, towards its upper left, clear of FPC B.</figcaption></figure>
+  <figure><img src="img/t100_3d_map.jpg" alt="3D close-up of the Indonesia silhouette" width="1084" height="1293" loading="lazy"><figcaption><b>3D close-up.</b> Sumatra stands at the top, then Java and the Lesser Sunda chain run down to Papua at the bottom right; Kalimantan, Sulawesi and Maluku lie to their right.</figcaption></figure>
+  </div>
+  <div class="tldr"><b>Checks</b><ul class="tight">
+    <li>The map keeps 0.15 mm from every bottom pad and 0.1 mm from other bottom silkscreen, stays off every bottom part body, and is at least 1 mm from the edge. No vias are under it.</li>
+    <li><b>DRC</b>, saved and refilled: lib_footprint_mismatch 4 only (unchanged); parity 0; unconnected 0. silkedge 0.</li>
+  </ul></div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li>Indonesia silhouette, 23.5 mm, at 45° with Sumatra high and Papua low, in the empty lower-left area seen from below, towards its upper left.</li>
+    <li>Silkscreen only; DRC, parity and unconnected are unchanged.</li>
+    <li><b>Approved 2026-12-03 together with T99 and installed on main</b> (backup <code>hardware/kicad/backup/T99_T100_install_pre/</code>). Main DRC, saved and refilled: lib_footprint_mismatch 4 only; parity 0; unconnected 0; silkedge 0. Fab files regenerated (<code>t86_fab.py</code>): ignoring dates, only the two silkscreen Gerbers changed; drill, BOM, placement and job file are the same.</li>
+  </ul></div>
+</section>
+<section id="t101" class="approved">
+  <div><span class="pill ok">✓ approved 2026-12-04, installed</span> <span class="num">Fill the 5 V notch in the In2 SDIO GND strip (T101)</span></div>
+  <h2>The 5 V pocket at the strip's north-west corner is now In2 GND; the strip has one straight west edge</h2>
+  <div class="tldr"><b>What changed</b> (copy <code>scratch/t101/drc/linknode.kicad_pcb</code>, In2 zone only)<ul class="tight">
+    <li><b>The notch</b> (left open in T96): a dead-end 5 V pocket of about 4 × 2.3 mm (x 131.3–135.3, y 104.25–106.5) between the HaLow-end and west lane groups of <code>SDIO_GND_REF</code>. It held only a GND via and some bottom-layer tracks: no 5 V via, so nothing used it.</li>
+    <li><b>How</b> (owner 2026-12-03: "do fill"): the strip was rebuilt with <code>hardware/tools/cleanzone.py</code>, using the same nets, margin (0.9 mm) and extra lanes as T96, plus one extra lane through the pocket at y 105.2. Rebuilt without that lane, it reproduces main exactly (207.1 mm², 23 points), so only the new lane changed anything. A 0.1 mm jog where two 45° edges met was merged into one straight diagonal (a 0.07 mm shift, pcbnew).</li>
+    <li><b>Result</b>: the west edge now runs straight up x 131.3 to the north diagonal. The outline went from 23 to 18 points; corners are 90/135/225/270° only, 0 sharp, 1.0 mm fillet. The strip's fill is +12.1 mm² (195.2 → 207.3), and the 5 V plane is −10.2 mm².</li>
+    <li>The GND via at (133.24, 104.64) now sits inside the strip. The HaLow 3.3 V vias at (130.15, 104.44) and (130.4, 103.49) stay in the 5 V plane, 0.9–1.2 mm from the new edge.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t101_inner_before.png" alt="Inner layers before: In2 strip with the 5 V notch" width="1832" height="1018" loading="lazy"><figcaption><b>Before (main), In1 | In2.</b> The rectangular 5 V notch is at the strip's north-west corner (right panel, upper left of the green).</figcaption></figure>
+  <figure><img src="img/t101_inner.png" alt="Inner layers after: notch filled" width="1832" height="1018" loading="lazy"><figcaption><b>After, In1 | In2.</b> The notch is GND; the west edge is one straight line.</figcaption></figure>
+  <figure><img src="img/t101_kicad.png" alt="KiCad plot of the strip corner with notes" width="1324" height="1420" loading="lazy"><figcaption><b>KiCad plot</b> of the area with notes.</figcaption></figure>
+  <figure><img src="img/t101_kicad_inner.png" alt="KiCad In1 and In2 plot" width="1392" height="710" loading="lazy"><figcaption><b>KiCad's own In1/In2 plot</b> (kicad-cli, zones filled).</figcaption></figure>
+  </div>
+  <div class="tldr"><b>Checks</b><ul class="tight">
+    <li><b>DRC</b>, saved and refilled: lib_footprint_mismatch 4 only (unchanged); parity 0; unconnected 0.</li>
+    <li>5 V plane: still the same 2 fill pieces as main (the main plane, plus the small piece at (146.6, 151.4), which has its own via). Tracks, vias and footprints are untouched.</li>
+    <li>No 3D render: the change is on an inner layer and cannot be seen from outside.</li>
+  </ul></div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li>The 5 V notch is filled; the SDIO GND strip is one clean shape.</li>
+    <li>In2 only; DRC, parity and unconnected are unchanged; the 5 V plane is still whole.</li>
+    <li><b>Installed on main 2026-12-04</b> (owner: "t101 approve"; backup <code>hardware/kicad/backup/T101_install_pre</code>). Main: DRC saved = refilled = lib_footprint_mismatch 4, parity 0, unconnected 0; strip 18 corners, 0 sharp. Fab files regenerated (<code>t86_fab.py</code>): only <code>linknode-In2_Cu.g2</code> changed (dates ignored); 298 placements, 90 BOM lines, 16-file zip.</li>
+  </ul></div>
+</section>
+<section id="t102" class="approved">
+  <div><span class="pill ok">info</span> <span class="num">New PCBWay quote for board B (T102)</span></div>
+  <h2>Board B costs about the same as the old 78 × 62 mm board: $109.85 a board at 10, $57.59 at 100 (ENIG)</h2>
+  <div class="tldr"><b>How</b><ul class="tight">
+    <li>PCBWay's public instant-quote calculators (<a href="https://www.pcbway.com/orderonline.aspx">PCB</a>, <a href="https://www.pcbway.com/quotesmt.aspx">SMT assembly</a>), queried 2026-12-03 through their price backend with board numbers only: no account, no file upload, no personal data. Each request carried the calculator page's full default form, with only the spec fields changed. Raw replies are in <code>scratch/t102/pcbway_raw.json</code>, and the clean numbers in <code>pcbway_quotes.json</code>.</li>
+    <li><b>PCB spec:</b> FR-4 TG150, 4 layers, 80 × 74 mm, 1.6 mm, 1 oz copper (the form's lowest for inner layers), 4/4 mil (the narrowest track is 0.12 mm and the USB gap 0.127 mm), 0.2 mm smallest hole, tented vias, green/white, single pieces, standard build, no impedance control.</li>
+    <li><b>Assembly spec:</b> turnkey, both sides, 90 unique parts, 295 SMD + 3 through-hole (J2, J3, J4), 9 fine-pitch "BGA/QFP" parts: RV1106, charger U2, GPS, C5 and HaLow modules, USB-C, microSD and the two FPC connectors (the FPCs are new since the last count of 7).</li>
+    <li><b>The calculator honours the inputs</b> (qty 10, HASL, $56.95): 2 layers gives $19.22, 3/3 mil $307.04, a 0.15 mm hole $367.89, and impedance control $105.51.</li>
+  </ul></div>
+  <div class="tldr"><b>Bare PCB</b><ul class="tight">
+    <li>HASL lead-free: $32.20 (5), $56.95 (10), $180.27 (100).</li>
+    <li>ENIG: $62.04 (5), $87.47 (10), $122.67 (20), $165.54 (50), $219.35 (100).</li>
+    <li>Build time: 4–5 days (6–7 days at 100).</li>
+    <li>Against 2026-11-23: the same at 5 and 10; at 100, HASL +$14.00 and ENIG +$21.40 (the board is 16 % bigger).</li>
+  </ul></div>
+  <div class="tldr"><b>Assembly</b> (labour only; no PCB, no parts)<ul class="tight">
+    <li>Turnkey (PCBWay buys the parts): $277.41 (5), $504.11 (10), $843.14 (20), $982.86 (50), $1052.34 (100). Build time 5–6 days.</li>
+    <li>Kitted (you send the parts): $369.88 (5), $672.14 (10), $1403.12 (100).</li>
+    <li>Against 2026-11-23: −$2.28 at 5, −$4.56 at 10, +$17.50 at 100 (2 more fine-pitch parts, 1 more unique part).</li>
+    <li>Stencil: no line in the assembly reply. Ordered with the PCB, it is $15.00, and the same $15.00 for separate top and bottom stencils.</li>
+  </ul></div>
+  <div class="tldr"><b>Per board, ENIG</b> (PCB + assembly from this quote; parts at the 2026-11-23 LCSC prices, not re-priced)<ul class="tight">
+    <li><b>10 boards: $109.85</b> (parts 50.69 + PCB 8.75 + assembly 50.41); the order is $1098.48. Last time $110.31.</li>
+    <li><b>100 boards: $57.59</b> (parts 44.87 + PCB 2.19 + assembly 10.52); the order is $5758.69. Last time $57.20.</li>
+    <li>HASL instead: $106.80 at 10 and $57.20 at 100.</li>
+    <li>5 boards: PCB + assembly come to $339.45 ($67.89 a board) before parts.</li>
+  </ul></div>
+  <div class="tldr"><b>Not included or not checked</b><ul class="tight">
+    <li>The parts were not re-priced today. The BOM changed by one line (Q8 AO3401A → AO3400A, T93, a few cents).</li>
+    <li>PCBWay's parts markup (not published; set after their BOM review), shipping (form default: US, DHL), duties and VAT, and attrition.</li>
+    <li>The HT-HC01 V2 is not at LCSC: consign it, or have PCBWay buy it from Heltec ($11.90 each, already counted in the parts figure).</li>
+    <li>PCBWay prints its order number on the board unless you pay $1.50 to remove it.</li>
+    <li>"Final price is subject to our review" (PCBWay). Upload the files in <code>hardware/kicad/production/</code> to get the binding price.</li>
+  </ul></div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li>10 boards, ENIG, assembled: about $1,100 ($109.85 each). 100 boards: about $5,760 ($57.59 each).</li>
+    <li>About the same as the old board: the bigger board and 2 more fine-pitch parts add about $0.40 a board at 100.</li>
+    <li>The binding price needs the files uploaded to PCBWay. I will only do that when you say so.</li>
+  </ul></div>
+</section>
+<section id="t103" class="approved">
+  <div><span class="pill ok">info</span> <span class="num">Cost-down options (T103)</span></div>
+  <h2>Quantity and the two big chips move the price; the layout barely does</h2>
+  <div class="tldr"><b>Where the money is</b> (2026-11-23 LCSC prices, PCBWay calculator 2026-12-03/04, ENIG)<ul class="tight">
+    <li>Parts at 100: RV1106G3 $21.14, HT-HC01 $11.90, ESP32-C5 $4.17, BQ25798 $2.04, GPS $1.30 = 90 % of $44.87; the other 84 lines $4.32.</li>
+    <li>Assembly at 10 boards is priced per placement: about $0.17 per part per board (150/200/250/280/295 SMD parts → $258.14/$334.21/$435.64/$481.29/$504.11 per order).</li>
+    <li>At 10 boards, top-side only, fewer unique parts (75 or 60), panelising and "combo" sourcing change nothing ($504.11). At 100: top-side only −$0.96 a board, 60 unique parts −$0.64, panel and combo nothing.</li>
+  </ul></div>
+  <div class="tldr"><b>50 boards</b><ul class="tight">
+    <li>As designed: parts $2,308.53 + PCB $165.54 + assembly $982.86 = <b>$3,456.93 ($69.14 a board)</b>.</li>
+    <li>Without the GPS and the ESP32-C5 (27 parts: both sheets, the C5 buck U10/L10 and its passives, R512): parts $1,983.21 + PCB $165.54 + assembly $913.88 = <b>$3,062.63 ($61.25 a board)</b>. Loses the 2.4 GHz mesh, the phone hotspot and GPS time/position.</li>
+    <li>RV1106G2 instead of the G3: about −$10.20 a board (128 MB RAM; H-1 chose the G3).</li>
+    <li>Excluded: shipping, duties/VAT, PCBWay parts markup, LCSC minimum-order rounding, stencil ($15 if charged). The HaLow module comes from Heltec ($11.90 single-unit price).</li>
+  </ul></div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li>Order more boards: about $110 a board at 10, $99 at 20, $69 at 50.</li>
+    <li>The RV1106 and the HaLow module are 80 % of the parts: the G2, or a Heltec volume price, are the big part levers.</li>
+    <li>Layout changes (one side, fewer part types, panel) save under $1 a board.</li>
+  </ul></div>
+</section>
+<section id="t104" class="approved">
+  <style>
+    .t104on{color:var(--ok);font-weight:600} .t104off{color:var(--muted)} .t104part{color:var(--copper);font-weight:600}
+    .t104mat td:first-child{font-weight:600}
+    .t104lad{display:grid;gap:0;max-width:34rem}
+    .t104box{border:1.5px solid var(--c);background:var(--cs);border-radius:8px;padding:.65rem .85rem;display:grid;gap:.15rem;font-size:.92rem}
+    .t104t{font-family:var(--f-mono);font-weight:600;color:var(--c);display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+    .t104m{color:var(--muted);font-size:.86rem}
+    .t104badge{font-family:var(--f-body);font-weight:400;font-size:.8rem;border:1px solid var(--copper);border-radius:999px;padding:.05rem .55rem;background:var(--paper)}
+    .t104step{margin-left:1.1rem;border-left:2px solid var(--muted);padding:.45rem .8rem;display:grid;gap:.15rem;font-size:.86rem}
+    .t104dots{display:grid;gap:.55rem;max-width:40rem}
+    .t104row{display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem}
+    .t104lab{font-size:.9rem}.t104lab small{display:block;color:var(--muted);font-size:.8rem}
+    .t104trk{position:relative;height:1.35rem;margin:0 .5rem;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/33.33% 100%}
+    .t104axis .t104trk{background:none;height:1.1rem}
+    .t104tick{position:absolute;top:0;transform:translateX(-50%);font-family:var(--f-mono);font-size:.76rem;color:var(--muted);white-space:nowrap}
+    .t104tick:first-child{transform:none}.t104tick:last-child{transform:translateX(-100%)}
+    .t104mk{position:absolute;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);display:inline-block}
+    .t104leg .t104mk{position:static;transform:none;vertical-align:-1px;margin-right:.35rem}
+    .t104mk.official{background:var(--ok);border-radius:50%}
+    .t104mk.vendor{background:var(--note)}
+    .t104mk.community{background:var(--paper);border:2.5px solid var(--warn);border-radius:50%;box-sizing:border-box}
+    .t104mk.estimate{background:var(--copper);width:11px;height:11px;transform:translate(-50%,-50%) rotate(45deg)}
+    .t104leg .t104mk.estimate{transform:rotate(45deg)}
+    .t104bar{position:absolute;top:50%;height:8px;transform:translateY(-50%);border-radius:4px;background:var(--warn);opacity:.7}
+    .t104bar.unknown{background:repeating-linear-gradient(90deg,var(--muted) 0 8px,transparent 8px 12px);opacity:.8}
+    .t104v{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+    .t104q{font-family:var(--f-body);font-weight:600;color:var(--fg)}
+    .t104leg{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:var(--muted);padding-top:.3rem}
+  </style>
+  <div><span class="pill ok">info</span> <span class="num">RV1106 power modes (T104)</span></div>
+  <h2>The RV1106 has a real suspend-to-RAM in the Linux kernel, but nobody publishes its sleep power: we measure it on board 1</h2>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li>Modes: run, light sleep, and deep sleep (RAM kept, with an optional microcontroller fast wake). No hibernate.</li>
+    <li>No official G2/G3 sleep figure. Hints put the chip well under 40 mW; whole Luckfox boards draw 0.1–0.3 W asleep.</li>
+    <li>On our board, the charger interrupt and a timer can wake it. HaLow, the GPS pulse-per-second and the C5 data-ready line cannot.</li>
+    <li>Option: move those three lines to free GPIO0 pins (A0, A1, A4).</li>
+  </ul></div>
+  <div class="figs">
+  <figure><div class="t104lad" role="img" aria-label="RV1106 power modes from run to off, with the command that enters each and what wakes it">
+<div class="t104box" style="--c:var(--ok);--cs:var(--ok-soft)"><div class="t104t">RUN</div><div>Linux running; CPU, RAM and PLLs on</div><div class="t104m">732 mW heavy camera case (Rockchip) · ~350 mW our idle (estimate)</div></div>
+<div class="t104step"><div>↓ <code>echo freeze &gt; /sys/power/state</code></div><div class="t104m">↑ wake: any interrupt</div></div>
+<div class="t104box" style="--c:var(--note);--cs:var(--note-soft)"><div class="t104t">LIGHT SLEEP · freeze</div><div>CPU stopped; RAM, clocks and PLLs still on</div><div class="t104m">no figure published · small saving</div></div>
+<div class="t104step"><div>↓ <code>echo mem &gt; /sys/power/state</code></div><div class="t104m">↑ wake: GPIO0 interrupt or PMU timer</div></div>
+<div class="t104box" style="--c:var(--copper);--cs:var(--copper-soft)"><div class="t104t">DEEP SLEEP · mem<span class="t104badge">↻ MCU fast wake</span></div><div>RAM in self-refresh · PLLs and 24 MHz off · 32 kHz only</div><div class="t104m">no G2/G3 figure · hints: well under 40 mW</div></div>
+<div class="t104step"><div>↓ <code>hold-off (low battery) or ship mode</code></div><div class="t104m">↑ wake: power returns, then cold boot ~14 s</div></div>
+<div class="t104box" style="--c:var(--warn);--cs:var(--warn-soft)"><div class="t104t">OFF</div><div>rails cut by hold-off or ship mode</div><div class="t104m">SoC 0 · cannot switch itself back on</div></div>
+</div><figcaption><b>The four modes.</b> ↓ the command that enters the next mode down; ↑ what brings it back. Sources: Luckfox kernel <code>rv1106_pm.c</code>, Rockchip power report V1.2, TRM ch. 7 and 24.</figcaption></figure>
+  <figure><div class="t104dots" role="img" aria-label="Every RV1106 power figure found, on a log scale from 1 mW to 1 W">
+<div class="t104row t104axis"><div></div><div class="t104trk"><span class="t104tick" style="left:0.0%">1 mW</span><span class="t104tick" style="left:33.3%">10 mW</span><span class="t104tick" style="left:66.7%">100 mW</span><span class="t104tick" style="left:100.0%">1 W</span></div></div>
+<div class="t104row"><div class="t104lab">Run, heavy camera + NPU<small>G2, SoC rails · Rockchip</small></div><div class="t104trk"><span class="t104mk official" style="left:95.5%"></span><span class="t104v" style="right:calc(4.5% + 12px)">731.7 mW</span></div></div>
+<div class="t104row"><div class="t104lab">Run, LinkNode idle<small>SoC rails · our estimate</small></div><div class="t104trk"><span class="t104mk estimate" style="left:84.8%"></span><span class="t104v" style="right:calc(15.2% + 12px)">350 mW</span></div></div>
+<div class="t104row"><div class="t104lab">Luckfox board asleep<small>whole board · Pico Pro to Core1106</small></div><div class="t104trk"><span class="t104bar community" style="left:68.0%;width:14.5%"></span><span class="t104v" style="right:calc(32.0% + 10px)">110–300 mW</span></div></div>
+<div class="t104row"><div class="t104lab">Pico Max idle, no camera<small>whole board, 30 mA at 5 V</small></div><div class="t104trk"><span class="t104mk community" style="left:72.5%"></span><span class="t104v" style="left:calc(72.5% + 12px)">150 mW</span></div></div>
+<div class="t104row"><div class="t104lab">AOV camera, 1 frame/s<small>whole G2 product · vendor</small></div><div class="t104trk"><span class="t104mk vendor" style="left:53.4%"></span><span class="t104v" style="left:calc(53.4% + 12px)">40 mW</span></div></div>
+<div class="t104row"><div class="t104lab">Our chip in deep sleep<small>G2/G3 · not published</small></div><div class="t104trk"><span class="t104bar unknown" style="left:0.0%;width:53.4%"></span><span class="t104v t104q" style="left:calc(53.4% + 10px)">? measure on board 1</span></div></div>
+<div class="t104row"><div class="t104lab">"4 mW" sleep<small>said to be RV1106B, not ours</small></div><div class="t104trk"><span class="t104mk community" style="left:20.1%"></span><span class="t104v" style="left:calc(20.1% + 12px)">4 mW</span></div></div>
+<div class="t104row"><div class="t104lab">Our regulators, asleep<small>boost + 4 bucks · datasheets</small></div><div class="t104trk"><span class="t104mk estimate" style="left:2.6%"></span><span class="t104v" style="left:calc(2.6% + 12px)">1.2 mW</span></div></div>
+<div class="t104leg"><span><i class="t104mk official"></i>Rockchip</span><span><i class="t104mk vendor"></i>vendor press</span><span><i class="t104mk community"></i>community, unverified</span><span><i class="t104mk estimate"></i>our estimate</span></div>
+</div><figcaption><b>Every power figure found</b>, on a log scale. Only the top point is Rockchip's own. The dashed band is the number we lack: the RV1106G2/G3 in deep sleep. Luckfox forum and CSDN figures come from search summaries (both sites blocked fetching).</figcaption></figure>
+  </div>
+  <div class="tldr"><p style="margin:0"><b>What is on in each mode</b></p></div>
+  <div class="tablewrap"><table class="t104mat"><thead><tr><th>Block</th><th>Run</th><th>Light sleep</th><th>Deep sleep</th><th>Off</th></tr></thead><tbody>
+<tr><td>CPU (Cortex-A7)</td><td><span class="t104on">● on</span></td><td><span class="t104off">○ off</span> (waits)</td><td><span class="t104off">○ off</span></td><td><span class="t104off">○ off</span></td></tr>
+<tr><td>RAM (in-package DDR3L)</td><td><span class="t104on">● on</span></td><td><span class="t104on">● on</span></td><td><span class="t104part">◐ low</span> self-refresh, kept</td><td><span class="t104off">○ off</span> lost</td></tr>
+<tr><td>PLLs (4)</td><td><span class="t104on">● on</span></td><td><span class="t104on">● on</span></td><td><span class="t104off">○ off</span></td><td><span class="t104off">○ off</span></td></tr>
+<tr><td>24 MHz oscillator</td><td><span class="t104on">● on</span></td><td><span class="t104on">● on</span></td><td><span class="t104off">○ off</span></td><td><span class="t104off">○ off</span></td></tr>
+<tr><td>PMU + 32 kHz clock</td><td><span class="t104on">● on</span></td><td><span class="t104on">● on</span></td><td><span class="t104on">● on</span></td><td><span class="t104off">○ off</span></td></tr>
+<tr><td>Logic domain registers</td><td><span class="t104on">● on</span></td><td><span class="t104on">● on</span></td><td><span class="t104part">◐ low</span> saved, rail stays on (our board)</td><td><span class="t104off">○ off</span></td></tr>
+<tr><td>RISC-V MCU</td><td>optional</td><td>optional</td><td>optional fast wake</td><td><span class="t104off">○ off</span></td></tr>
+<tr><td>Linux state</td><td>running</td><td>kept</td><td>kept</td><td>lost → reboot</td></tr>
+<tr><td>Back to run in</td><td>—</td><td>ms (unmeasured)</td><td>unmeasured</td><td>~14 s cold boot (unverified)</td></tr>
+</tbody></table></div>
+  <div class="tldr"><p style="margin:0"><b>What can wake it</b> (TRM p.264–265; kernel <code>pmu_sleep_config</code>)</p></div>
+  <div class="tablewrap"><table><thead><tr><th>Wake source</th><th>Chip supports</th><th>Luckfox kernel turns on</th><th>Our signal</th><th>Wakes our board today</th></tr></thead><tbody>
+<tr><td>GPIO0 pin interrupt</td><td><span class="t104on">✓</span></td><td><span class="t104on">✓</span></td><td>CHG_INT (GPIO0_A2)</td><td><span class="t104on">✓</span> charger events</td></tr>
+<tr><td>PMU timeout timer</td><td><span class="t104on">✓</span></td><td><span class="t104on">✓</span> (config option)</td><td>none needed</td><td><span class="t104on">✓</span> timed wake windows</td></tr>
+<tr><td>Hardware timer (HPTIMER)</td><td><span class="t104on">✓</span></td><td><span class="t104off">✗</span> kernel change</td><td>none needed</td><td>with a kernel change</td></tr>
+<tr><td>SDIO interrupt</td><td><span class="t104on">✓</span></td><td><span class="t104off">✗</span> kernel change</td><td>HaLow on SDIO</td><td>unverified: needs the kernel bit + driver in-band IRQ</td></tr>
+<tr><td>microSD card detect</td><td><span class="t104on">✓</span></td><td><span class="t104off">✗</span></td><td>J401 DET</td><td><span class="t104off">✗</span></td></tr>
+<tr><td>USB plug-in</td><td><span class="t104on">✓</span></td><td><span class="t104off">✗</span></td><td>USB-C</td><td><span class="t104off">✗</span></td></tr>
+<tr><td>HaLow BUSY / WAKE</td><td>—</td><td>—</td><td>GPIO2_B0 / GPIO2_A7</td><td><span class="t104off">✗</span> not GPIO0</td></tr>
+<tr><td>GPS pulse-per-second</td><td>—</td><td>—</td><td>GPIO1_C4</td><td><span class="t104off">✗</span> not GPIO0</td></tr>
+<tr><td>ESP32-C5 data ready</td><td>—</td><td>—</td><td>GPIO1_C6</td><td><span class="t104off">✗</span> not GPIO0</td></tr>
+</tbody></table></div>
+  <div class="tldr"><p style="margin:0"><b>GPIO0, the wake-capable bank.</b> The three proposed moves would let HaLow traffic, the GPS pulse-per-second and the C5 wake the chip.</p></div>
+  <div class="tablewrap"><table><thead><tr><th>GPIO0 pin</th><th>RV1106 pin</th><th>Today</th><th>Option</th></tr></thead><tbody>
+<tr><td><code>GPIO0_A0</code></td><td class="n">58</td><td>free</td><td>candidate: HALOW_BUSY</td></tr>
+<tr><td><code>GPIO0_A1</code></td><td class="n">59</td><td>free</td><td>candidate: GPS_PPS</td></tr>
+<tr><td><code>GPIO0_A2</code></td><td class="n">60</td><td class="t104on">CHG_INT</td><td>keep (already wakes)</td></tr>
+<tr><td><code>GPIO0_A3</code></td><td class="n">62</td><td>free</td><td>not a wake input: driven as PMIC_SLEEP in sleep</td></tr>
+<tr><td><code>GPIO0_A4</code></td><td class="n">63</td><td>free</td><td>candidate: C5_DATA_READY</td></tr>
+<tr><td><code>GPIO0_A5</code></td><td class="n">64</td><td class="t104on">C5_PWR_EN</td><td>keep (output)</td></tr>
+<tr><td><code>GPIO0_A6</code></td><td class="n">65</td><td>free</td><td>spare</td></tr>
+</tbody></table></div>
+  <div class="tldr"><b>Notes</b><ul class="tight">
+    <li><b>Our rails stay on in deep sleep:</b> PWR_CTRL_M0/M1 are unconnected and the PMU shares VDD_0V9, as on Rockchip's RV1106G-AI-IPC-V13 reference. While asleep, the boost and the four SoC bucks idle at about 1.2 mW at 5 V (TI_TPS61089.pdf p.6, TI_TLV62569.pdf p.4).</li>
+    <li><b>The RV1106B</b> (datasheet Rev 1.3, Dec 2025) adds a low-power MCU and an RTC power-off interrupt. It is a 9 × 9 mm QFN88, so it does not fit our QFN-128 footprint.</li>
+    <li><b>Measure on board 1:</b> VDD_0V9 and VCC_DDR in each mode, the wake time from deep sleep, and battery current with the radios off.</li>
+    <li>Sources saved in <code>scratch/t104/src/</code>; details in <code>docs/power-budget.md</code>.</li>
+  </ul></div>
+</section>
+<section id="t105" class="approved">
+  <style>
+    .t105on{color:var(--ok);font-weight:600} .t105off{color:var(--muted)} .t105new{color:var(--copper);font-weight:600}
+  </style>
+  <div><span class="pill ok">✓ approved 2026-12-04, installed</span> <span class="num">Radio wake lines on GPIO0 (T105)</span></div>
+  <h2>Both radios can now wake the RV1106 from deep sleep: HaLow BUSY and C5 data-ready moved onto GPIO0</h2>
+  <div class="tldr"><b>Why</b> (owner 2026-12-04: "ok lets enable these power mode on our board")<ul class="tight">
+    <li>In deep sleep (suspend-to-RAM, <a href="#t104">T104</a>) only GPIO0 pins and the PMU timer can wake the chip. HALOW_BUSY was on GPIO2 and C5_DATA_READY on GPIO1, so a packet from either radio could not wake it.</li>
+    <li>GPIO0 sits in the always-on PMU domain. Its seven pins are all on the RV1106's south-east corner, the most crowded part of the board.</li>
+  </ul></div>
+  <svg viewBox="0 0 760 300" role="img" aria-label="GPIO0 bank after T105: which signal is on each pin and whether it can wake the chip" style="width:100%;max-width:760px;height:auto;display:block;margin:.6rem 0">
+    <rect x="1" y="1" width="758" height="298" rx="10" fill="var(--paper)" stroke="var(--line)"/>
+    <text x="20" y="30" font-family="var(--f-mono)" font-size="15" font-weight="600" fill="var(--ink)">GPIO0 bank (PMU domain, awake in deep sleep)</text>
+    <g font-family="var(--f-mono)" font-size="13">
+      <g transform="translate(20,48)"><rect width="96" height="62" rx="6" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="2"/><text x="48" y="20" text-anchor="middle" fill="var(--ink)">A0 · 58</text><text x="48" y="40" text-anchor="middle" fill="var(--copper)" font-weight="600">HALOW_BUSY</text><text x="48" y="56" text-anchor="middle" fill="var(--muted)" font-size="11">new · wake</text></g>
+      <g transform="translate(124,48)"><rect width="96" height="62" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/><text x="48" y="20" text-anchor="middle" fill="var(--ink)">A1 · 59</text><text x="48" y="40" text-anchor="middle" fill="var(--muted)">free</text><text x="48" y="56" text-anchor="middle" fill="var(--muted)" font-size="11">boxed in</text></g>
+      <g transform="translate(228,48)"><rect width="96" height="62" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="2"/><text x="48" y="20" text-anchor="middle" fill="var(--ink)">A2 · 60</text><text x="48" y="40" text-anchor="middle" fill="var(--ok)" font-weight="600">CHG_INT</text><text x="48" y="56" text-anchor="middle" fill="var(--muted)" font-size="11">wake</text></g>
+      <g transform="translate(332,48)"><rect width="96" height="62" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/><text x="48" y="20" text-anchor="middle" fill="var(--ink)">A3 · 62</text><text x="48" y="40" text-anchor="middle" fill="var(--muted)">free</text><text x="48" y="56" text-anchor="middle" fill="var(--muted)" font-size="11">no: PMIC_SLEEP</text></g>
+      <g transform="translate(436,48)"><rect width="96" height="62" rx="6" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="2"/><text x="48" y="20" text-anchor="middle" fill="var(--ink)">A4 · 63</text><text x="48" y="40" text-anchor="middle" fill="var(--copper)" font-weight="600">C5_PWR_EN</text><text x="48" y="56" text-anchor="middle" fill="var(--muted)" font-size="11">was A5 · out</text></g>
+      <g transform="translate(540,48)"><rect width="96" height="62" rx="6" fill="var(--copper-soft)" stroke="var(--copper)" stroke-width="2"/><text x="48" y="20" text-anchor="middle" fill="var(--ink)">A5 · 64</text><text x="48" y="40" text-anchor="middle" fill="var(--copper)" font-weight="600">C5_DRDY</text><text x="48" y="56" text-anchor="middle" fill="var(--muted)" font-size="11">new · wake</text></g>
+      <g transform="translate(644,48)"><rect width="96" height="62" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/><text x="48" y="20" text-anchor="middle" fill="var(--ink)">A6 · 65</text><text x="48" y="40" text-anchor="middle" fill="var(--muted)">free</text><text x="48" y="56" text-anchor="middle" fill="var(--muted)" font-size="11">boxed in</text></g>
+    </g>
+    <g font-family="var(--f-body)" font-size="13" fill="var(--ink)">
+      <rect x="20" y="140" width="200" height="56" rx="8" fill="var(--paper)" stroke="var(--copper)" stroke-width="1.5"/><text x="120" y="164" text-anchor="middle" font-weight="600">HaLow HT-HC01</text><text x="120" y="184" text-anchor="middle" fill="var(--muted)" font-size="12">BUSY: packet waiting</text>
+      <path d="M68 140 V112" stroke="var(--copper)" stroke-width="2" marker-end="url(#t105a)"/>
+      <rect x="490" y="140" width="200" height="56" rx="8" fill="var(--paper)" stroke="var(--copper)" stroke-width="1.5"/><text x="590" y="164" text-anchor="middle" font-weight="600">ESP32-C5</text><text x="590" y="184" text-anchor="middle" fill="var(--muted)" font-size="12">DRDY: frame for Linux</text>
+      <path d="M604 140 V112" stroke="var(--copper)" stroke-width="2" marker-end="url(#t105a)"/>
+      <path d="M512 112 V138" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 3" fill="none" marker-end="url(#t105b)"/>
+      <text x="506" y="131" text-anchor="end" fill="var(--muted)" font-size="11">enable</text>
+      <rect x="250" y="140" width="210" height="56" rx="8" fill="var(--paper)" stroke="var(--ok)" stroke-width="1.5"/><text x="355" y="164" text-anchor="middle" font-weight="600">BQ25798 charger</text><text x="355" y="184" text-anchor="middle" fill="var(--muted)" font-size="12">INT: input / fault</text>
+      <path d="M276 140 V112" stroke="var(--ok)" stroke-width="2" marker-end="url(#t105c)"/>
+      <rect x="20" y="222" width="720" height="62" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+      <text x="40" y="246" font-weight="600">Not GPIO0, so no wake from deep sleep:</text>
+      <text x="40" y="268" fill="var(--muted)" font-size="12.5">GPS_PPS (GPIO1_C4, pin 91): the PMU timer does timed wakes; PPS re-syncs the clock after.</text>
+    </g>
+    <defs>
+      <marker id="t105a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--copper)"/></marker>
+      <marker id="t105b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+      <marker id="t105c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--ok)"/></marker>
+    </defs>
+  </svg>
+  <div class="tablewrap"><table><thead><tr><th>Net</th><th>Before (main)</th><th>After (copy)</th><th>Wakes deep sleep</th><th>Route</th></tr></thead><tbody>
+<tr><td>HALOW_BUSY</td><td>105 · GPIO2_B0</td><td class="t105new">58 · GPIO0_A0</td><td><span class="t105off">✗</span> → <span class="t105on">✓</span></td><td>21.2 mm, 2 vias → 35.7 mm, 4 vias</td></tr>
+<tr><td>C5_DATA_READY</td><td>83 · GPIO1_C6</td><td class="t105new">64 · GPIO0_A5</td><td><span class="t105off">✗</span> → <span class="t105on">✓</span></td><td>21.1 mm, 2 vias → 12.9 mm, 4 vias</td></tr>
+<tr><td>C5_PWR_EN</td><td>64 · GPIO0_A5</td><td class="t105new">63 · GPIO0_A4</td><td>output</td><td>35.6 mm, 5 vias → 35.3 mm, 5 vias</td></tr>
+<tr><td>GPS_PPS</td><td>91 · GPIO1_C4</td><td>91 · GPIO1_C4 (kept)</td><td><span class="t105off">✗</span> (PMU timer instead)</td><td>unchanged, 14.7 mm</td></tr>
+<tr><td>CHG_INT</td><td>60 · GPIO0_A2</td><td>60 · GPIO0_A2</td><td><span class="t105on">✓</span></td><td>unchanged</td></tr>
+</tbody></table></div>
+  <div class="tldr"><b>Why these pins, and why PPS stays</b><ul class="tight">
+    <li>The T104 idea (BUSY → A0, PPS → A1, DRDY → A4) does not fit the copper: pads 58 and 59 share one exit, and pad 63 is boxed in by the nPOR via and the C5_PWR_EN lane. Pad 65 is boxed in by the XIN via.</li>
+    <li>So C5_PWR_EN moved one pad over (64 → 63, into its old lane), and DRDY took pad 64, which can leave to the east under pad 65.</li>
+    <li>GPS_PPS keeps pin 91. A timed wake window does not need the PPS edge: the PMU timer wakes the chip (32 kHz drift is milliseconds per minute), and the PPS re-syncs the clock after the wake.</li>
+    <li>Pin checks: all GPIO0A pins reset as plain GPIO (TRM Part 1 p.190), so C5_PWR_EN cannot pulse at power-up. The Luckfox sleep code muxes only GPIO0_A3 to PMIC_SLEEP on the RV1106 (A4 only on the RV1103). Its "external 32 kHz" option is the RTC oscillator (TRM p.101, p.162), not pin 58's CLK_32K.</li>
+  </ul></div>
+  <div class="figs">
+  <figure><img src="img/t105_highlight.png" alt="Before and after: the three moved nets highlighted, new copper in yellow, removed copper in red" width="2090" height="1934" loading="lazy"><figcaption><b>The moved traces, highlighted.</b> Left: main; right: the T105 copy. Pink = HALOW_BUSY, blue = C5_DATA_READY, green = C5_PWR_EN; solid = top layer, dashed = bottom layer. <b>Yellow halo = new copper</b>, red halo = copper removed. All other copper is grey. BUSY now leaves pin 58 and climbs beside the exposed pad to rejoin its old diagonal; DRDY leaves pin 64 and runs south-east to the ESP32-C5; C5_PWR_EN only changed at the pin (64 → 63).</figcaption></figure>
+  <figure><img src="img/t105_highlight_zoom.png" alt="Close-up of the RV1106 corner with the moved nets highlighted" width="2090" height="1551" loading="lazy"><figcaption><b>Close-up of the RV1106 corner</b>, same colours. The old DRDY run (pin 83 down the east side, red halo) is gone; the new BUSY run goes up the 0.47 mm lane between the exposed pad and CHG_INT.</figcaption></figure>
+  <figure><img src="img/t105_real.jpg" alt="KiCad 3D render of the RV1106 corner, top and bottom, before and after, with a marked copy" width="2769" height="2676" loading="lazy"><figcaption><b>On the real board</b> (KiCad 3D render, high quality). Top row: top side; bottom row: bottom side seen from below (mirrored). Third column = the same "after" render with the moved nets marked. The new BUSY run up the ring lies <b>under the RV1106 package</b>, so on a built board it is hidden by the chip; only its diagonal toward the HaLow module is visible. DRDY shows as a short top-layer stub beside Y501, a bottom-layer run under the passives, and a short top-layer hop near the PWR button before it reaches the ESP32-C5. Under solder mask the tracks look only slightly lighter than the board.</figcaption></figure>
+  <figure><img src="img/t105_sch_soc.png" alt="SoC sheet before and after: GPIO0_A0 and A4 now wired" width="850" height="660" loading="lazy"><figcaption><b>Schematic, SoC sheet.</b> Pin 58 (GPIO0_A0) gets HALOW_BUSY and pin 63 (GPIO0_A4) C5_PWR_EN; the old BUSY (105) and DRDY (83) pins become no-connects.</figcaption></figure>
+  <figure><img src="img/t105_sch_socpwr.png" alt="SoC Power sheet before and after: pin 64 now C5_DATA_READY" width="650" height="560" loading="lazy"><figcaption><b>Schematic, SoC Power sheet.</b> Pin 64 (GPIO0_A5) changes from C5_PWR_EN to C5_DATA_READY.</figcaption></figure>
+  <figure><img src="img/t105_sch_root.png" alt="Root sheet before and after: sheet pins rewired" width="1500" height="1960" loading="lazy"><figcaption><b>Schematic, root sheet.</b> C5_PWR_EN now leaves the SoC block straight into Radio Power; C5_DATA_READY comes from the ESP32-C5 block's right side to the SoC Power block. ERC 0.</figcaption></figure>
+  <figure><img src="img/t105_nets.png" alt="Net-coloured figure of the RV1106 south-east corner" width="4400" height="4551" loading="lazy"><figcaption><b>Net figure</b> of the corner with net names on the pads.</figcaption></figure>
+  <figure><img src="img/t105_kicad.png" alt="KiCad plot of the area with numbered notes" width="1204" height="2380" loading="lazy"><figcaption><b>KiCad plot with notes.</b> 1–4: HALOW_BUSY from pad 58 up the ring between the exposed pad and CHG_INT, then over the exposed pad to the old route. 5: C5_PWR_EN from pad 63 into its old lane. 6–10: C5_DATA_READY from pad 64 east along the Y501 keep-out, a short top-layer hop at C502 so the bottom GND pour stays in one piece, then to U801 pad 23.</figcaption></figure>
+  <figure><img src="img/t105_board.png" alt="Whole board KiCad plot" width="4804" height="4537" loading="lazy"><figcaption><b>Whole board</b> with all routing.</figcaption></figure>
+  <figure><img src="img/t105_inner.png" alt="Inner layers In1 and In2 of the area" width="1672" height="1492" loading="lazy"><figcaption><b>In1 | In2.</b> In1 stays solid GND. BUSY's short bottom-layer run under the RV1106 crosses the VDD_0V9 island on In2; it is a slow status line, so that is fine. No plane changed.</figcaption></figure>
+  <figure><img src="img/t105_kicad_inner.png" alt="KiCad In1 and In2 plot" width="1272" height="1070" loading="lazy"><figcaption><b>KiCad's own In1/In2 plot</b> (kicad-cli, zones filled).</figcaption></figure>
+  <figure><img src="img/t105_3d_area_top.jpg" alt="3D close-up of the area, top" width="803" height="1293" loading="lazy"><figcaption><b>3D close-up, top.</b></figcaption></figure>
+  <figure><img src="img/t105_3d_area_bottom.jpg" alt="3D close-up of the area, bottom" width="803" height="1293" loading="lazy"><figcaption><b>3D close-up, bottom</b> (seen from below, mirrored).</figcaption></figure>
+  <figure><img src="img/t105_3d_top.jpg" alt="3D render, whole board top" width="3252" height="3031" loading="lazy"><figcaption><b>3D, whole board, top.</b></figcaption></figure>
+  <figure><img src="img/t105_3d_bottom.jpg" alt="3D render, whole board bottom" width="3252" height="3031" loading="lazy"><figcaption><b>3D, whole board, bottom.</b></figcaption></figure>
+  </div>
+  <div class="tldr"><b>Checks</b> (copy, saved and refilled)<ul class="tight">
+    <li><b>ERC 0.</b> Netlist diff: only U100 pins 58, 63, 64 (new nets) and 83, 105 (now unconnected).</li>
+    <li><b>DRC</b>: lib_footprint_mismatch 4 only (same as main); parity 0; unconnected 0.</li>
+    <li><code>angles.py</code> 0, <code>bend45.py --check</code> 0, <code>silkedge.py</code> 0; no isolated GND copper.</li>
+    <li>Other copper touched: the old BUSY stub and the old DRDY run removed; the Y501 pad-4 GND via moved 0.08 mm west to make room for DRDY.</li>
+  </ul></div>
+  <div class="tldr"><b>Costs and open points</b><ul class="tight">
+    <li>BUSY is 14.5 mm longer with 2 more vias, and runs under the RV1106 next to CHG_INT. Both are slow lines; no new part, no cost change.</li>
+    <li>Firmware: list GPIO0_A0 and A5 as wake sources; pull GPIO0_A0 down (it resets with no pull, and BUSY floats when the HaLow rail is off); keep GPIO0_A4 out of <code>rockchip,sleep-io-config</code>.</li>
+    <li>Unverified until board 1: the sleep current, and that BUSY (with Morse Micro's driver) and DRDY really wake the chip.</li>
+  </ul></div>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li>HaLow BUSY (pin 58) and C5 data-ready (pin 64) are now on GPIO0, so both radios can wake the RV1106 from deep sleep; the charger already could.</li>
+    <li>C5_PWR_EN moved one pin (64 → 63); GPS PPS stays where it is, and the PMU timer does timed wakes.</li>
+    <li>All checks pass. BUSY is a bit longer (35.7 mm, 4 vias).</li>
+    <li><b>Installed on main 2026-12-04</b> (owner: "approve"; backup <code>hardware/kicad/backup/T105_install_pre</code>). Main: DRC saved = refilled = lib_footprint_mismatch 4, parity 0, unconnected 0; angles, bend45, silkedge 0. Board and schematic agree again.</li>
+    <li>Fab files regenerated (<code>t86_fab.py</code>): F/In1/In2/B copper and the PTH drill changed (546 → 550 holes, the 4 extra vias); BOM and placement files identical; 298 placements, 90 BOM lines, 16-file zip.</li>
+  </ul></div>
+</section>
+</main>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-bar"><span class="n" id="lbn"></span><span class="z" id="lbz">100%</span>
+    <button type="button" id="lbout" aria-label="Zoom out">−</button><button type="button" id="lbin" aria-label="Zoom in">+</button>
+    <button type="button" id="lbfit" aria-label="Fit to screen">Fit</button><button type="button" id="lb1" aria-label="Actual size">1:1</button>
+    <button type="button" id="lbx" aria-label="Close">✕</button></div>
+  <div class="lb-stage" id="lbs"><img id="lbi" alt="">
+    <button type="button" class="lb-nav prev" id="lbprev" aria-label="Previous image (Left arrow)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="lb-nav next" id="lbnext" aria-label="Next image (Right arrow)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="lb-cap" id="lbc"></div>
+</div>
+<script>
+(()=>{const lb=document.getElementById('lb'),st=document.getElementById('lbs'),im=document.getElementById('lbi'),cap=document.getElementById('lbc'),zl=document.getElementById('lbz');
+let s=1,x=0,y=0,fit=1,ptr=new Map(),last=null,pinch=null;
+const apply=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${s})`;zl.textContent=Math.round(s*100)+'%'};
+const doFit=()=>{const r=st.getBoundingClientRect(),w=im.naturalWidth||1,h=im.naturalHeight||1;fit=Math.min(r.width/w,r.height/h)*0.96;s=fit;x=(r.width-w*s)/2;y=(r.height-h*s)/2;apply()};
+const zoomAt=(f,cx,cy)=>{const n=Math.min(Math.max(s*f,fit*0.5),8);x=cx-(cx-x)*n/s;y=cy-(cy-y)*n/s;s=n;apply()};
+const centre=()=>{const r=st.getBoundingClientRect();return[r.width/2,r.height/2]};
+const nl=document.getElementById('lbn'),bp=document.getElementById('lbprev'),bn=document.getElementById('lbnext');let group=[],cur=-1;
+const show=img=>{im.onload=doFit;im.src=img.currentSrc||img.src;im.alt=img.alt;const fc=img.closest('figure')?.querySelector('figcaption');cap.innerHTML=fc?fc.innerHTML:'';
+  if(im.complete&&im.naturalWidth)doFit();const many=group.length>1;nl.textContent=many?`${cur+1} / ${group.length}`:'';bp.hidden=bn.hidden=!many;bp.disabled=cur<=0;bn.disabled=cur>=group.length-1};
+const go=d=>{const n=cur+d;if(n<0||n>=group.length)return;cur=n;show(group[n])};
+const open=img=>{group=[...(img.closest('section')||document).querySelectorAll('figure img')];cur=Math.max(0,group.indexOf(img));lb.hidden=false;document.body.style.overflow='hidden';show(img);document.getElementById('lbx').focus()};
+bp.addEventListener('click',()=>go(-1));bn.addEventListener('click',()=>go(1));
+const close=()=>{lb.hidden=true;document.body.style.overflow='';im.removeAttribute('src')};
+document.querySelectorAll('main figure img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.title='Click to enlarge';
+  img.addEventListener('click',()=>open(img));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img)}})});
+document.getElementById('lbx').onclick=close;document.getElementById('lbfit').onclick=doFit;
+document.getElementById('lb1').onclick=()=>{const[cx,cy]=centre();zoomAt(1/s,cx,cy)};
+document.getElementById('lbin').onclick=()=>{const[cx,cy]=centre();zoomAt(1.4,cx,cy)};
+document.getElementById('lbout').onclick=()=>{const[cx,cy]=centre();zoomAt(1/1.4,cx,cy)};
+st.addEventListener('wheel',e=>{e.preventDefault();const r=st.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*0.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+st.addEventListener('dblclick',e=>{if(e.target.closest('.lb-nav'))return;const r=st.getBoundingClientRect();if(s>fit*1.05)doFit();else zoomAt(2.5,e.clientX-r.left,e.clientY-r.top)});
+st.addEventListener('pointerdown',e=>{if(e.target.closest('.lb-nav'))return;st.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);st.classList.add('drag');last=[e.clientX,e.clientY];pinch=null});
+st.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);const r=st.getBoundingClientRect();
+  if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),cx=(a[0]+b[0])/2-r.left,cy=(a[1]+b[1])/2-r.top;if(pinch)zoomAt(d/pinch,cx,cy);pinch=d;return}
+  if(last){x+=e.clientX-last[0];y+=e.clientY-last[1];last=[e.clientX,e.clientY];apply()}});
+const up=e=>{ptr.delete(e.pointerId);pinch=null;last=ptr.size===1?[...ptr.values()][0]:null;if(!ptr.size)st.classList.remove('drag')};
+st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+document.addEventListener('keydown',e=>{if(lb.hidden)return;const[cx,cy]=centre();
+  if(e.key==='Escape')close();else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='+'||e.key==='=')zoomAt(1.4,cx,cy);else if(e.key==='-')zoomAt(1/1.4,cx,cy);else if(e.key==='0')doFit()});
+window.addEventListener('resize',()=>{if(!lb.hidden)doFit()});})();
+</script>
+<script>
+(()=>{const links=[...document.querySelectorAll('.toc a')];if(!links.length||!('IntersectionObserver' in window))return;
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));let vis=new Map();
+const pick=()=>{let best=null,top=Infinity;vis.forEach((y,id)=>{if(y<top){top=y;best=id}});links.forEach(a=>a.classList.toggle('on',a===map.get(best)));
+  const on=map.get(best);if(on){const n=on.closest('.toc'),r=on.getBoundingClientRect(),q=n.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)on.scrollIntoView({block:'nearest'})}};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)vis.set(e.target.id,e.boundingClientRect.top);else vis.delete(e.target.id)});pick()},{rootMargin:'-10% 0px -60% 0px'});
+map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el)})})();
+</script>

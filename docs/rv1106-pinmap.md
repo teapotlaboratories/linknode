@@ -30,9 +30,9 @@ Status: draft, 2026-11-20. Checked against `Rockchip RV1106G_PinOut_V1.1_2022050
 | HaLow | 113 | GPIO2_A4 | SDIO_D3_M0 | HALOW_SDIO_D3 | HT-HC01 V2 | PAD_22 MM_SDIO_D3 | pull-up |
 | HaLow | 107 | GPIO2_A6 | GPIO out | HALOW_RESET_N | HT-HC01 V2 | PAD_35 RESET_N | active low |
 | HaLow | 106 | GPIO2_A7 | GPIO out | HALOW_WAKE | HT-HC01 V2 | PAD_36 WAKE |  |
-| HaLow | 105 | GPIO2_B0 | GPIO in | HALOW_BUSY | HT-HC01 V2 | PAD_34 MM_GPIO_0 (BUSY) | needed for power save |
+| HaLow | 58 | GPIO0_A0 | GPIO in | HALOW_BUSY | HT-HC01 V2 | PAD_34 MM_GPIO_0 (BUSY) | needed for power save; wakes the SoC from suspend-to-RAM (GPIO0 = PMU domain). UART0_RX_M0/CLK_32K/GPIO0_A0_z: resets with no pull, so firmware sets a pull-down. Moved from pin 105 (GPIO2_B0) on 2026-12-04 (T105) |
 | HaLow | 104 | GPIO2_B1 | GPIO out | HALOW_PWR_EN | Radio Power | TLV62569 EN (VBAT + VDD_IO) | default pull-down keeps HaLow off at boot |
-| HaLow | 72 | GPIO1_A0 | GPIO out | HALOW_FEM_EN | Radio Power | VDD_FEM P-FET switch | 5 V front-end |
+| HaLow | 117 | GPIO3_B0 | GPIO out | HALOW_FEM_EN | Radio Power | Q8 AO3400A gate (drives the VDD_FEM P-FET Q7) | 5 V front-end. VI_CIF_D0_M0/GPIO3_B0_d, default pull-down + R122 100k, so the FEM stays off at boot. VCCIO7 = 1.8 V, so Q8 is an AO3400A (VGS(th) 1.45 V max, `hardware/datasheets/AOS_AO3400A.pdf` p.2) instead of the 2N7002. Moved from pin 58 on 2026-12-02 (T93): on board B the FET sits where pin 58 cannot reach it |
 | ESP32 | 94 | GPIO1_C1 | SPI0_CLK_M0 | ESP32_SPI_CLK | ESP32-WROOM-32UE | GPIO18 (VSPICLK) | IO_MUX pins, ESP32 datasheet p.15 |
 | ESP32 | 93 | GPIO1_C2 | SPI0_MOSI_M0 | ESP32_SPI_MOSI | ESP32-WROOM-32UE | GPIO23 (VSPID) |  |
 | ESP32 | 92 | GPIO1_C3 | SPI0_MISO_M0 | ESP32_SPI_MISO | ESP32-WROOM-32UE | GPIO19 (VSPIQ) |  |
@@ -49,22 +49,22 @@ Status: draft, 2026-11-20. Checked against `Rockchip RV1106G_PinOut_V1.1_2022050
 | ESP32-C5 | 46 | GPIO4_A0 | SPI1_MISO_M0 | C5_SPI_MISO | ESP32-C5-WROOM-1U | SPI slave MISO |  |
 | ESP32-C5 | 40 | GPIO4_A5 | SPI1_CS0_M0 | C5_SPI_CS | ESP32-C5-WROOM-1U | SPI slave CS |  |
 | ESP32-C5 | 90 | GPIO1_C5 | GPIO in | C5_HANDSHAKE | ESP32-C5-WROOM-1U | GPIO (TBD) | moved from pin 44 during routing (netlist 2026-11-26) |
-| ESP32-C5 | 83 | GPIO1_C6 | GPIO in | C5_DATA_READY | ESP32-C5-WROOM-1U | GPIO (TBD) | moved from pin 42 during routing (netlist 2026-11-26) |
+| ESP32-C5 | 64 | GPIO0_A5 | GPIO in | C5_DATA_READY | ESP32-C5-WROOM-1U | GPIO (TBD) | wakes the SoC from suspend-to-RAM. Moved from pin 83 (GPIO1_C6) on 2026-12-04 (T105); was pin 42 before 2026-11-26 |
 | ESP32-C5 | 85 | GPIO1_D3 | UART5_TX_M1 | C5_UART_RX | ESP32-C5-WROOM-1U | U0RXD | console + esptool |
 | ESP32-C5 | 86 | GPIO1_D2 | UART5_RX_M1 | C5_UART_TX | ESP32-C5-WROOM-1U | U0TXD |  |
 | ESP32-C5 | 74 | GPIO1_A2 | GPIO out (open drain) | C5_EN | ESP32-C5-WROOM-1U | EN (CHIP_PU) | 10k pull-up + 1 µF |
 | ESP32-C5 | 77 | GPIO1_B0 | GPIO out (open drain) | C5_BOOT | ESP32-C5-WROOM-1U | GPIO28 | 10k pull-up; low at reset = download mode (Table 4-3) |
-| ESP32-C5 | 3 | GPIO3_C5 | GPIO out | C5_PWR_EN | Radio Power | TLV62569 EN | VI_CIF_VSYNC_M0/GPIO3_C5_d, default pull-down (`Rockchip_RV1106_Datasheet_V2.2` p.21) + R100 100k; next to the 1.8 V VCCIO7 pins 5/7, EN VIH ≤ 1.2 V (`TI_TLV62569.pdf` p.4). Was listed as pin 75 (now I2C0_SCL); corrected 2026-11-26 from the netlist |
+| ESP32-C5 | 63 | GPIO0_A4 | GPIO out | C5_PWR_EN | Radio Power | TLV62569 EN | PMIC_PWR_CTRL_M0/PWM1_M0/GPIO0_A4_d (iomux resets to GPIO, TRM Part 1 p.190; keep it out of `rockchip,sleep-io-config`), default pull-down + R100 100k, so the C5 buck stays off at boot; EN VIH ≤ 1.2 V (`TI_TLV62569.pdf` p.4). Moved from pin 3 (GPIO3_C5) on 2026-12-02 (T93): on board B the C5 buck is out of reach of pin 3. Moved from pin 64 to 63 on 2026-12-04 (T105) |
 
 ## Other SoC pins
 
 | Use | Pin | GPIO / function |
 |---|---|---|
 | Debug console header | 79 / 80 | GPIO1_B2 UART2_TX_M1 / GPIO1_B3 UART2_RX_M1 |
-| Charger I²C | 5 / 7 | GPIO3_C7 I2C4_SCL_M2 / GPIO3_D0 I2C4_SDA_M2 (VCCIO7, **1.8 V only**), 10k pull-ups R504/R505 to VCC_1V8. Moved from pins 64/65 (I2C1_M0) on 2026-11-26 (T69): those pins are boxed in at the chip's south-east corner once VCC_DDR takes the corridor under the chip. BQ25798 VIH 1.3 V with a 1.8 V pull-up rail (`hardware/datasheets/TI_BQ25798.pdf` p.16–17). Linux device tree: `&i2c4 { pinctrl-0 = <&i2c4m2_xfer>; }` instead of i2c1m0. Pins 64/65 unused |
+| Charger I²C | 5 / 7 | GPIO3_C7 I2C4_SCL_M2 / GPIO3_D0 I2C4_SDA_M2 (VCCIO7, **1.8 V only**), 10k pull-ups R504/R505 to VCC_1V8. Moved from pins 64/65 (I2C1_M0) on 2026-11-26 (T69): those pins are boxed in at the chip's south-east corner once VCC_DDR takes the corridor under the chip. BQ25798 VIH 1.3 V with a 1.8 V pull-up rail (`hardware/datasheets/TI_BQ25798.pdf` p.16–17). Linux device tree: `&i2c4 { pinctrl-0 = <&i2c4m2_xfer>; }` instead of i2c1m0. Pin 64 is C5_PWR_EN since T93; pin 65 unused |
 | Charger interrupt | 60 | GPIO0_A2 (CHG_INT) |
 | USB to laptop | 27 / 26 / 25 | USB_DP / USB_DM / USB_VBUSDET |
-| Still free (netlist 2026-11-26) | 2, 6, 8, 9; 39, 41, 42, 44, 47, 48; 59, 62, 63, 64, 65; 117–128 | GPIO3_C4, D1–D3 (pins 2–9 side, VCCIO7 1.8 V like pins 5/7); GPIO4_A2–A4, A6, B0, B1 (EMMC pins; A4, A6, B0, B1 are probed by the boot ROM); GPIO0_A1, A3–A6; GPIO3_B0–C3 (VI_CIF camera bus, unused). Pins 58, 76, 78 are no longer free (HALOW_FEM_EN, I2C0_SDA, EXP_GPIO1_B1) |
+| Still free (netlist 2026-12-04, T105) | 2, 3, 6, 8, 9; 39, 41, 42, 44, 47, 48; 59, 62, 65; 83, 105; 118–128 | GPIO3_C4, C5, D1–D3 (pins 2–9 side, VCCIO7 1.8 V like pins 5/7); GPIO4_A2–A4, A6, B0, B1 (EMMC pins; A4, A6, B0, B1 are probed by the boot ROM); GPIO0_A1, A3, A6; GPIO1_C6 (83), GPIO2_B0 (105); GPIO3_B1–C3 (VI_CIF camera bus, unused). Pins 58, 63, 64 are no longer free (HALOW_BUSY, C5_PWR_EN, C5_DATA_READY, T105) and 117 is HALOW_FEM_EN (T93); 76, 78 are I2C0_SDA, EXP_GPIO1_B1 |
 
 ## Firmware notes
 
@@ -96,7 +96,7 @@ Final for Rev 1, matching `hardware/kicad/soc.kicad_sch` (U100 units 2–5) and 
 - **SD card power:** the card VDD is on VCC_3V3 directly (T71, owner 2026-11-26). The REF p.19 switch (AO3401A Q401 on SD_PWREN, pin 59) was removed: the card is the only boot device and must be powered from reset anyway, and the Luckfox Pico and Pico Plus power TF1 straight from VCC_3V3. A hung card is recovered by power-cycling the node (BQ25798 System Power Reset, `TI_BQ25798.pdf` p.73). Pin 59 (GPIO0_A1) is free.
 - **SARADC_IN0** (pin 23): 10k to VCC_1V8 + 1 nF, with test pad TP501 "RECOVERY" (short it to GND at boot for Rockusb). SARADC_IN1 is unconnected.
 - **Debug console:** UART2_M1 pins 79/80 to J501, a 3-pin header (not fitted).
-- **Unused, no-connect:** pins 58, 62, 63 (GPIO0_A0/A3/A4), 76, 78, 92–95, 84, and all VCCIO7 camera, FEPHY and codec signal pins.
+- **Unused, no-connect:** pins 3 (GPIO3_C5), 59, 62 (GPIO0_A1/A3), 65 (GPIO0_A6), 83 (GPIO1_C6), 105 (GPIO2_B0) (T105), 76, 78, 92–95, 84, and all VCCIO7 camera, FEPHY and codec signal pins.
 - **IO supplies:** VCCIO1/3/4/5/6 and PMU at 3.3 V. VCCIO7 (MIPI_AVDD1V8) at 1.8 V through 1 Ω.
 
 ## ESP32-C5 side (T13, 2026-11-20)
@@ -108,7 +108,7 @@ Final for Rev 1, matching `hardware/kicad/soc.kicad_sch` (U100 units 2–5) and 
 | C5_SPI_MISO | 46 SPI1_MISO_M0 | 4 | IO2 FSPIQ |
 | C5_SPI_CS | 40 SPI1_CS0_M0 | 12 | IO10 FSPICS0 |
 | C5_HANDSHAKE | 90 GPIO1_C5 | 21 | IO23 |
-| C5_DATA_READY | 83 GPIO1_C6 | 23 | IO24 |
+| C5_DATA_READY | 64 GPIO0_A5 (T105; was 83 GPIO1_C6) | 23 | IO24 |
 | C5_UART_TX (C5 → RV1106) | 86 UART5_RX_M1 | 25 | TXD0 |
 | C5_UART_RX (RV1106 → C5) | 85 UART5_TX_M1 | 24 | RXD0 |
 | C5_EN (10k pull-up + 1 µF) | 74 GPIO1_A2 | 3 | EN (CHIP_PU) |

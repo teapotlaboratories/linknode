@@ -9819,10 +9819,6 @@
 		)
 	)
 	(no_connect
-		(at 193.04 76.2)
-		(uuid "a10a4ee9-60d3-40c8-911f-bd92da083c94")
-	)
-	(no_connect
 		(at 193.04 78.74000000000001)
 		(uuid "958ee3d0-7889-40c7-85cf-8154d02d2d0a")
 	)
@@ -9871,7 +9867,7 @@
 		(uuid "180542e9-eb09-41d8-b08c-81be405b0aa1")
 	)
 	(no_connect
-		(at 193.04 114.3)
+		(at 193.04 109.22)
 		(uuid "9d991f45-e15c-4dd2-ae56-6cbfdffb6267")
 	)
 	(no_connect
@@ -10039,7 +10035,7 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 109.22) (xy 182.88 109.22)
+			(xy 193.04 114.3) (xy 182.88 114.3)
 		)
 		(stroke
 			(width 0)
@@ -10047,9 +10043,30 @@
 		)
 		(uuid "8dcaea52-2246-427a-aa6d-ff3a846d6fa2")
 	)
-	(hierarchical_label "C5_PWR_EN"
+	(wire
+		(pts
+			(xy 193.04 76.2) (xy 182.88 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4730c22a-95b8-4c20-bec3-77d1fc0f4393")
+	)
+	(hierarchical_label "HALOW_FEM_EN"
 		(shape output)
-		(at 182.88 109.22 180)
+		(at 182.88 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7dba07d5-0fb2-418e-ad24-1c997c598d12")
+	)
+	(hierarchical_label "C5_DATA_READY"
+		(shape input)
+		(at 182.88 114.3 180)
 		(effects
 			(font
 				(size 1.27 1.27)

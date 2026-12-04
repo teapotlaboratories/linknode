@@ -536,16 +536,6 @@
 				(justify right)
 			)
 		)
-		(pin "HALOW_FEM_EN" output
-			(at 152.4 68.58 0)
-			(uuid "5d00ece6-ec55-4dcd-b811-549ae33ea35e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(pin "C5_SPI_CLK" output
 			(at 152.4 91.44 0)
 			(uuid "cd6b0f67-7c09-4a55-be09-8598efffb045")
@@ -596,8 +586,8 @@
 				(justify right)
 			)
 		)
-		(pin "C5_DATA_READY" input
-			(at 152.4 104.14 0)
+		(pin "C5_PWR_EN" output
+			(at 152.4 71.12 0)
 			(uuid "c00eadb6-93c4-4ae1-9da5-0ee70909c075")
 			(effects
 				(font
@@ -1009,13 +999,13 @@
 			)
 		)
 		(pin "C5_PWR_EN" input
-			(at 236.22 71.12 0)
+			(at 190.5 71.12 180)
 			(uuid "68b84d84-b1d0-44ae-828b-0bea2d63c416")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(pin "HALOW_PWR_EN" input
@@ -1029,13 +1019,13 @@
 			)
 		)
 		(pin "HALOW_FEM_EN" input
-			(at 190.5 68.58 180)
+			(at 236.22 68.58 0)
 			(uuid "458b5ad9-28d6-48d7-926d-314f238caa45")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
@@ -1343,13 +1333,13 @@
 			)
 		)
 		(pin "C5_DATA_READY" output
-			(at 190.5 104.14 180)
+			(at 236.22 104.14 0)
 			(uuid "160d2c6a-b3ee-4653-8009-53cce671cc05")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(pin "C5_UART_TX" output
@@ -1626,7 +1616,17 @@
 				(justify right)
 			)
 		)
-		(pin "C5_PWR_EN" output
+		(pin "HALOW_FEM_EN" output
+			(at 27.94 187.96 270)
+			(uuid "d98ddaa8-bcc0-4395-8bc1-0fb222a8d00f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "C5_DATA_READY" input
 			(at 30.48 187.96 270)
 			(uuid "5a4fd4f5-c7f7-487e-a776-838408673c7a")
 			(effects
@@ -1744,6 +1744,66 @@
 				(justify right)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 27.94 187.96) (xy 27.94 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a1fac50-ee18-4b7c-a0fc-fe7ef8a2727a")
+	)
+	(wire
+		(pts
+			(xy 27.94 195.58) (xy 172.72 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a91ca2e-7d52-4bda-8039-af0f803aba3f")
+	)
+	(wire
+		(pts
+			(xy 172.72 195.58) (xy 172.72 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03faeae9-7fe4-4559-b1a7-05bc3f7a5be6")
+	)
+	(wire
+		(pts
+			(xy 172.72 142.24) (xy 281.94 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53035cfb-7eb4-4f01-aa7d-c6d90e2f7cf5")
+	)
+	(wire
+		(pts
+			(xy 281.94 142.24) (xy 281.94 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e542b117-41cc-4a5b-a0d0-a0a82f687517")
+	)
+	(wire
+		(pts
+			(xy 281.94 68.58) (xy 236.22 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fe55919-76ef-4526-8fd5-88df0a2a76fc")
 	)
 	(wire
 		(pts
@@ -1877,7 +1937,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 193.04) (xy 170.18 142.24)
+			(xy 170.18 193.04) (xy 170.18 139.7)
 		)
 		(stroke
 			(width 0)
@@ -1887,7 +1947,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 142.24) (xy 279.4 142.24)
+			(xy 170.18 139.7) (xy 279.4 139.7)
 		)
 		(stroke
 			(width 0)
@@ -1897,7 +1957,7 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 142.24) (xy 279.4 71.12)
+			(xy 279.4 139.7) (xy 279.4 104.14)
 		)
 		(stroke
 			(width 0)
@@ -1907,7 +1967,7 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 71.12) (xy 236.22 71.12)
+			(xy 279.4 104.14) (xy 236.22 104.14)
 		)
 		(stroke
 			(width 0)
@@ -2187,16 +2247,6 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 68.58) (xy 190.5 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "124b3772-2a37-48f0-866e-18cc94052f7e")
-	)
-	(wire
-		(pts
 			(xy 48.26 45.72) (xy 48.26 53.34)
 		)
 		(stroke
@@ -2347,7 +2397,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 104.14) (xy 190.5 104.14)
+			(xy 152.4 71.12) (xy 190.5 71.12)
 		)
 		(stroke
 			(width 0)

@@ -7812,7 +7812,78 @@
 	)
 	(no_connect
 		(at 114.3 53.34)
-		(uuid "d97b856a-3418-4bca-95f4-a9197d679556")
+		(uuid "3ddf93fd-80b1-4d7b-b975-221812bc510d")
+	)
+	(wire
+		(pts
+			(xy 119.38 132.08) (xy 132.08 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e631397c-8457-4c67-8f3e-bd0d93c7925d")
+	)
+	(hierarchical_label "GPS_PPS"
+		(shape input)
+		(at 132.08 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ae87b184-8b8d-47e3-a2ba-31cdc53d6a8f")
+	)
+	(no_connect
+		(at 254.0 129.54)
+		(uuid "e07e3a93-1b9c-4ca2-8634-c181abc0f42c")
+	)
+	(no_connect
+		(at 119.38 137.16)
+		(uuid "30970129-70e1-4438-a111-da7094fae2a5")
+	)
+	(wire
+		(pts
+			(xy 114.3 55.88) (xy 144.78 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5edef7d8-a125-4573-bc86-efe62a8e966a")
+	)
+	(hierarchical_label "HALOW_BUSY"
+		(shape input)
+		(at 144.78 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ac29b3ff-fe71-4f1b-991f-17558e136464")
+	)
+	(wire
+		(pts
+			(xy 114.3 60.96) (xy 144.78 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53235ec4-3a72-44b6-8b05-0496aa62f988")
+	)
+	(hierarchical_label "C5_PWR_EN"
+		(shape output)
+		(at 144.78 60.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9516911a-5f16-477b-83a2-0676379d9397")
 	)
 	(no_connect
 		(at 254.0 68.58)
@@ -8082,17 +8153,6 @@
 		)
 		(uuid "ce8c7502-c7bb-43d8-a873-5268836ecb55")
 	)
-	(hierarchical_label "HALOW_BUSY"
-		(shape input)
-		(at 266.7 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b6778917-13c0-4b05-b106-14c24fd05658")
-	)
 	(hierarchical_label "HALOW_PWR_EN"
 		(shape output)
 		(at 266.7 132.08 0)
@@ -8159,17 +8219,6 @@
 		)
 		(uuid "0bb8518b-5a87-4c0f-b03d-484a1469d6c6")
 	)
-	(hierarchical_label "GPS_PPS"
-		(shape input)
-		(at 132.08 132.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "59360a01-0e67-4342-af37-e1312f0cb330")
-	)
 	(hierarchical_label "C5_HANDSHAKE"
 		(shape input)
 		(at 132.08 134.62 0)
@@ -8180,17 +8229,6 @@
 			(justify left)
 		)
 		(uuid "8ba27065-c5e9-4762-9910-4298aa46ed1a")
-	)
-	(hierarchical_label "C5_DATA_READY"
-		(shape input)
-		(at 132.08 137.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3800ae06-2299-4145-8abf-fde1d47feefc")
 	)
 	(hierarchical_label "GPS_RXD"
 		(shape output)
@@ -8279,10 +8317,6 @@
 	(no_connect
 		(at 114.3 58.42)
 		(uuid "adbac01f-5ec7-49f8-9caf-474dbd29505e")
-	)
-	(no_connect
-		(at 114.3 60.96)
-		(uuid "b6c569b2-f320-42a9-8f38-7f57f5fd0872")
 	)
 	(wire
 		(pts
@@ -8430,27 +8464,6 @@
 			(justify right)
 		)
 		(uuid "18dcccf3-70f2-4c31-a02f-85217bcea305")
-	)
-	(wire
-		(pts
-			(xy 114.3 55.88) (xy 144.78 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ae87f560-4b36-4850-9f85-e32da8812e5c")
-	)
-	(hierarchical_label "HALOW_FEM_EN"
-		(shape output)
-		(at 144.78 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d63f11dd-3706-4529-be13-449b64f686be")
 	)
 	(wire
 		(pts
@@ -8974,16 +8987,6 @@
 	)
 	(wire
 		(pts
-			(xy 254.0 129.54) (xy 266.7 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "31c1c2cc-79f8-4df3-b296-370ed83bb9ae")
-	)
-	(wire
-		(pts
 			(xy 254.0 132.08) (xy 266.7 132.08)
 		)
 		(stroke
@@ -9074,16 +9077,6 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 132.08) (xy 132.08 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "da38646d-fcaf-45fc-bc75-40f220688d69")
-	)
-	(wire
-		(pts
 			(xy 119.38 134.62) (xy 132.08 134.62)
 		)
 		(stroke
@@ -9091,16 +9084,6 @@
 			(type default)
 		)
 		(uuid "5bab378d-207b-429e-ae72-1bfda1d4c68c")
-	)
-	(wire
-		(pts
-			(xy 119.38 137.16) (xy 132.08 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "833ed1a0-ea14-44ca-afe8-0c5e79f9cad5")
 	)
 	(wire
 		(pts

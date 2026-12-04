@@ -88,6 +88,29 @@ With 4 peak-sun hours, a 0.75 derate and 90 % charger efficiency (**EST**, locat
 5. **Two conversion stages** (boost to 5 V, then buck) cost about 20–28 % on the SoC rails. That's about 0.1 W against bucks running straight from VSYS. The 5 V bus was the owner's choice (2026-11-20); this is listed only as a power option if the budget gets tight.
 6. **Off-state drain is negligible** (0.06 Wh/day). The LM2903 is most of it (0.4 mA); a micropower comparator would save little.
 
+## RV1106 low-power modes (T104, 2026-12-04)
+
+Sources: Luckfox SDK kernel `rv1106_pm.c` and Rockchip EVB device trees (copies in `scratch/t104/src/`), RV1106 TRM Part 1 ch. 7 (PMU, p.258–280) and ch. 24 (RTC), reference schematics in `resources/resource/board_reference/`.
+
+- **Run.** The only Rockchip figure is the heavy camera + NPU case, 731.7 mW at the SoC rails (Power Consumption Test Report V1.2). LinkNode idle is an estimate (0.35 W at the rails, table above). **MEASURE.**
+- **Suspend-to-idle (`freeze`).** The CPU waits in WFI, and DDR and the PLLs stay up. Any interrupt wakes it. It saves little and Rockchip gives no figure.
+- **Suspend-to-RAM (`mem`)** is implemented in the Luckfox kernel (`rv1106_pm.c` `pmu_sleep_config`):
+  - DDR in self-refresh, with the DDR IO held in retention.
+  - All four PLLs and the 24 MHz oscillator off; the PMU runs from 32 kHz (the external crystal Y502 when `RKPM_SLP_32K_EXT` is set).
+  - Every bus domain idled, inputs clamped, and the PMIC_SLEEP request driven on GPIO0_A3.
+  - Linux resumes where it left off.
+  - **Wake sources:** a GPIO0 interrupt only, plus an optional PMU timeout (`CONFIG_RV1106_PMU_WAKEUP_TIMEOUT`). The PMU can also take SDIO, SDMMC-detect, USB-detect and HPTIMER wakes (TRM p.264–265), but this kernel does not enable them.
+  - **Optional HPMCU fast wake** (`CONFIG_RV1106_HPMCU_FAST_WAKEUP`): the RISC-V MCU handles a wake and puts the chip back to sleep without resuming Linux. This is the AOV mechanism.
+  - **No published G2/G3 sleep power.** The vendor AOV claim (RV1106G2 camera at 1 fps, about 40 mW for the whole product) puts the sleep floor well below that. Community figures (unverified) are 22–56 mA at 5 V for whole Luckfox boards.
+- **Off.** The chip cannot power itself back on: its RTC alarm is only an internal interrupt (TRM ch. 24), and RTC_AVDD3V3 comes from VCC_3V3 through R603 with no backup. Off means the hold-off or ship mode, then a cold boot when power returns (about 14 s on a default Luckfox build, unverified).
+- **Our board in `mem`:**
+  - VDD_0V9, VCC_DDR, VCC_1V8 and VCC_3V3 stay on, because PWR_CTRL_M0/M1 are unconnected and the PMU is fed from VDD_0V9. Rockchip's RV1106G-AI-IPC-V13 reference does the same (GPIO0_A3 = LED, GPIO0_A4 = Wi-Fi enable).
+  - The regulators' quiescent current while the SoC sleeps: TPS61089 100–180 µA into VOUT (`TI_TPS61089.pdf` p.6, PFM at light load) and 4 × TLV62569 at 35 µA (`TI_TLV62569.pdf` p.4). That is about 1.2 mW at 5 V before conversion losses.
+  - Wake inputs on GPIO0 (T105, 2026-12-04): CHG_INT (GPIO0_A2), HALOW_BUSY (GPIO0_A0, pin 58) and C5_DATA_READY (GPIO0_A5, pin 64). C5_PWR_EN moved to GPIO0_A4 (pin 63), so the C5 enable sits in the always-on PMU domain. GPS_PPS stays on GPIO1_C4 (pin 91): timed wakes use the PMU timer, and the PPS re-syncs the clock after each wake.
+  - Free GPIO0 pins: A1 and A6. A3 is also free but is driven as PMIC_SLEEP in sleep, so it cannot be a wake input.
+  - Firmware for T105: list GPIO0_A0 and GPIO0_A5 as wake sources; give GPIO0_A0 a pull-down (it resets with no pull, and HALOW_BUSY floats when VCC3V3_HALOW is off); keep GPIO0_A4 out of `rockchip,sleep-io-config` so C5_PWR_EN stays a plain GPIO output (all GPIO0A pins reset as GPIO: TRM Part 1 p.190, GPIO0A_IOMUX_SEL_L reset 0); the "external 32 kHz" sleep option (`RKPM_SLP_32K_EXT`) is the RTC oscillator path (TRM p.101 `xin_osc1_32k`, p.162 `rtc_32k_sel`), not the CLK_32K function of GPIO0_A0.
+- **Measure on board 1:** VDD_0V9 and VCC_DDR current in run, `freeze` and `mem`; wake latency from `mem`; whole-node battery current in `mem` with the radios off.
+
 ## Firmware requirements from the power design
 
 - At boot: VAC_OVP = 26 V and IINDPM ≤ 3.3 A, the charger maximum (F-7; was 2.4 A with the barrel jack, raised with the T38 terminal block). Enable MPPT only for solar sources (`EN_MPPT = 0` at power-up; it can't be enabled while VBAT < VSYSMIN, `TI_BQ25798.pdf` §9.3.6.3 p.34).

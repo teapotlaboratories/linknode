@@ -147,6 +147,8 @@ def nice(n):
     m = re.match(r'Net-\((\w+?)(?:Power|System|Unused.*?)?-(.*)\)$', n)
     return f'{m.group(2)} ({m.group(1)} pin net)' if m else n
 h = [Patch(fc=tint(col(a)), ec=col(a), label=f'{a} = {nice(full[a])}') for a in order]
+rows = -(-len(h) // 5); w0, h0 = fig.get_size_inches(); leg_in = rows * 0.17 + 0.25   # legend height grows with the net count (T92)
+fig.set_size_inches(w0, h0 + max(0, leg_in - 0.07 * h0))
 fig.legend(handles=h, loc='lower center', ncol=5, fontsize=8, frameon=False)
 fig.suptitle(TITLE, fontsize=13, color='#1d232a')
-plt.tight_layout(rect=(0, 0.07, 1, 0.97)); plt.savefig(OUT, dpi=DPI, facecolor='white'); print('written', OUT, len(order), 'nets')
+plt.tight_layout(rect=(0, max(0.07, leg_in / fig.get_size_inches()[1]), 1, 0.97)); plt.savefig(OUT, dpi=DPI, facecolor='white'); print('written', OUT, len(order), 'nets')

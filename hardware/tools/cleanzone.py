@@ -7,12 +7,15 @@ then closed (grow CLOSE, shrink CLOSE, mitred) so the notches between vias and l
 OPEN) so small teeth go; holes are dropped (solid shape); collinear points dropped. Afterwards it prints the smallest distance
 from any bus track edge on B.Cu to the zone outline (the reference margin).
 Usage: python3 cleanzone.py <in.kicad_pcb> <out.kicad_pcb> ZONE_PREFIX NET[,NET...] [--margin 1.1] [--close 0.8] [--open 0.5] [--radius 1.0]
+       [--extra "x,y,x,y,...;..."]  extra lane centrelines in mm (T92 4c: the dead 5 V pocket beside the SD CLK In2 hop)
 Replaces every zone whose name starts with ZONE_PREFIX by one zone per resulting outline (a zone saves only its first
 outline), copying the old zone's settings and priority. Prints each outline's points and any edge not at a multiple of 45 deg."""
 import sys, os, math, pcbnew
 a = sys.argv[1:]; opt = {}
 for k in ('--margin', '--close', '--open', '--radius'):
     if k in a: i = a.index(k); opt[k] = float(a[i+1]); del a[i:i+2]
+EXTRA = []        # --extra "x,y,x,y,...;x,y,..." (mm): extra lane centrelines, e.g. to take in a dead pocket beside an In2 hop
+if '--extra' in a: i = a.index('--extra'); EXTRA = [[float(v) for v in e.split(',')] for e in a[i+1].split(';')]; del a[i:i+2]
 IN, OUT, PREFIX, NETS = a[0], a[1], a[2], a[3].split(',')
 MARGIN, CLOSE, OPEN = opt.get('--margin', 1.1), opt.get('--close', 0.8), opt.get('--open', 0.5)
 FM = pcbnew.FromMM; MITER = pcbnew.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS
@@ -49,6 +52,7 @@ for net in NETS:
                     if nu and nv and (u[0]*v[0] + u[1]*v[1])/(nu*nv) < -0.9: lanes.append(cur); cur = [cur[-1]]
                 cur.append(pts[i])
             lanes.append(cur)
+for e in EXTRA: lanes.append([(e[j]*1e6, e[j+1]*1e6) for j in range(0, len(e), 2)])
 M = FM(MARGIN)
 def offset_poly(P):
     d = []; n = []

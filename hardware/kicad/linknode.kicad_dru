@@ -27,10 +27,12 @@
 
 # HDG 3.3.1 p.46 asks data and command within 120 mil of the clock (aimed at SD 3.0 UHS). LinkNode runs SD 2.0 at 3.3 V
 # and SDIO 2.0 at <= 50 MHz, so the owner relaxed it to a 12 mm spread (~0.08 ns of a 20 ns clock): requirements H-14, 2026-11-22.
-# T47 3b (2026-11-23): R511 (22 ohm clock series resistor) sits at the socket end, so the long clock line is the pin-side
-# net (pin 15 -> R511); the 1.4 mm SD_CLK piece after R511 is left out of the group.
+# T92 4c (2026-12-02, board B): R511 (22 ohm clock series resistor) sits near the SoC, in the clock lane between the RV1106
+# and the ESD array, so the clock is two nets of 22 and 15 mm and KiCad's skew sees only one of them. The clock is therefore
+# checked on its signal path with hardware/tools/pathlen.py (U100.15 -> R511.2 plus R511.1 -> J401.5) against each data
+# line U100 -> J401, as for the HaLow SDIO bus below; the KiCad rule keeps CMD and D0-D3.
 (rule "microSD group skew <= 12 mm (relaxed, 50 MHz)"
-	(condition "A.NetName == 'Net-(U100SD and SPI1-SDMMC_CLK{slash}GPIO3_A4)' || A.NetName == '/SoC/SD_CMD' || A.NetName == '/SoC/SD_D0' || A.NetName == '/SoC/SD_D1' || A.NetName == '/SoC/SD_D2' || A.NetName == '/SoC/SD_D3'")
+	(condition "A.NetName == '/SoC/SD_CMD' || A.NetName == '/SoC/SD_D0' || A.NetName == '/SoC/SD_D1' || A.NetName == '/SoC/SD_D2' || A.NetName == '/SoC/SD_D3'")
 	(constraint skew (max 12mm)))
 
 # HDG 3.3.1 p.46: the same bias limit for the HaLow SDIO bus. T47 3b / T53 (2026-11-24): R513 (clock series resistor) sits
