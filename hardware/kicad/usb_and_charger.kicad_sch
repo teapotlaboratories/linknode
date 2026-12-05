@@ -5613,7 +5613,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 25V"
+		(property "Value" "10uF 50V"
 			(at 149.23 49.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5657,7 +5657,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 147.32 48.26 0)
 			(effects
 				(font
@@ -5703,7 +5703,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 25V"
+		(property "Value" "10uF 50V"
 			(at 164.47 49.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5747,7 +5747,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 160.02 48.26 0)
 			(effects
 				(font
@@ -6507,7 +6507,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 25V"
+		(property "Value" "10uF 50V"
 			(at 184.79 61.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6551,7 +6551,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 177.8 60.96 0)
 			(effects
 				(font
@@ -6597,7 +6597,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 25V"
+		(property "Value" "10uF 50V"
 			(at 200.03 61.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6641,7 +6641,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 187.96 60.96 0)
 			(effects
 				(font
@@ -6687,7 +6687,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF 25V"
+		(property "Value" "10uF 50V"
 			(at 215.27 61.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6731,7 +6731,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 198.12 60.96 0)
 			(effects
 				(font
@@ -6957,7 +6957,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2uH 3.2A"
+		(property "Value" "2.2uH 7.5A"
 			(at 184.39 77.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6968,7 +6968,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Changjiang_FNR4030S"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FNR4020S"
 			(at 182.88 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -7001,7 +7001,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C167869"
+		(property "LCSC" "C602029"
 			(at 182.88 83.82 0)
 			(effects
 				(font

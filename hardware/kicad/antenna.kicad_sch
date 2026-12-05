@@ -1072,11 +1072,11 @@
       )
     )
   )
-    (symbol (lib_id "Connector:Conn_Coaxial") (at 127 101.6 0) (unit 1)
+    (symbol (lib_id "Connector:Conn_Coaxial") (at 142.24 101.6 0) (unit 1)
     (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
     (uuid "308cb140-4411-4c33-a1ff-f635abe6bb54")
     (property "Reference" "J901"
-      (at 129.78 101.08 0)
+      (at 145.02 101.08 0)
       (show_name no)
       (do_not_autoplace no)
       (effects
@@ -1086,7 +1086,7 @@
     			)
     )
     (property "Value" "U.FL HaLow"
-      (at 129.78 102.85 0)
+      (at 145.02 102.85 0)
       (show_name no)
       (do_not_autoplace no)
       (effects
@@ -1096,7 +1096,7 @@
     			)
     )
     (property "Footprint" "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
-      (at 127 101.6 0)
+      (at 142.24 101.6 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -1107,7 +1107,7 @@
     			)
     )
     (property "Datasheet" ""
-      (at 127 101.6 0)
+      (at 142.24 101.6 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -1118,7 +1118,7 @@
     			)
     )
     (property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
-      (at 127 101.6 0)
+      (at 142.24 101.6 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -1128,7 +1128,7 @@
     				)
     			)
     )
-    (property "LCSC" "C88374" (at 127.0 101.6 0)
+    (property "LCSC" "C88374" (at 142.24 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
     (pin "1" (uuid "ef307248-c6fe-410c-9de8-1094a47c7be1"))
@@ -1137,6 +1137,143 @@
       (project "linknode"
         (path "/d95cb237-0177-4440-a7e6-29dc79faada9/3a696d1a-2d69-4760-842d-b7e83ee69283"
           (reference "J901")
+          (unit 1)
+        )
+      )
+    )
+  )
+	(symbol (lib_id "Device:L_Small") (at 132.08 104.14 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "738b8c32-0654-4646-a4a3-b3da0766a596")
+    (property "Reference" "L903"
+      (at 134.6 108.33 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				) (justify left)
+    			)
+    )
+    (property "Value" "47nH"
+      (at 134.6 110.11 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				) (justify left)
+    			)
+    )
+    (property "Footprint" "Inductor_SMD:L_0402_1005Metric"
+      (at 132.08 104.14 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Datasheet" ""
+      (at 132.08 104.14 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Description" "Inductor, small symbol"
+      (at 132.08 93.98 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "LCSC" "C395068" (at 132.08 104.14 0)
+      (effects (font (size 1.27 1.27)) (hide yes))
+    )
+    (pin "1" (uuid "883c8999-2d3d-4bdc-b0fb-c8f82c50a93f"))
+    (pin "2" (uuid "2760e241-f34c-44c3-b7af-cfcfd31d979f"))
+    (instances
+      (project "linknode"
+        (path "/d95cb237-0177-4440-a7e6-29dc79faada9/3a696d1a-2d69-4760-842d-b7e83ee69283"
+          (reference "L903")
+          (unit 1)
+        )
+      )
+    )
+  )
+	(symbol (lib_id "power:GND") (at 132.08 106.68 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "f78c05e5-bc36-4837-b392-57c5dbdb7155")
+    (property "Reference" "#PWR1505"
+      (at 132.08 110.86 0) (hide yes)
+     
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Value" "GND"
+      (at 132.08 110.86 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Footprint" ""
+      (at 132.08 106.68 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Datasheet" ""
+      (at 132.08 106.68 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 132.08 106.68 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (pin "1" (uuid "602696d8-dd1c-4d98-bc83-5e4bf65d61c7"))
+    (instances
+      (project "linknode"
+        (path "/d95cb237-0177-4440-a7e6-29dc79faada9/3a696d1a-2d69-4760-842d-b7e83ee69283"
+          (reference "#PWR1505")
           (unit 1)
         )
       )
@@ -1343,11 +1480,11 @@
       )
     )
   )
-    (symbol (lib_id "power:GND") (at 127 106.68 0) (unit 1)
+    (symbol (lib_id "power:GND") (at 142.24 106.68 0) (unit 1)
     (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
     (uuid "6b5afc98-b108-417b-b792-69b10eb30a7d")
     (property "Reference" "#PWR1504"
-      (at 129.27 107.95 0) (hide yes)
+      (at 144.51 107.95 0) (hide yes)
      
       (show_name no)
       (do_not_autoplace no)
@@ -1358,7 +1495,7 @@
     			)
     )
     (property "Value" "GND"
-      (at 129.27 107.95 0)
+      (at 144.51 107.95 0)
       (show_name no)
       (do_not_autoplace no)
       (effects
@@ -1368,7 +1505,7 @@
     			)
     )
     (property "Footprint" ""
-      (at 127 106.68 0)
+      (at 142.24 106.68 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -1379,7 +1516,7 @@
     			)
     )
     (property "Datasheet" ""
-      (at 127 106.68 0)
+      (at 142.24 106.68 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -1390,7 +1527,7 @@
     			)
     )
     (property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-      (at 127 106.68 0)
+      (at 142.24 106.68 0)
       (hide yes)
       (show_name no)
       (do_not_autoplace no)
@@ -1464,13 +1601,19 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 101.6) (xy 121.92 101.6)
+			(xy 109.22 101.6) (xy 137.16 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "a4850e0f-21fd-4ac3-821c-b56884a13ed6")
+	)
+	(junction
+		(at 132.08 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3a5916b9-3ae9-4d50-9da7-ed454ecfddce")
 	)
 	(junction
 		(at 76.2 101.6)

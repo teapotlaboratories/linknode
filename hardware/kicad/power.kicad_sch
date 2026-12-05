@@ -4654,7 +4654,7 @@
     				)
     			)
     )
-    (property "Value" "47k"
+    (property "Value" "51k"
       (at 217.17 41.25 0)
       (show_name no)
       (do_not_autoplace no)
@@ -4697,7 +4697,7 @@
     				)
     			)
     )
-    (property "LCSC" "C25792" (at 213.36 35.56 0)
+    (property "LCSC" "C25794" (at 213.36 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
     (pin "1" (uuid "7fa7f146-b4db-44ee-ae47-0c385becc681"))
@@ -6617,7 +6617,7 @@
     				) (justify left)
     			)
     )
-    (property "Value" "100nF"
+    (property "Value" "220nF"
       (at 60.94 132.97 0)
       (show_name no)
       (do_not_autoplace no)
@@ -6660,7 +6660,7 @@
     				)
     			)
     )
-    (property "LCSC" "C1525" (at 58.42 132.08 0)
+    (property "LCSC" "C16772" (at 58.42 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
     (pin "1" (uuid "7f8ce934-7a8f-4851-87b9-8467250fa9c8"))

@@ -9863,7 +9863,7 @@
 		(uuid "b99a08fa-4e43-4431-8280-2323310392ed")
 	)
 	(no_connect
-		(at 193.04 106.68)
+		(at 193.04 76.2)
 		(uuid "180542e9-eb09-41d8-b08c-81be405b0aa1")
 	)
 	(no_connect
@@ -10045,7 +10045,7 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 76.2) (xy 182.88 76.2)
+			(xy 193.04 106.68) (xy 182.88 106.68)
 		)
 		(stroke
 			(width 0)
@@ -10055,7 +10055,7 @@
 	)
 	(hierarchical_label "HALOW_FEM_EN"
 		(shape output)
-		(at 182.88 76.2 180)
+		(at 182.88 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)

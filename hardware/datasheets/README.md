@@ -12,8 +12,7 @@ Generic passives cite one series datasheet from the same manufacturer as the LCS
 | [`AOS_AO3401A.pdf`](AOS_AO3401A.pdf) | C15127 | AO3401A | AO3401A / Alpha Omega Semicon | Q7 Q9 Q401 |
 | [`CCTC_TCC0402_X7R.pdf`](CCTC_TCC0402_X7R.pdf) | C880605 | 47nF 50V | TCC0402X7R473K500AT / CCTC | C11 C12 |
 | [`CJ_2N7002.pdf`](CJ_2N7002.pdf) | C8545 | 2N7002 | 2N7002 / Jiangsu Changjing Electronics Technology Co Ltd | Q8 Q10 Q12 |
-| [`Changjiang_FHD4020S.pdf`](Changjiang_FHD4020S.pdf) | C602029 | 2.2uH 7.5A | FHD4020S-2R2MT / cjiang Changjiang Microelectronics Tech | L2 |
-| [`Changjiang_FNR4030S.pdf`](Changjiang_FNR4030S.pdf) | C167869 | 2.2uH 3.2A | FNR4030S2R2MT / cjiang Changjiang Microelectronics Tech | L1 |
+| [`Changjiang_FHD4020S.pdf`](Changjiang_FHD4020S.pdf) | C602029 | 2.2uH 7.5A | FHD4020S-2R2MT / cjiang Changjiang Microelectronics Tech | L1 L2 |
 | [`DOWO_TPD4E05U06DQAR.pdf`](DOWO_TPD4E05U06DQAR.pdf) | C22390021 | TPD4E05U06DQAR | TPD4E05U06DQAR / DOWO | U401 U402 U1001 U1002 U1003 U1004 U1005 |
 | [`Epson_FC-135_Q13FC13500004.pdf`](Epson_FC-135_Q13FC13500004.pdf) | C32346 | 32.768kHz | Q13FC13500004 / Seiko Epson | Y502 |
 | [`FOJAN_FRC0402_resistor.pdf`](FOJAN_FRC0402_resistor.pdf) | C2906901 | 1R | FRC0402J1R0 TS / FOJAN | R601 R602 |
@@ -27,7 +26,7 @@ Generic passives cite one series datasheet from the same manufacturer as the LCS
 | [`Fenghua_0402CG_C0G.pdf`](Fenghua_0402CG_C0G.pdf) | C1561 | 2.7pF C0G | 0402CG2R7C500NT / FH Guangdong Fenghua Advanced Tech | C902 C904 |
 | [`Fenghua_0402CG_C0G.pdf`](Fenghua_0402CG_C0G.pdf) | C1574 | 5.6pF C0G | 0402CG5R6C500NT / FH Guangdong Fenghua Advanced Tech | C903 |
 | [`Fenghua_0402CG_C0G.pdf`](Fenghua_0402CG_C0G.pdf) | C1576 | 6.8pF | 0402CG6R8C500NT / FH Guangdong Fenghua Advanced Tech | C52 C62 C72 C82 C101 C111 |
-| [`Fenghua_VHF100505HQ_47nH.pdf`](Fenghua_VHF100505HQ_47nH.pdf) | C395068 | 47nH | VHF100505HQ47NJT / FH Guangdong Fenghua Advanced Tech | L20 |
+| [`Fenghua_VHF100505HQ_47nH.pdf`](Fenghua_VHF100505HQ_47nH.pdf) | C395068 | 47nH | VHF100505HQ47NJT / FH Guangdong Fenghua Advanced Tech | L20 L903 |
 | [`HRO_TYPE-C-31-M-12.pdf`](HRO_TYPE-C-31-M-12.pdf) | C165948 | TYPE-C-31-M-12 | TYPE-C-31-M-12 / Korean Hroparts Elec | J1 |
 | [`Heltec_HT-HC01_V2.pdf`](Heltec_HT-HC01_V2.pdf) | (none) | HT-HC01_V2 | HT-HC01 V2 / Heltec | U701 |
 | [`Hirose_U.FL-R-SMT-1.pdf`](Hirose_U.FL-R-SMT-1.pdf) | C88374 | U.FL GPS | U.FL-R-SMT-1(80) / HRS Hirose | J20 |
@@ -41,15 +40,17 @@ Generic passives cite one series datasheet from the same manufacturer as the LCS
 | [`Microne_ME6211.pdf`](Microne_ME6211.pdf) | C82942 | ME6211C33M5G-N | ME6211C33M5G-N / MICRONE Nanjing Micro One Elec | U21 |
 | [`Murata_BLM15PD121SN1.pdf`](Murata_BLM15PD121SN1.pdf) | C76891 | 120R@100MHz | BLM15PD121SN1D / Murata Electronics | FB601 |
 | [`Murata_LQW15AN8N2G00D.pdf`](Murata_LQW15AN8N2G00D.pdf) | C84404 | 8.2nH | LQW15AN8N2G00D / Murata Electronics | L901 L902 |
+| [`Murata_GRM21BR61H106KE43L.pdf`](Murata_GRM21BR61H106KE43L.pdf) | C440198 | 10uF 50V | GRM21BR61H106KE43L / Murata Electronics | C4 C5 C7 C8 C9 |
 | [`PUOLOP_DW01A.pdf`](PUOLOP_DW01A.pdf) | C351410 | DW01A | DW01A / PUOLOP | U3 |
 | [`Panasonic_ERJ2RK_resistor.pdf`](Panasonic_ERJ2RK_resistor.pdf) | C2076806 | 30.1k | ERJ2RKF3012X / PANASONIC | R8 |
 | [`RALEC_RTT02_resistor.pdf`](RALEC_RTT02_resistor.pdf) | C11631 | 5.23k | RTT025231FTH / RALEC | R7 |
 | [`Rockchip_RV1106_Datasheet_V2.2-20260602.pdf`](Rockchip_RV1106_Datasheet_V2.2-20260602.pdf) | C5328706 | RV1106G3 |  /  | U100 |
 | [`SMAJ24A_C19077541.pdf`](SMAJ24A_C19077541.pdf) | C19077541 | SMAJ24A | SMAJ24A / hongjiacheng | D1 |
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C15195 | 10nF | CL05B103KB5NNNC / Samsung Electro Mechanics | C51 C120 C302 C505 |
-| [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C1525 | 100nF | CL05B104KO5NNNC / Samsung Electro Mechanics | C23 C25 C26 C33 C61 C71 C81 C122 C301 C304 C402 C403 C404 C506 C508 C601 C602 C603 C607 C612 C613 C614 C615 C616 C617 C618 C619 C620 C624 C625 C626 C629 C630 C631 C632 C633 C634 C635 C636 C701 C703 C705 C803 C804 C805 C806 |
+| [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C1525 | 100nF | CL05B104KO5NNNC / Samsung Electro Mechanics | C23 C25 C26 C33 C61 C71 C122 C304 C402 C403 C404 C506 C508 C601 C602 C603 C607 C612 C613 C614 C615 C616 C617 C618 C619 C620 C624 C625 C626 C629 C630 C631 C632 C633 C634 C635 C636 C701 C703 C705 C803 C804 C805 C806 |
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C1525 | 100nF 16V | CL05B104KO5NNNC / Samsung Electro Mechanics | C19 |
-| [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C15850 | 10uF 25V | CL21A106KAYNNNE / Samsung Electro Mechanics | C4 C5 C7 C8 C9 C24 | ¹
+| [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C16772 | 220nF | CL05B224KO5NNNC / Samsung Electro Mechanics | C81 |
+| [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C15850 | 10uF 25V | CL21A106KAYNNNE / Samsung Electro Mechanics | C24 | ¹
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C19702 | 10uF 10V | CL10A106KP8NNNC / Samsung Electro Mechanics | C14 C15 C16 C17 C18 C20 C21 C53 C63 C73 C83 C102 C103 C112 C113 C202 | ¹
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C19702 | 10uF | CL10A106KP8NNNC / Samsung Electro Mechanics | C605 C608 C609 C621 C622 C702 C704 C706 | ¹
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C23630 | 2.2uF | CL10A225KO8NNNC / Samsung Electro Mechanics | C27 |
@@ -58,7 +59,7 @@ Generic passives cite one series datasheet from the same manufacturer as the LCS
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C377773 | 2.2uF 50V | CL21A225KBQNNNE / Samsung Electro Mechanics | C2 | ¹
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C45783 | 22uF 25V | CL21A226MAQNNNE / Samsung Electro Mechanics | C30 C31 C32 C121 | ¹
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C52923 | 1uF 25V | CL05A105KA5NQNC / Samsung Electro Mechanics | C200 C201 C203 C204 |
-| [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C52923 | 1uF | CL05A105KA5NQNC / Samsung Electro Mechanics | C604 C606 C610 C611 C623 C627 C628 C801 |
+| [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C52923 | 1uF | CL05A105KA5NQNC / Samsung Electro Mechanics | C301 C604 C606 C610 C611 C623 C627 C628 C801 |
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C59461 | 22uF | CL10A226MQ8NRNC / Samsung Electro Mechanics | C802 |
 | [`ShouHan_TF-PUSH.pdf`](ShouHan_TF-PUSH.pdf) | C393941 | TF PUSH | TF PUSH / SHOU HAN | J401 |
 | [`TECHPUBLIC_USBLC6-2SC6.pdf`](TECHPUBLIC_USBLC6-2SC6.pdf) | C2827654 | USBLC6-2SC6 | USBLC6-2SC6 / TECH PUBLIC | U1 |
@@ -81,7 +82,7 @@ Generic passives cite one series datasheet from the same manufacturer as the LCS
 | [`UniRoyal_0402WGF_resistor.pdf`](UniRoyal_0402WGF_resistor.pdf) | C25764 | 200k | 0402WGF2003TCE / UNI ROYAL Uniroyal Elec | R71 R80 |
 | [`UniRoyal_0402WGF_resistor.pdf`](UniRoyal_0402WGF_resistor.pdf) | C25777 | 316k | 0402WGF3163TCE / UNI ROYAL Uniroyal Elec | R13 R15 |
 | [`UniRoyal_0402WGF_resistor.pdf`](UniRoyal_0402WGF_resistor.pdf) | C25787 | 432k | 0402WGF4323TCE / UNI ROYAL Uniroyal Elec | R301 |
-| [`UniRoyal_0402WGF_resistor.pdf`](UniRoyal_0402WGF_resistor.pdf) | C25792 | 47k | 0402WGF4702TCE / UNI ROYAL Uniroyal Elec | R51 |
+| [`UniRoyal_0402WGF_resistor.pdf`](UniRoyal_0402WGF_resistor.pdf) | C25794 | 51k | 0402WGF5102TCE / UNI ROYAL Uniroyal Elec | R51 |
 | [`UniRoyal_0402WGF_resistor.pdf`](UniRoyal_0402WGF_resistor.pdf) | C25879 | 2.2k | 0402WGF2201TCE / UNI ROYAL Uniroyal Elec | R9 |
 | [`UniRoyal_0402WGF_resistor.pdf`](UniRoyal_0402WGF_resistor.pdf) | C25900 | 4.7k | 0402WGF4701TCE / UNI ROYAL Uniroyal Elec | R6 R1005 R1006 R1007 R1008 |
 | [`UniRoyal_0402WGF_resistor.pdf`](UniRoyal_0402WGF_resistor.pdf) | C25905 | 5.1k | 0402WGF5101TCE / UNI ROYAL Uniroyal Elec | R1 R2 |

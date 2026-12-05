@@ -2096,7 +2096,7 @@
 				) (justify right)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "1uF"
 			(at 30.50 77.09 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2139,7 +2139,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C1525" (at 33.02 76.2 0)
+    (property "LCSC" "C52923" (at 33.02 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"

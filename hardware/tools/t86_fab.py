@@ -6,7 +6,7 @@ exclude-from-BOM, not board-only, not MH/TP/LOGO/J501 (same rules as docs/report
 Manufacturer/MPN come from docs/reports/cost/cost.json (LCSC data, 2026-11-23); missing ones are reported."""
 import os, sys, csv, json, subprocess, collections, zipfile, xml.etree.ElementTree as ET
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-K = os.path.join(ROOT, 'hardware', 'kicad'); P = os.path.join(K, 'production'); BRD = os.path.join(K, 'linknode.kicad_pcb')
+K = os.environ.get('T86_K', os.path.join(ROOT, 'hardware', 'kicad')); P = os.path.join(K, 'production'); BRD = os.path.join(K, 'linknode.kicad_pcb')
 SCH = os.path.join(K, 'linknode.kicad_sch'); G = os.path.join(P, 'gerbers'); D = os.path.join(P, 'drill')
 for d in (G, D): os.makedirs(d, exist_ok=True)
 def run(*a): r = subprocess.run(['kicad-cli', *a], capture_output=True, text=True); print(' '.join(a[:3]), '->', r.returncode); assert r.returncode == 0, r.stderr[-800:]
@@ -24,18 +24,19 @@ for _f in _b.GetFootprints():
     for _p in _f.Pads():
         ls = _p.GetLayerSet(); ls.removeLayer(_pn.F_Paste); ls.removeLayer(_pn.B_Paste); _p.SetLayerSet(ls)
 _pn.ZONE_FILLER(_b).Fill(_b.Zones()); _b.Save(TB); print('no paste on DNP pads:', dnp)
-run('pcb', 'export', 'gerbers', '--layers', LAYERS, '--subtract-soldermask', '-o', G + '/', TB)
+run('pcb', 'export', 'gerbers', '--layers', LAYERS, '--subtract-soldermask', '--use-drill-file-origin', '-o', G + '/', TB)   # T120: same origin as drill and pos
 shutil.rmtree(TMP)
-run('pcb', 'export', 'drill', '--format', 'excellon', '--excellon-units', 'mm', '--excellon-separate-th', '--generate-map', '--map-format', 'gerberx2', '-o', D + '/', BRD)
+run('pcb', 'export', 'drill', '--format', 'excellon', '--excellon-units', 'mm', '--excellon-separate-th', '--drill-origin', 'plot', '--generate-map', '--map-format', 'gerberx2', '-o', D + '/', BRD)
 pos_all = os.path.join(P, '_pos_all.csv')
-run('pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--side', 'both', '--exclude-dnp', '-o', pos_all, BRD)
+run('pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--side', 'both', '--exclude-dnp', '--use-drill-file-origin', '-o', pos_all, BRD)   # T118: origin = aux origin, board bottom-left corner
 xmlp = os.path.join(P, '_netlist.xml'); run('sch', 'export', 'netlist', '--format', 'kicadxml', '-o', xmlp, SCH)
 import pcbnew
 b = pcbnew.LoadBoard(BRD); fit = {}
 for f in b.GetFootprints():
     a = f.GetAttributes(); r = f.GetReference()
     if f.IsDNP() or a & pcbnew.FP_EXCLUDE_FROM_BOM or a & pcbnew.FP_BOARD_ONLY or r.startswith(('MH', 'TP', 'LOGO')) or r == 'J501': continue
-    fit[r] = dict(side='bottom' if f.IsFlipped() else 'top', tht=bool(a & pcbnew.FP_THROUGH_HOLE), fp=f.GetFPIDAsString().split(':')[-1])
+    fit[r] = dict(side='bottom' if f.IsFlipped() else 'top', tht=bool(a & pcbnew.FP_THROUGH_HOLE), fp=f.GetFPIDAsString().split(':')[-1],
+                  hyb=bool(a & pcbnew.FP_SMD) and any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and min(p.GetDrillSize().x, p.GetDrillSize().y) >= 500000 for p in f.Pads()))   # T120: SMD part with plated legs (J1); thermal vias (< 0.5 mm) do not count
 rows = list(csv.DictReader(open(pos_all)))
 with open(os.path.join(P, 'linknode_pos.csv'), 'w', newline='') as fo:
     w = csv.writer(fo); w.writerow(['Designator', 'Mid X (mm)', 'Mid Y (mm)', 'Rotation', 'Layer', 'Value', 'Package'])
@@ -45,7 +46,10 @@ with open(os.path.join(P, 'linknode_pos.csv'), 'w', newline='') as fo:
         w.writerow([r['Ref'], r['PosX'], r['PosY'], r['Rot'], 'Top' if r['Side'] == 'top' else 'Bottom', r['Val'], r['Package']]); n += 1
 os.remove(pos_all)
 OVERRIDE = {'C11092': {'brand': 'JUSHUO', 'mpn': 'AFC07-S24ECC-00'},   # FPC A/B (T55; requirement H-17): newer than cost.json
-            'C277476': {'brand': 'YAGEO', 'mpn': 'CC0603KRX5R7BB475'}}   # T112: replaces C19666 (stock 0, 2026-12-04)
+            'C277476': {'brand': 'YAGEO', 'mpn': 'CC0603KRX5R7BB475'},   # T112: replaces C19666 (stock 0, 2026-12-04)
+            'C440198': {'brand': 'Murata Electronics', 'mpn': 'GRM21BR61H106KE43L'},   # T118: 10 uF 50 V input caps (C4/C5/C7-C9)
+            'C16772': {'brand': 'Samsung Electro-Mechanics', 'mpn': 'CL05B224KO5NNNC'},   # T118: C81 220 nF
+            'C25794': {'brand': 'UNI-ROYAL', 'mpn': '0402WGF5102TCE'}}   # T118: R51 51k
 cost = {x['lcsc']: x for x in json.load(open(os.path.join(ROOT, 'docs', 'reports', 'cost', 'cost.json')))['bom_lines'] if x.get('lcsc')}
 hal = [x for x in json.load(open(os.path.join(ROOT, 'docs', 'reports', 'cost', 'cost.json')))['bom_lines'] if 'HT-HC01' in x['value']]
 cost.update(OVERRIDE)
@@ -56,7 +60,7 @@ for c in root.iter('comp'):
     fl = {f.get('name'): (f.text or '') for f in c.iter('field')}
     val = c.findtext('value') or ''; lc = fl.get('LCSC', '').strip()
     key = lc or (val + '|' + fit[ref]['fp'])
-    g = groups.setdefault(key, dict(refs=[], val=val, fp=fit[ref]['fp'], lcsc=lc, tht=fit[ref]['tht'], sides=set()))
+    g = groups.setdefault(key, dict(refs=[], val=val, fp=fit[ref]['fp'], lcsc=lc, tht=fit[ref]['tht'], hyb=fit[ref]['hyb'], sides=set()))
     g['refs'].append(ref); g['sides'].add(fit[ref]['side'])
 os.remove(xmlp)
 natural = lambda r: (''.join(ch for ch in r if ch.isalpha()), int(''.join(ch for ch in r if ch.isdigit()) or 0))
@@ -68,11 +72,15 @@ with open(os.path.join(P, 'linknode_bom_pcbway.csv'), 'w', newline='') as fo:
         if g['lcsc'] and c: man, mpn = c.get('brand', ''), c.get('mpn', '')
         elif 'HT-HC01' in g['val']: man, mpn = 'Heltec', 'HT-HC01 V2 (902-928 MHz)'; note = 'Not stocked by LCSC: consigned by the customer (heltec.org). Please confirm receipt before assembly.'
         else: man, mpn = '', ''; missing.append((g['refs'], g['val'], g['lcsc']))
+        if g['hyb']: note = (note + ' ' if note else '') + 'SMD signal pads + plated shell legs without paste: please hand-solder the shell legs.'
         if g['sides'] == {'bottom'}: note = (note + ' ' if note else '') + 'Bottom side.'
         elif len(g['sides']) > 1: note = (note + ' ' if note else '') + 'Both sides.'
-        w.writerow([i, ','.join(sorted(g['refs'], key=natural)), len(g['refs']), man, mpn, g['val'], g['fp'], 'THT' if g['tht'] else 'SMD', g['lcsc'], note])
+        w.writerow([i, ','.join(sorted(g['refs'], key=natural)), len(g['refs']), man, mpn, g['val'], g['fp'], 'THT' if g['tht'] else ('Hybrid' if g['hyb'] else 'SMD'), g['lcsc'], note])
 print('placements', n, 'fitted', len(fit), 'bom lines', len(groups), 'qty', sum(len(g['refs']) for g in groups.values()))
 print('missing mfr/MPN:', missing)
+# T118: assembly drawings (Fab layers carry every reference designator; the silkscreen has none)
+run('pcb', 'export', 'pdf', '--layers', 'F.Fab,Edge.Cuts', '--sketch-pads-on-fab-layers', '--crossout-DNP-footprints-on-fab-layers', '--exclude-value', '--scale', '0', '--mode-single', '-o', os.path.join(P, 'linknode_assembly_top.pdf'), BRD)
+run('pcb', 'export', 'pdf', '--layers', 'B.Fab,Edge.Cuts', '--sketch-pads-on-fab-layers', '--crossout-DNP-footprints-on-fab-layers', '--exclude-value', '--scale', '0', '--mode-single', '--mirror', '-o', os.path.join(P, 'linknode_assembly_bottom.pdf'), BRD)
 z = os.path.join(P, 'linknode_gerbers_drill.zip')
 with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
     for d in (G, D):

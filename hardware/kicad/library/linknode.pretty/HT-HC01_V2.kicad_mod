@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Heltec HT-HC01 V2 Wi-Fi HaLow module (MM6108 + FEM), 18.5 x 14 mm, 38 castellated pads 1.5 mm pitch + 2 bottom GND pads (pad 0). Converted from Heltec's HT-HC01_V2.PcbLib (datasheet p.19 link).")
+	(descr "Centre GND pads: 2 x 2 paste windows, about 50 % area (T118). Heltec HT-HC01 V2 Wi-Fi HaLow module (MM6108 + FEM), 18.5 x 14 mm, 38 castellated pads 1.5 mm pitch + 2 bottom GND pads (pad 0). Converted from Heltec's HT-HC01_V2.PcbLib (datasheet p.19 link).")
 	(tags "Heltec HaLow MM6108 module")
 	(fp_rect (start -9.25 -7) (end 9.25 7) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
 	(fp_rect (start -10.2 -7.9) (end 10.2 7.9) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
@@ -50,6 +50,17 @@
 			(font
 				(size 1 1)
 				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "962fbbeb-4e19-43df-8678-f7b3dabcdb23")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.2)
 			)
 		)
 	)
@@ -149,14 +160,62 @@
 	(pad "0" smd rect
 		(at -4.575 0 180)
 		(size 4.8 5.6)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(uuid "68dc7229-16d8-4aaa-be8b-f21ee2cb8c91")
 	)
 	(pad "0" smd rect
 		(at 4.025 -0.8)
 		(size 5 4.6)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(uuid "9955d5f3-344d-4395-82af-e12a8b037dee")
+	)
+	(pad "" smd rect
+		(at -5.775 -1.4)
+		(size 1.7 2)
+		(layers "F.Paste")
+		(uuid "95219516-cebb-4a1b-8c13-4b7539854b1b")
+	)
+	(pad "" smd rect
+		(at -5.775 1.4)
+		(size 1.7 2)
+		(layers "F.Paste")
+		(uuid "f3a8a95f-dd6a-46be-a043-5696a9f60000")
+	)
+	(pad "" smd rect
+		(at -3.375 -1.4)
+		(size 1.7 2)
+		(layers "F.Paste")
+		(uuid "3c4870c4-32c6-440d-a683-22c7a2fd388e")
+	)
+	(pad "" smd rect
+		(at -3.375 1.4)
+		(size 1.7 2)
+		(layers "F.Paste")
+		(uuid "a8243e85-6edc-4647-9162-834a6eb903b2")
+	)
+	(pad "" smd rect
+		(at 3.15 -1.95)
+		(size 1 1.65)
+		(layers "F.Paste")
+		(uuid "c77a63d2-0ac0-4364-ac3b-23a0e4c1c3fd")
+	)
+	(pad "" smd rect
+		(at 2.775 0.35)
+		(size 1.75 1.65)
+		(layers "F.Paste")
+		(uuid "6c698fa4-3f99-4ce4-8503-d022f0c1d0fe")
+	)
+	(pad "" smd rect
+		(at 5.275 -1.95)
+		(size 1.75 1.65)
+		(layers "F.Paste")
+		(uuid "aee93d49-71a3-456e-942e-ccaed1337119")
+	)
+	(pad "" smd rect
+		(at 5.275 0.35)
+		(size 1.75 1.65)
+		(layers "F.Paste")
+		(uuid "5e5fc9db-f37d-4baf-85da-f8d97f9cecdb")
 	)
 	(pad "1" smd rect
 		(at -8.875 -6.65 90)

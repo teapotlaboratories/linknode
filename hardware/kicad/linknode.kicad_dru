@@ -85,6 +85,13 @@
 
 # T114 (2026-12-05): RF ground pads join the GND pours solid, not through thermal spokes (adversarial review T113:
 # U.FL and HaLow module grounds need the lowest return inductance; 27 dBm, 2.7 GHz harmonic filter).
+# T120 (2026-12-05): U801 (ESP32-C5 module) EPAD and GND pins added (second review T119: thermal spokes).
 (rule "RF ground pads solid"
-	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.memberOfFootprint('J901') || A.memberOfFootprint('J20') || A.memberOfFootprint('U701') || A.memberOfFootprint('C902') || A.memberOfFootprint('C903'))")
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.memberOfFootprint('J901') || A.memberOfFootprint('J20') || A.memberOfFootprint('U701') || A.memberOfFootprint('C902') || A.memberOfFootprint('C903') || A.memberOfFootprint('C904') || A.memberOfFootprint('L903') || A.memberOfFootprint('U20') || A.memberOfFootprint('U801'))")
+	(constraint zone_connection solid))
+
+# T118 (2026-12-05): switcher, charger and input-protection GND pads join the GND pours solid (final review T117:
+# 0.2-0.32 mm thermal spokes in the hot loops; BQ25798 8.4.1, TLV62569 10.1). Caps = the input/output caps of each regulator.
+(rule "Switcher GND pads solid"
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.memberOfFootprint('U2') || A.memberOfFootprint('U4') || A.memberOfFootprint('U5') || A.memberOfFootprint('U6') || A.memberOfFootprint('U7') || A.memberOfFootprint('U8') || A.memberOfFootprint('U10') || A.memberOfFootprint('U11') || A.memberOfFootprint('D1') || A.memberOfFootprint('Q5') || A.memberOfFootprint('Q6') || A.memberOfFootprint('C4') || A.memberOfFootprint('C5') || A.memberOfFootprint('C6') || A.memberOfFootprint('C7') || A.memberOfFootprint('C8') || A.memberOfFootprint('C9') || A.memberOfFootprint('C10') || A.memberOfFootprint('C14') || A.memberOfFootprint('C15') || A.memberOfFootprint('C16') || A.memberOfFootprint('C17') || A.memberOfFootprint('C18') || A.memberOfFootprint('C19') || A.memberOfFootprint('C20') || A.memberOfFootprint('C21') || A.memberOfFootprint('C24') || A.memberOfFootprint('C25') || A.memberOfFootprint('C30') || A.memberOfFootprint('C32') || A.memberOfFootprint('C33') || A.memberOfFootprint('C50') || A.memberOfFootprint('C53') || A.memberOfFootprint('C60') || A.memberOfFootprint('C63') || A.memberOfFootprint('C70') || A.memberOfFootprint('C73') || A.memberOfFootprint('C80') || A.memberOfFootprint('C83') || A.memberOfFootprint('C100') || A.memberOfFootprint('C102') || A.memberOfFootprint('C103') || A.memberOfFootprint('C110') || A.memberOfFootprint('C112') || A.memberOfFootprint('C113'))")
 	(constraint zone_connection solid))
