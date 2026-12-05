@@ -82,3 +82,9 @@
 	(layer outer)
 	(condition "B.Type == 'Zone' && B.NetName == 'GND' && (A.NetName == '/HaLow/HALOW_SDIO_*' || A.NetName == 'Net-(U100SDIO (VCCIO5)-SDIO_CLK_M0{slash}GPIO2_A2)')")
 	(constraint clearance (min 0.51mm)))
+
+# T114 (2026-12-05): RF ground pads join the GND pours solid, not through thermal spokes (adversarial review T113:
+# U.FL and HaLow module grounds need the lowest return inductance; 27 dBm, 2.7 GHz harmonic filter).
+(rule "RF ground pads solid"
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.memberOfFootprint('J901') || A.memberOfFootprint('J20') || A.memberOfFootprint('U701') || A.memberOfFootprint('C902') || A.memberOfFootprint('C903'))")
+	(constraint zone_connection solid))

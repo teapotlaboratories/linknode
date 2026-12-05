@@ -327,3 +327,263 @@ Tools: own pcbnew Python scripts throughout (no KiCad scripting server board edi
 - 2026-12-04 owner: "can you highligth the new trace?" → scratch/t105/hlnew.py (before|after, other copper grey, yellow halo = new copper spans, red = removed; F solid / B dashed), figures t105_highlight(.png, _zoom) added at the top of report #t105.
 - owner: "what does it looks like in the actual PCB" → kicad-cli 3D renders 7200 px of main + copy, top + bottom (scratch/t105/real/render.sh), composed by scratch/t105/real/compose.py → t105_real.jpg (before | after | after marked). BUSY ring run is under the RV1106 package (hidden on a built board).
 - T105 install 2026-12-04 (owner: "approve"): main board unchanged since the copy (md5 d755df95… = T105_pre); DRU and all schematics identical to the checked copy. Backup `hardware/kicad/backup/T105_install_pre` (pcb, dru, pro, prl, schematics, production). Installed `scratch/t105/d5/linknode.kicad_pcb` (md5 ec09dbfd…). `drccheck.sh` on main (`scratch/t105/main_check`): saved = refilled = lib_footprint_mismatch 4, parity 0, unconnected 0; pcbnew unconnected 0; angles 0, bend45 0, silkedge 0. `t86_fab.py`: 298 placements, 90 BOM lines, 16-file zip; diff vs backup (dates filtered): F/In1/In2/B copper, PTH drill + map (546 → 550 holes); BOM and pos identical. `production/README.md` hole count updated. Report #t105 marked approved/installed. Nothing committed.
+
+## T106 pre-order review (2026-12-04)
+
+- Owner "yes" to the next-steps plan. Committed the power-first work locally as `ca99181` (author Aldwin Hermanudin; grep check clean; report committed without the viewer meta tag; `docs/reports/t31-walkthrough/.impeccable/` excluded via `.git/info/exclude`). Not pushed.
+- LCSC (product detail API, live 2026-12-04, `scratch/t106/lcsc/*.json`): 89 lines with LCSC numbers. C19666 (CL10A475KO8NNNC 4.7 µF 16 V X5R 0603, ×7) stock 0 in two fetches. C307331 read 0 in the first pass, 20,000 on re-fetch (transient). In-stock same-spec: YAGEO CC0603KRX5R7BB475 C277476 (113,640, $0.0281 at 100), CCTC C380325 (950,900, $0.0072 at 200). LCSC parts per board at 10: $36.87 (was $38.79 on 2026-11-23, old board); HaLow module not at LCSC ($11.90 Heltec).
+- PCBWay limits (capabilities.html, Annular_rings.html, fetched 2026-12-04): standard 4/4 mil trace/space, drill ≥ 0.2 mm without surcharge, annular ring "typically" 0.15 mm (6 mil); advanced table: via weld ring ≥ 5 mil normal / ≥ 4 mil medium, via hole-to-hole ≥ 11 mil, line to edge 0.25 mm, silk char width 0.15 mm, height 0.8 mm.
+- Probe DRC on a copy (`scratch/t106/fab/probe.kicad_dru`; first try loaded nothing: design settings live in the .kicad_pro, which drccheck.sh copies from main, and a `?.Silkscreen` layer wildcard; rewritten with units, no layer): clearance < 0.1016 mm: 0; edge < 0.25: 0; hole_to_hole < 0.28: 6 (same-net via pairs at U2 SW1/SW2, VCC_1V8, HALOW_PWR_EN); annular < 0.15: all 0.4/0.2 vias (496); visible silk texts below 0.15 stroke: 3 (J501 GND/RX/TX, 0.12 mm; the other 196 DRC hits are hidden reference fields).
+- Via enlargement trial: 0.45 mm pads → 242 clearance violations, 0.5 mm → 450. Recommendation: ask PCBWay first (draft in report #t106).
+- ERC (kicad-cli, all severities): 0. Pin map vs netlist: 44 rows; old ESP32 rows marked history; GPS_PWR_EN corrected to pin 4 GPIO3_C6 (netlist U100.4 → R200, U21.3). Clock nets with series resistors carry auto names (doc names by function, fine).
+- TODO housekeeping: T6, T7, T18 closed; T20, T26, T32, T40, T41, T47 superseded; T84 closed (Q7 6.2 mm from U701.32, measured); T88, T92 done.
+- Report #t106 published (page v 1796360484-c405).
+
+## T107 Q-5 and Q-15 answered (2026-12-04)
+
+- Owner "lets do your recommendation": Q-5 = 2 × 18650 (re-check after board-1 sleep power); Q-15 = 0–60 °C ambient → new H-22, F-11 in `docs/requirements.md`.
+- Part ratings (all BOM lines; LCSC "Operating Temperature" where given, else datasheet): lowest J1 TYPE-C-31-M-12 −30 to 80 °C (LCSC); RV1106 −20 to 85 (Datasheet V2.2 p.27); HT-HC01 V2 −40 to 85 (`Heltec_HT-HC01_V2.pdf` p.10); ESP32-C5-WROOM-1U −40 to 85 (datasheet p.3); connectors −25 to 85; X5R to 85, X7R/C0G to 125 (EIA class; LCSC gives only the dielectric); FNR/FHD inductors −40 to 125 incl. self-heating (CJiang p.1, image PDFs read by rendering); XRIM −55 to 125 (p.3); VHF −55 to 125 (p.7); LQW15 −55 to 125 (p.1); AO3401A junction −55 to 150 (p.1); 2N7002 TJ 150 (p.1); BZT52 (MDD) value not extractable, YONGYUTAI storage −65 to 150.
+- Charger (TI_BQ25798_RevC_2026.pdf): VT1 0 °C suspend (p.13), VT5 60 °C suspend (p.14), TS_COOL 10 °C / TS_WARM 45 °C POR (Table 7-34 p.83), JEITA_VSET POR VREG − 400 mV in T3–T5 (Table 7-33 p.82); F-11: firmware sets JEITA_ISETH = charge suspend so charging pauses above 45 °C. Divider 5.23k/30.1k with MF52A103F3435 matches 103AT within 0.3 % from −20 to 60 °C (worklog 2026-11-21).
+- Report #t107 added.
+
+## T108 vias to a 0.15 mm ring (2026-12-04)
+
+- Owner: "lets change it to match pcbway then". Clash census (T106 trial, all 0.4 → 0.5 at once): 450 clearance violations (259 via-via, 150 via-track, 41 via-pad), 233 vias involved: 181 routed non-GND, 26 routed GND, 24 free GND, 2 free other. U100 EP: 16 thermal holes 0.5/0.3 (0.10 ring) → drill 0.2 (ring 0.15, same copper).
+- Tool `scratch/t108/viagrow.py`: grow, then move each clashing via to the nearest spot (≤ 0.45 mm, 0.025 grid) where the 0.5 pad clears all copper (class clearance), holes ≥ 0.28 mm apart, no SMD pad overlap, and each attached track can be redrawn octilinear from its far end with a 0/45° bend there and ≥ 90° between tracks at the via.
+- Run 1 (`scratch/t108/viagrow.py`, straight redraw only): 82 moved, 220 stuck (own checker stricter than DRC).
+- Run 2 (`viagrow2.py`: one 45° bend allowed at the moved end, same-net via-in-pad accepted, radius 0.45/0.8/1.2): 166 moved, 95 stuck → `g2`. kicad-cli DRC on g2: 204 clearance (88 vias), parity 0, unconnected 0, lib mismatch 5 (U100 EP drill vs library, expected). One new non-via error: a moved VBUSDET track within the USB 0.5 mm rule of R509.2 (my checker does not model the custom DRU rules).
+- Rip-up + re-route (`ripvia.py` + `netroute5.py`, 0.5 vias, H2H 0.28): chain tear-up (409 items, 52 nets) → 25 nets fail; local tear-up (192 items) → 31 nets fail. Dead end: both ends of a torn via sit at the blocked spot, and the RV1106 escape rows have no room for a 0.5 via. Discarded (g3*, g4*).
+- `viagrow3.py` (up to two 45° bends, any start direction at a pad/via) → 76 stuck (`g5`); `viagrow4.py` pair moves → 73 (`g6`). DRC g6: 167 clearance, 69 vias, parity 0, unconnected 0.
+- Cause of the rest (figure a temporary east-side figure): the RV1106 east fan-out buses (SPI0, I2C0/2, C5 UART/SPI, GPS, EXP GPIO) run at 0.35–0.39 mm pitch and change layer in diagonal via staircases. A 0.5 via needs 0.43 mm to the neighbouring line (0.25 + 0.06 + 0.12), and every staircase via has a neighbour line on each side at 0.39. Spreading SPI0 alone to 0.45 pitch (`spread.py`, `s1`) runs MISO into I2C0_SDA: the whole bundle (≈ 20 nets) has to be re-laid, plus the U2 charger, microSD/SoC and USB transition clusters.
+- 0.13 mm ring trial (0.46/0.2, `viagrow4_13.py` from main, `h1`): 40 stuck, DRC 61 clearance + 4 hole_clearance. The same staircases block it.
+- KiCad push-and-shove (Xvfb :78, scratch HOME `scratch/t108/xhome`, shove mode, grid 0.025): dragging the MISO via is refused ("Track violates DRC"): the router will not shove out of an existing violation. Closed.
+- State: main untouched. 454 of 523 vias reach 0.15 mm automatically; 69 need hand re-layout of the bus areas. A partial result does not change PCBWay's price (they judge the smallest ring). Asking the owner.
+- Owner chose option 2: "lets do re-laying". Order: east RV1106 bus, U2 charger cluster, SoC/microSD, USB transitions; each area on a copy with the five figure sets.
+- East RV1106 bus re-laid on copies (`scratch/t108/runlib.py`: shift a run, repair both ends: stretch / slide along a 45° neighbour / 45° jog; split; move_point):
+  - G2 + PPS + G3 (`g23.py` → e3): I2C pull-up tap vias in one row at y 124.95 on lanes spread to 0.63 mm pitch (jog back below y 125.25); GPS_PPS −0.02 with its east diagonal 0.24 mm east; C5/GPS lines at 0.45 pitch (0.48 URX–C7), lanes 154.15 / 154.6 / 155.05 / 155.5 / 155.95, RXD/TXD vias at 156.4 / 156.85, new lane ends past the HANDSHAKE via.
+  - G1 SPI0 (`g1b.py` → e5): reversed staircase (MISO via west-most at 152.00, CS0 east-most at 153.38), 0.43 pitch, B lines jog back to their old y at x 154. Forward staircase failed by 0.007 mm between the J501 GND pin (x ≥ 152.30) and R1007 pad 2 (x ≤ 153.76).
+  - G4 (`g4.py` → e7): B1 F 129.885 with a 0.055 step onto its via (129.93, VSYS 0.15 rule), C5_BOOT … I2C2_SCL at 0.43 pitch (130.135 … 132.285, VDD_0V9 via at 132.72 fixed by OSC_SOC_XOUT below), C5_EN via + lane 0.1 west (U801 pad 15).
+  - DRC e7: clearance 111 (was 167), vias in violations 48 (was 69), parity 0, unconnected 0.
+- U2 charger area (copies e9–e11):
+  - `u2.py`: east fan-out re-laid. QON via inboard (126.62, 138.2) between the CE/ACDRV1 stubs, which jog 0.05 out (137.75 / 138.65); CE and ACDRV1 vias outboard at x 127.15; QON B path between them, then a 45° step into its old 138.535 channel.
+  - `u2b.py`: VDCIN via had no legal spot (CHG_DN, the parallel VBUS B track at x 125.56 and the C13 pads). VBUS west branch now joins pin 9 by a new via (126.35, 139.7); pin 9 goes to the existing VBUS via (126.85, 141.375) on F (pin 9 is an L-shaped corner pad: connect in its horizontal arm, y 139.3–139.5); old VBUS via (125.85, 141.4) and the B detour removed; GND via (126.7, 140.0) removed (C13.2 keeps 126.7, 140.6); ACDRV2 via 0.2 east; VDCIN via at (125.5, 141.385).
+  - `vbat.py`: VBAT via to (121.6, 134.45), F path at y 134.95, clear of the SDRV via.
+  - DRC e11: clearance 89, parity 0, unconnected 0.
+- Rest of the board (copies e12–e32), each step DRC'd in its window:
+  - Free stitching vias: `freevia.py` (KiCad collision shapes, ring search or slide along a single attached track): GND (142.86, 149.18) → (142.847, 149.106); GND (149.49, 122.95) → (149.49, 122.89); GND (157.25, 125.7) → (157.3, 125.72); GND (172.62, 140.2) → (172.645, 140.2) after the VCC3V3_C5 B diagonal moved 0.06 east. U402 GND via (142.9, 147.25) deleted: redundant, pin 3 keeps its GND via south (unconnected stays 0).
+  - Y501 corner (`y501.py`): GND via (149.47, 136.33), DATA_READY via 0.05 east with its B line at x 149.93 (Y501 B keep-out starts at 150.0), VCC_DDR via (148.86, 136.6) (In2/XIN clearances).
+  - RV1106 power vias (`pw1.py`, `pw2.py`, `pw3.py`): VDD_0V9 pin 82 via 0.07 north; north row VDD_0V9 / FEPHY_EXTR at 0.62 pitch; HALOW_BUSY via (144.39, 125.8) after CHG_INT moved 0.02 north; south row VDD_0V9 (144.81, 134.82), VCC_3V3 0.04 east, nPOR (147.855, 134.855) (In2 VCC_1V8 at x 148.3).
+  - HaLow WAKE/BUSY: both diagonals jog 0.045–0.06 just before their vias, so the vias clear each other, ETH_TXP, RESET_N and PWR_EN.
+  - microSD escape (`sdv.py`): staircase vias 0.11 / 0.12 / 0.13 below their lines; SD_DET via + B line 0.03 north. Length change < 0.05 mm.
+  - SDIO: FEM_EN B diagonal 0.02 east; SDIO_CMD via onto its own B diagonal (142.82, 122.323). RN703 via (139.036, 101.389): C702 0.03 east, VCC3V3_HALOW F diagonal 0.05 east.
+  - VCC_1V8 via (140.36, 137.15) with VCC_DDR B dropped 0.04 for 1.5 mm (jog back before the DRAM_ZQ via); C5_SPI_MOSI B 0.01 south; D5-K via (129.7, 147.02) with VBUS F diagonal 0.03 east; VBAT via at Q10 (109.46, 136.26); C5_EN via (171.47, 139.05) with VCC3V3_C5 B 0.1 north.
+  - USB: transition 1 pair vias DN (132.40, 141.75) / DP (133.089, 141.68), DN F straight down x 132.205, GND return via (133.71, 142.0); transition 2 pair vias splayed to 133.17 / 133.85 at y 152.64 (0.68 apart, CC2 0.5 rule met); U1006 staircase D1− (135.93, 157.18), D1+ (136.45, 157.58); connector DP vias y 161.15 (DP A6 via x 130.2). VBUSDET F track ends inside its via again (USB 0.5 rule; the mover's jog broke it).
+  - Full DRC e32: only lib_footprint_mismatch 5, parity 0, unconnected 0.
+- Clean-up of the shapes (copies e33–e41, pcbnew Python scripts `scratch/t108/tidy1.py`–`tidy6.py` on a small edit helper `fixlib.py`):
+  - `undog.py` (e33): 225 short doglegs into vias removed; each track now ends on its own line inside the via copper. `approach45.py` (e34): 12 offset vias re-entered at 45°, skipping joints inside a same-net pad (the first run broke the VBUS pad joint at U2 pin 9).
+  - Then 38 angle items and 34 bend45 items by hand. Most were mover leftovers (stubs of 0.05–0.15 mm into a via, overlapping stubs, a reversal on U1006 D1+ and D2+). The QON corner became a 45° bend. On VSYS at U30, VDD_0V9 at C619, VCC_3V3 at C635 / U100 pin 101 and VCC5V0_SYS at (144.675, 142.3–142.9), each via joint was redrawn as one straight run or one 45° run. U2 SW2 got back main's shape at the 0.5 vias. U1006 D2+ got back main's straight B line at x 145.25 with the via on it.
+  - Dead ends: moving the VCC_1V8 via (134.26, 127.225) 0.075 north hit I2C_SCL (0.114 < 0.12), and moving the U4-FB via onto its B diagonal hit R16 GND (0.114 < 0.15). Both reverted (e40); the tracks now end inside the unmoved vias.
+  - e40/e41: DRC saved = refilled = lib_footprint_mismatch 5, parity 0, unconnected 0; angles 0, bend45 0, silkedge 0; duplicate segments 0; GND islands 0 (`scratch/t105/gndisl.py`). Vias: 494 × 0.5/0.2, 23 × 0.6/0.3, 4 × 0.55/0.25 (USB), all with a 0.15 mm ring; 521 vias (main 523). e41 = e40 refilled and saved.
+  - Moves against main: 245 via positions changed (65 ≤ 0.05 mm, 141 0.05–0.2, 24 0.2–0.5, 15 > 0.5, max 1.74 mm); 571 segments new, 555 removed, 116 nets touched.
+  - Lengths: `pathlen.py` returns nan when a track ends inside a via rather than on its centre, so `scratch/t108/plen2.py` was written. It joins ends inside a via's copper or a pad, splits T-junctions and merges ends within 4 µm. On main it gives the same numbers as pathlen (USB_DN 25.603 here; SD lines within 0.14 mm of the T92c figures). USB pair U1 → R508/R509: main DP 25.127 / DN 25.603 (skew 0.476), e41 25.144 / 25.557 (skew 0.413); KiCad's skew rule passes in DRC. microSD U100 → J401: CMD 35.24, D0 37.03, D1 38.12, D2 36.87, D3 35.11 mm, CLK 14.86 + 22.22; spread 3.01 mm (main 3.37; H-14 ≤ 12). HaLow SDIO D0 −0.24, D1 +0.21 mm net length.
+  - Zone fills main → e41: In1 GND 5562.9 → 5516.2 mm², still 1 piece; In2 5 V 4679.6 → 4644.7 (2 pieces, as main); VDD_0V9 296.0 → 287.3; B GND pieces 48 → 54, all joined (no islands). SD_GND_REF 2 → 3 pieces: a 1.4 mm² corner at x 144.1–145.5, y 149.4–150.8 between the SD_D2 and SD_D3 vias is cut off by the larger rings. It holds its own GND via (144.375, 149.767), so it is stitched, not an island. The SD lines there run on In2 themselves.
+  - Library: the U100 footprint's 16 EP vias were 0.5/0.3 (0.10 ring). Edited copy `scratch/t108/lib/Rockchip_QFN-128-1EP_12.3x12.3mm_P0.35mm_EP7x7mm.kicad_mod` sets drill 0.2 (16 lines). DRC on e40 in the scratch project `scratch/t108/libtest` with that library: lib_footprint_mismatch 4 (J1–J4, as main); U100 gone. To install with the board.
+  - Figures: `scratch/t108/t108map.py` (moved-via map) and `scratch/t108/render.sh` (nets, KiCad area plot with notes, whole board, before/after close-ups of SPI0, U2 and USB site 1, inner In1/In2 both tools, 3D top/bottom/close-up).
+- Report section #t108 published (version 1796373624-daea): moved-via map, before/after close-ups (SPI0, U2, USB), KiCad plot with notes, net figure, whole board, In1/In2 (both tools), 3D top/bottom/close-up. Project copy `scratch/t108/final/linknode.kicad_pro`: min_via_annular_width 0.149 (U4's rotated 0.5/0.2 pad reads 0.149999), min_hole_to_hole 0.28, min_via_diameter 0.5, class vias 0.5/0.2 and 0.55/0.25, via list 0.6/0.3; DRC on e41 with it + the new library: lib_footprint_mismatch 4, parity 0, unconnected 0; probe at 0.16 fires 199. Awaiting owner approval; install = board e41 + pro + U100 library footprint, then t86_fab.py.
+- 2026-12-04 owner: "can you highlight and compare the changes" → scratch/t108/t108hl.py (main | copy, unchanged copper grey, changed spans in layer colour with red halo = removed / yellow = new, vias true size). Figures t108_hl_board / _east / _u2 / _core / _usb added at the top of report #t108 (version 1796374399-a2c5).
+- Owner: "domt show the hole changes" → t108hl.py redrawn without via halos (vias grey) and without changed track pieces under 0.25 mm (via-end stubs); board view 126/122 pieces remain. Report #t108 text updated.
+- Owner: "your images have missing model" → the 3D renders were made from scratch/t108/e41.kicad_pcb, which has no library/3dmodels beside it (known footgun). Re-rendered from scratch/t108/final (same board, library symlink) with scratch/t108/render3d.sh; all project models present.
+- T108 install 2026-12-04 (owner: "approve"): main board unchanged since the copy (md5 ec09dbfd… = T105 install); the DRU was unchanged too, and the U100 footprint differed from the copy only in its drills. Backup `hardware/kicad/backup/T108_install_pre` (pcb, pro, prl, dru, U100 .kicad_mod, production). Installed `scratch/t108/e41.kicad_pcb` (md5 df978554…), `scratch/t108/final/linknode.kicad_pro` (11 rule values) and `scratch/t108/lib/Rockchip_QFN-128-…kicad_mod` (16 drills 0.3 → 0.2). `drccheck.sh` on main with the new .kicad_pro (`scratch/t108/main_check`): saved = refilled = lib_footprint_mismatch 4 (J1–J4), parity 0, unconnected 0; angles 0, bend45 0, silkedge 0, GND islands 0. `t86_fab.py`: 298 placements, 90 BOM lines, 16-file zip. Diff against the backup, dates filtered: F/In1/In2/B copper, PTH drill + map (550 → 548 holes: 0.2 mm 497 → 511, 0.3 mm 39 → 23, one 0.3 tool fewer). B mask/paste/silk and pos change only for C702 (+0.03 mm x, the RN703 fix). `production/README.md`: 548 holes, via spec 0.5 pad / 0.15 ring. Report #t108 marked approved/installed. Nothing committed.
+
+## T109 group lines tidied (2026-12-04)
+
+- Owner: "for the border graphics can you make it tidier" (the T99 group lines). The lines on main still passed the T99 check (0 line conflicts).
+- Tools in `scratch/t99/tidy/`:
+  - `obsmap.py`: raster of the forbidden area.
+  - `design.py`: design view with parts coloured by sheet.
+  - `geo.py`: exact pcbnew check of a segment, plus a scan for free x/y.
+  - `zones_t.py`: zones.py with the lines read from a module. It first removes the 43 old segments and 10 labels (matched by coordinates and text).
+  - Footgun: removing items and letting Python free them segfaults; keep references to the removed items.
+- Changes, in `new1.py`:
+  - BATT|HOLD-OFF straight at y 132.42; the TP6 box is gone, so TP6 is now on the HOLD-OFF side.
+  - HOLD-OFF|CHARGER: one step at y 138.65 (was 138.45/138.84).
+  - The parallel lines at x 115.3/115.95 are now at 115.5/115.7; no common x is free (C16/L1 below, C27 above).
+  - RV1106|SOC PWR: step 140.55/140.35 (was 140.62/140.15); no single y is free because of C1001.
+  - GNSS|ESP32-C5: unbroken at y 127.7 (free 127.5–127.85 from x 155.6 to 177).
+  - RV1106/SOC PWR|ESP32-C5: x 155.6 from 127.7 to 153.87 (free 155.55–155.8); the R512 gap and the 150.8 step are gone.
+  - microSD|ESP32-C5: x 159.3 down to the edge (free 155.5–159.45).
+- Not possible:
+  - one x for BATT|5V (U3 silk, L2);
+  - one x for RV1106|CHARGER (R508/R509);
+  - joining HaLow|RV1106 (R1001–R1004, U701);
+  - joining RV1106|GNSS (R1006).
+- Copy `scratch/t99/tidy/drc_a/linknode.kicad_pcb` (drccheck.sh):
+  - 33 segments (was 43);
+  - zones_t 0/0 conflicts; silkedge 0;
+  - DRC saved = refilled = lib_footprint_mismatch 4, parity 0, unconnected 0;
+  - tracks, footprints, zones and non-F.SilkS drawings identical to main.
+- Report #t109: before/after west and east, 3D top. Awaiting approval. Nothing committed.
+
+## T110 silkscreen markings and graphics (2026-12-04)
+
+- Owner asked:
+  - "can you think about design or graphics we should add on the top?" I proposed ratings, TP names, name/rev, a mesh motif, a QR code, the OSHW gear and a serial box.
+  - Then "lets do all, and think about the bottom as well".
+  - Then "lets do more decorative".
+- Free space: `scratch/t97/freerect.py`, on the T109 copy.
+  - Top: 12.2 × 11.3 at (105.7–117.9, 97–108.25), 15 × 8.4 above DC IN, 16.9 × 5.2 at (160.15–177, 104–109.2), 7 × 11.5 at (170–177, 150.9–162.3).
+  - Bottom: 24.9 × 9.3 at (152.15–177, 103.35–112.6), 18.2 × 12.6 at (103.9–122.1, 97–109.6), 14.7 × 13.4 at (121.3–136, 147.1–160.5), 16.6 × 11.4 at (155.6–172.1, 157.6–169).
+- `scratch/t110/gfx.py` builds every item with pcbnew and checks it. Rules: pads on that side 0.15, bodies (courtyard −0.2), existing silk 0.1, other new items 0.15, edge 1.0. Bottom text is mirrored.
+- Test-point names are auto-placed (right, left, above, below, then 90°).
+  - TP21 and TP31 had no spot. A local search, limited to obstacles within 7 mm (the full search took over 7 minutes), gave TP21 "3V3H" at (120.05, 107.75) and TP31 "VSW" at (114.0, 132.65).
+  - TP6 is Net-(J3-Pin_2), the cell negative, so it is named "B-".
+  - TP501 is SARADC_IN0, the recovery pad (`docs/rv1106-pinmap.md`), so it is named "RECOVERY".
+- QR code:
+  - Made with segno, in the venv `scratch/t110/venv` (pip cache in scratch; nothing installed under `~`).
+  - Content "HTTPS://GITHUB.COM/TEAPOTLABORATORIES/LINKNODE": upper case fits alphanumeric mode, version 2-L, 25 × 25. Both the upper-case and lower-case URLs return HTTP 200.
+  - Printed as knockout (light squares = silk), 0.38 mm squares, 2-square quiet zone, built from 133 greedy rectangles.
+  - OpenCV (`opencv-python-headless`, same venv) decodes it from the 3D render.
+- Footguns:
+  - `PCB_SHAPE.SetPolyPoints` and `SetPolyShape` corrupt the heap here. Fill `GetPolyShape().NewOutline()/Append(x, y)` instead.
+  - `bb = bb.Merge(q) or bb` keeps a dangling reference to a freed BOX2I (heap corruption shows up later, as "malloc(): unaligned tcache chunk"). Compute bounding boxes in Python.
+- Result `scratch/t110/drc_a/linknode.kicad_pcb`:
+  - 326 new items, 0 conflicts; silkedge 53 texts, 0 near the edge;
+  - DRC saved = refilled = lib_footprint_mismatch 4, parity 0, unconnected 0;
+  - tracks, footprints, zones and non-silk drawings identical to the T109 copy.
+- Open:
+  - The repo has no LICENSE. The OSHW gear needs an open licence: ask the owner (CERN-OHL-P or CERN-OHL-S), or drop the gear.
+  - Whether the QR prints sharply enough to scan is unverified until board 1.
+- Report #t110 v65 has 3D top/bottom and 9 close-ups, plus proposed bottom extras: FPC legends, UART baud (unknown; check the Buildroot config), "902-928 MHz", "Designed in Indonesia". Nothing committed.
+- Owner 2026-12-04: "can you make the bottim decor tidier? and have a better visual concept? you can move all the decor".
+  - Concept: a drawing sheet. The Indonesia map stays the centrepiece, unchanged (the owner chose its angle and position in T100). Three blocks sit on shared margins: board x 176.65 and 99.35 (1.35 mm in from the edge as seen from below), and a top line at y 103.45.
+  - Free space, after removing LOGO1 and the bottom texts (`scratch/t110/clean_bot.kicad_pcb`, freerect): (99–135.95, 150.5–160.45), (108.6–127.85, 104.4–121.85), (152.15–177, 103.35–112.6), (155.55–172.1, 157.6–169), and (99–122.1, 101.9–110.3) at minh 6.
+  - `scratch/t110/gfx2.py` = gfx.py top items plus:
+    - step 0, before the obstacles are built: "REVISION 1" removed; "Teapotlabs"/"LinkNode" (face "Really Free", installed on this machine) resized 3 → 2.25 mm and left-aligned (as seen from below) with the longer one ending at the margin; LOGO1 beside them, vertically centred. These moved items are checked against everything else: 0 conflicts.
+    - a kawung panel framed tight to 7 × 2 tiles, the height of the logo block, at the viewer-left margin;
+    - a title block at x 99.35–135.35, y 152.6–159.6. Cells: gear (square), REV 1, DATE 2026-12 / SIZE 80x74 mm, and S/N / BUILT write-in fields sharing one edge.
+    - The landscape banner, loose S/N/DATE boxes and the separate gear are gone.
+  - `scratch/t110/drc_b/linknode.kicad_pcb`: 280 new items, 0 conflicts; silkedge 56 texts, 0 near the edge; DRC saved = refilled = lib 4, parity 0, unconnected 0; tracks, zones, footprints (except LOGO1, which is board-only and excluded from pos/BOM) and non-silk drawings identical to the T109 copy.
+  - Report #t110 updated: new 3D bottom render, plus kawung, logo-block and title-block close-ups.
+- Owner 2026-12-04: "remove the batik". The kawung panel section was dropped from gfx2.py → `scratch/t110/drc_c/linknode.kicad_pcb`: 206 new items, 0 conflicts, moved items 0 conflicts; DRC saved = refilled = lib 4, parity 0, unconnected 0; silkedge 0. The bottom now has the map, the logo block and the title block. Report #t110 bottom render and text updated. This is the current T110 candidate.
+- Owner 2026-12-04: "remove the link node and rev 1 text on the top, remove the qr code on the top. put the logo and the teapolabs linknode text back to its original location in the bottom". In gfx2.py: the top name and QR sections are removed, and the step-0 move/resize is removed. "REVISION 1" stays removed, because the title block's REV cell replaces it. Result `scratch/t110/drc_d/linknode.kicad_pcb`:
+  - 71 new items, 0 conflicts;
+  - LOGO1 and both texts identical to main (position, orientation, 3 mm size);
+  - tracks and footprints identical to main;
+  - DRC saved = refilled = lib 4, parity 0, unconnected 0; silkedge 54 texts, 0 near the edge.
+  - Report #t110 updated: new 3D top/bottom, BAT/NTC close-up.
+- Owner then asked to look at the top of github.com/teapotlaboratories/plantpal (`scratch/t110/pp/`: plantpal.kicad_pcb via gh, renders via media.githubusercontent LFS).
+  - Plantpal style: knockout function labels beside individual chips, 0.6–0.8 mm (ESD 0.7, MCU 0.8, LDO 0.7, HARVESTER 0.65, CHG 0.6, BATT SENSE 0.6 in 2 lines, EPD POWER 0.8 vertical); plain-text TP names 0.6–0.8; group lines; knockout connector labels 1.0 mm.
+  - Proposed the same for LinkNode's top chips. Awaiting the owner's go-ahead.
+- Owner 2026-12-04: "try all" (the chip labels). Added gfx2.py section 10: knockout labels beside the parts, placed by a local search.
+  - 0.7 mm failed DRC text_height (project min 0.8; 23 violations), so all labels are 0.8 mm with a 0.15 mm stroke.
+  - The first full pass looked messy: the SoC buck labels were scattered, "SHIP" read as "5V SHIP", the GPS labels crowded "3V3 GPS", and VREF ran into REV PROT.
+  - Fixes: per-label preferred side, a 1.5 penalty on vertical labels, SoC row 2 labelled "1V8"/"3V3" at the inductors (row 1 is covered by the TP names 0V9/DDR), short "BCKP"/"LDO", VREF forced vertical.
+  - Result `scratch/t110/drc_h/linknode.kicad_pcb`: 19 placed; LDO and SHIP left out (no clean spot); 0 conflicts; DRC saved = refilled = lib 4, parity 0, unconnected 0; silkedge 73 texts, 0 near the edge.
+  - Gotcha: the local obstacle window must cover the farthest candidate (it missed a group line at first).
+- T109 + T110 install 2026-12-04 (owner: "approve"):
+  - Main was unchanged since the T108 install (md5 df978554… = scratch/t108/e41).
+  - Backup `hardware/kicad/backup/T109_T110_install_pre` (pcb, pro, prl, dru, production).
+  - Installed `scratch/t110/drc_h/linknode.kicad_pcb` (md5 71d6e589…). Tracks, footprints, zones and non-silk drawings are identical to the old main.
+  - `drccheck.sh` on main (`scratch/t110/main_check`): saved = refilled = lib_footprint_mismatch 4, parity 0, unconnected 0; silkedge 0 (73 texts); angles 0.
+  - `t86_fab.py`: 298 placements, 90 BOM lines, 16-file zip. Only F_Silkscreen.gto and B_Silkscreen.gbo changed (dates filtered); drill and pos unchanged.
+  - Report #t109/#t110 marked approved and installed.
+  - Still open: the licence for the OSHW gear in the bottom title block (CERN-OHL-P / -S, or drop the gear). Nothing committed.
+- Owner 2026-12-04: "approved and remove the gear" (no licence chosen).
+  - gfx2.py title block: the gear cell is dropped and the frame ends at c1 (block 99.25–128.44 board x).
+  - Copy `scratch/t110/drc_i` differs from main only in B.Silkscreen title-block shapes (5 removed, 3 added).
+  - Backup `hardware/kicad/backup/T110_gear_pre` (pcb, production). Installed; main md5 03cc455c….
+  - drccheck: saved = refilled = lib 4, parity 0, unconnected 0; silkedge 0.
+  - `t86_fab.py`: only B_Silkscreen.gbo changed. Nothing committed.
+- T111 (owner 2026-12-04: "lets do the open idea"):
+  - gfx2.py section 11: a `place_near` clearance search (both sides) and pin-1 arrows (filled 0.9 × 0.7 mm triangles) for J1001 (154.75, 120.15) and J1002 (151.75, 158.85). The FPC footprints only had a short outline tick.
+  - Texts:
+    - "FPC A  ETH SPI0 I2C GPIO" (bottom, above J1001);
+    - "FPC B  AUDIO" (below J1002);
+    - "UART 115200" by J501 (HDG p.38 via docs/reports/soc-compare/rv1106-reference-circuits.md:328; no Buildroot config yet to confirm);
+    - "902-928 MHz" (top, above U701);
+    - "Designed in Indonesia" under the map.
+  - Copy `scratch/t110/drc_111`: 0 conflicts; DRC saved = refilled = lib 4, parity 0, unconnected 0; silkedge 78 texts, 0. Report #t111 awaiting approval.
+- T111 rework (owner: "rotate the uart label 90 degree and put the design in Indonesia under the siloutte"):
+  - "UART 115200" is vertical (90°) beside the GND/RX/TX column, centred on the pads.
+  - "Designed in Indonesia" is placed by scoring the vertical gap to the island outlines above it, plus a small centring term. It lands under Java (board 156.44–170.16 × 151.7–153.2).
+  - Copy `scratch/t110/drc_111b`: 0 conflicts; DRC = main, parity 0, unconnected 0; silkedge 0.
+- T111 (owner: "indonesia text should be rotated as well following the silloute rotaiton"):
+  - LOGO3 at -135° on the bottom puts the map's W→E axis along board (-1,+1). Mirrored bottom text at 45° reads that way: tested, the left-justified bbox centre moves to (-4.1, +4.1).
+  - Candidates slide along that axis and step away along board (+1,+1) (viewer down-left); the first free one wins. It lands at board bbox 159.64–170.41 × 142.35–153.11, along Java/Nusa Tenggara.
+  - Copy `scratch/t110/drc_111c`: 0 conflicts; DRC = main, parity 0, unconnected 0; silkedge 0.
+- T111 (owner: "dont put the text to clouse to the siloutte"):
+  - `first_free` takes a `keep` list; the text must clear every LOGO3 shape by MAPGAP = 1.2 mm (before, it cleared only the 0.1 mm silk rule).
+  - The text lands at board 160.91–171.68 × 142.91–153.68.
+  - Copy `scratch/t110/drc_111d`: 0 conflicts; DRC = main, parity 0, unconnected 0; silkedge 0.
+- T111 install 2026-12-04 (owner: "approve"):
+  - Backup `hardware/kicad/backup/T111_install_pre` (pcb, production; main md5 03cc455c…).
+  - Installed `scratch/t110/drc_111d` (md5 a28b60e0…): tracks, footprints and zones are the same; only 7 silk items added (6 B, 1 F).
+  - Main: DRC saved = refilled = lib 4, parity 0, unconnected 0; silkedge 78 texts, 0.
+  - `t86_fab.py`: only F/B_Silkscreen changed; 298 placements, 90 BOM lines. Nothing committed.
+- T112 2026-12-04 (owner: "yes to the open items", the T106/T111 leftovers):
+  - (a) J501 silk: the three visible texts GND/RX/TX (and the hidden reference) 0.12 → 0.16 mm stroke, on the copy `scratch/t112/proj/linknode.kicad_pcb` and in `library/linknode.pretty/TestPads_1x03_P2.54mm.kicad_mod` (lib backup `scratch/t112/TestPads_1x03_P2.54mm.kicad_mod.pre`), minimal text edits.
+  - (b) C19666 → C277476 in the LCSC field only (Value "4.7uF 16V" and the 0603 footprint unchanged): power.kicad_sch 4, radio_power 2, usb_and_charger 1, board 7 footprints. Uses: TLV62569 input caps on VCC5V0_SYS (C50 C60 C70 C80 C100 C110) and C13 on U2 ILIM_HIZ. YAGEO datasheet (LCSC copy, V.30 2022-12-06): p.2 ordering code K=±10 %, 7=16 V; p.6 0603 4.7 µF listed at 16 V (thickness DB, 0.8 ± 0.15 mm); p.9 X5R ±15 %, −55…+85 °C. LCSC 2026-12-04: 113,640 in stock, $0.0281 at 100. DC-bias curve not in this datasheet (same gap as the Samsung part).
+  - (c) UART 115200: still open, no Linux config exists yet.
+  - Copy check (`scratch/t112/drc`): DRC saved = refilled = lib 4 (J1–J4, as main), parity 0, unconnected 0; silkedge 78 texts, 0. Diff vs main: only the 4 thickness lines and 7 LCSC fields in the board, 7 LCSC fields in the sheets.
+  - Installed on main (backup `hardware/kicad/backup/T112_install_pre`: pcb, 3 sheets, J501 lib footprint, production; main md5 a28b60e0 → 934b7b72). Main DRC same as the copy; silkedge 0.
+  - `t86_fab.py`: added an OVERRIDE for C277476 (YAGEO CC0603KRX5R7BB475; cost.json predates it). Ignoring timestamps, only B_Silkscreen.gbo and BOM line 5 changed; 298 placements, 90 BOM lines.
+  - Datasheet `hardware/datasheets/YAGEO_CC_X5R.pdf` (LCSC copy) added; `gen_datasheet_index.py` maps C277476 to it, but the generator stops on a pre-existing gap (no datasheet filed for the FPC C11092), so README row edited by hand (51 files). schgen scripts updated to C277476 too. Open: file the JUSHUO AFC07 datasheet and rerun the generator.
+  - Nothing committed.
+  - Report #t112 published (version 1796428166-cf4c).
+
+## 2026-12-04 T113 adversarial review (owner: "can you do an adversarial review on the design? make sure it follows PCBWay cheapest manufacturing capability, signal integrity is good, no 90 degree or acute trace, all trace are properly wired and sized" … plus other KiCad review tools)
+- Plan: own deterministic checks (PCBWay probe DRC, angles/bend45, dangling, third-party KiCad DFM/quality gates) + two independent read-only reviewers (SI; power/track sizing) with no conclusions handed to them. Read-only on main; work in scratch/t113/.
+- T113 own checks (main md5 934b7b72; copies in scratch/t113/fab and scratch/t113/review):
+  - PCBWay pages (capabilities.html, PCB_Solder_mask.html, PCB_Silkscreen.html, read 2026-12-04): standard trace/space 4/4 mil; advanced table: 1 oz outer normal tier ≥ 4/5 mil, medium 4/4; drill < 0.2 mm extra charge; via ring 0.15 (standard) / ≥ 5 mil (advanced); component-hole weld ring ≥ 10 mil (advanced, normal); via hole-to-hole ≥ 11 mil; line to edge 0.25 (normal); mask bridge between IC pads min 0.19 mm (green, 1 oz); silk char width 0.15 / height 0.8; silk-to-silk > 5 mil; silk line width not stated.
+  - Probe DRC 1 (scratch/t113/fab/drc_probe.json; 4 mil clearance incl. zones, 0.1016 track, drill 0.2, ring 0.15, hole-hole 0.28, edge 0.25): only U4 pad 11 ring 0.149999 (float rounding of 0.15) and 199+199 text hits that are hidden fields; visible silk texts 78, all ≥ 0.8/0.15 (own scan).
+  - Probe DRC 2 (drc_probe2.json; 5 mil clearance, PTH ring 0.254, mask web 0.19, silk-silk 0.127): 64 copper gaps 0.120–0.1265 mm (track/via/pad; all ≥ 4 mil, so 4/4 tier, not 5 mil); PTH rings J4 0.225, J1 shield 0.20 (×4); CHG_DP/CHG_DN diff gap 0.12 at (124.6–129.7, 142); 18 silk-silk < 0.127 (min 0.07 R1001–R1004 outlines; gfx2 used 0.1); 6 silk clipped at edge (J1/J2/J3 outlines).
+  - Mask webs (own scan, same footprint, different nets; KiCad exempts same-footprint pads): U100 122 pairs at 0.17 mm, RN701–RN704 9 pairs at 0.15 mm (< 0.19 PCBWay) → expect gang relief; U4 0.0 is a false hit (mask-only pads).
+  - Silk line widths: 839 footprint lines at 0.12 mm on 312 of 326 footprints (KiCad library default); board graphics 0.15/0.2. PCBWay gives no line minimum, only 0.15 for characters.
+  - Third-party KiCad review tools (project set to scratch/t113/review): validate_design DRC 4 / ERC 0; dfm_run_manufacturer_check uses a JLCPCB profile and "no active board" (track/drill/layers not checked); project_quality_gate (pcbway/standard): transfer 1075/1075 pad nets PASS, ERC PASS; its "stale zone fill 4 → 14" did not reproduce (kicad-cli DRC saved = --refill-zones = lib 4, --severity-all, parity 0, unconnected 0); placement FAILs are bbox overlaps (DRC courtyard 0), intentional edge overhangs (J1/J2/J3/J401) and connectors away from the edge by design (FPCs, U.FL, J501); parity FAIL = board-only LOGO/MH. Real one: U1 (USBLC6-2) VBUS pin 5 nearest cap C1 at 7.55 mm; ST datasheet p.5 "as short as possible", p.9 Fig.18 shows 100 nF at VBUS.
+  - VBUS check: connector VBUS (J1, U1.5, C1, Q1.3, U2.9) is isolated from VDCIN by Q1/Q2 back-to-back; 24 V cannot reach U1.
+- T113 reviewers back. SI (scratch/t113/si): blocker RF GND stitching (re-measured: no GND via/PTH within 3 mm of J901/J20 GND pads; U701 pads 1/37 2.4–3 mm; 127 GND vias); should-fix SD on In2 over U8 FB network, SPI1_CLK 0.14 mm beside SD_D2, C5 SPI return path, Y501 load path. Power/wiring (scratch/t113/pwr; resumed once after the session ended): blocker U2 pin 27 (only GND pin) on 0.2 mm track + one 0.2 mm via (re-measured, confirmed); should-fix SW1/SW2 2 vias each, C7–C9 one via, buck GND pins one via, VBAT 0.85 mm vs 2.5 A, VDD_0V9 island neck; H-20 breaks missed by angles.py (VCC3V3_HALOW self-cross at 131.40,105.69 re-measured, confirmed; VDD_0V9 self-cross; doubled OSC_SOC_XIN; 4 non-T joins); dangling GND stub, 2 In1-only vias. angles/bend45 --check 0 and independent check agree.
+- Report #t113 written (severity table). Awaiting the owner's choice of fixes. Nothing changed on main.
+  - Report published v1796437580-d9eb.
+- Report styling (owner "fix it"): .tablewrap inset padding .25rem .5rem (cramped-padding ×13), lightbox img placeholder src (broken-image); low-contrast ×8 shown to be a quirks-mode artefact of the doctype-less source (0 findings with a doctype) → local ignore low-contrast=* for this file (.impeccable/config.local.json, gitignored). detect now 0. Published v1796438383-abb5.
+
+## T114 fix the review findings, phase 1 (2026-12-05)
+- Owner: "yes i mean the review". Copy `scratch/t114/base.kicad_pcb` = main md5 934b7b72. Helper `scratch/t114/vialib.py` (legal-spot finder for new vias: clearance on all 4 layers, hole-to-hole 0.3, no via in pad, courtyards, own-net fill).
+- Part A `fix_a_rf.py`: 15 GND vias. J901 and J20 GND pads 4 each (tented under the U.FL body allowed, never in a pad), 7 fence vias along the HaLow feed. U701.37/.1 and C902.2/C903.2 got none: HALOW_BUSY/WAKE/RESET run on B.Cu under the filter. C902/C903 keep their shared via (0.64/1.55 mm).
+- DRU copy `scratch/t114/t114.kicad_dru`: rule "RF ground pads solid" (zone_connection solid for GND pads of J901, J20, U701, C902, C903). Probe rule (3 mm on VBAT) fires 322: the file loads. RF GND pad outlines touching the F.Cu GND fill: 1 % (thermal) → 93 %.
+- Part B `fix_b.py` (pcbnew Python; removed items kept referenced, else GetTracks breaks):
+  - U2.27: 0.2 mm only for the first 0.6 mm at the pin, then 0.6 mm; via 0.5/0.2 → 0.6/0.3 at (120.05,138.0) + 0.5/0.2 at (119.45,138.0).
+  - SW1 3rd via (124.2,138.45), SW2 3rd via (124.5,137.75), 0.3 mm links (0.5 mm hit ILIM/BTST2 vias at 0.10 mm).
+  - 2nd GND via, linked on F.Cu and B.Cu 0.3 mm: U5 (136.555,146.145), U6 (146.755,146.145), U7 (138.755,152.945). U8 and U10: no legal spot (SD_CMD/SD_D3/VCC5V0_SYS tracks and hole spacing; U10 pads/C102). C50.2: no legal spot within 1 mm.
+  - VBAT x=123 0.85 mm (needs 1.06 for 2.5 A at 10 °C): boxed by SDRV (west) and CHG_INT (east) on F.Cu, no via room at the Q13 end for a B.Cu parallel. Kept; short (4.8 mm) between large pads.
+  - H-20: VCC3V3_HALOW self-crossing (west branch now leaves R701.1 at y 105.95), 0.05 mm gap closed; VDD_0V9 overshoot → T at segment ends (exact nm on the horizontal); OSC_SOC_XIN doubled tracks → one trunk; CHG_INT 0.01 mm gap; Q10-G 0.0125 overshoot + 1 µm B.Cu joint (found by the T113 geometry script re-run).
+  - Removed: dangling GND stub at (130.0,106.2–106.75), 2 In1-only GND vias at (148.07,154.35), (149.70,154.32).
+- Checks on `scratch/t114/drc_ab` (drccheck with t114.kicad_dru): saved = refilled = lib_footprint_mismatch 4, parity 0, unconnected 0; angles 0, bend45 0, silkedge 0; T113 geometry script: dangling 0, acute free 0, off-axis 0. Copper diff vs main: only CHG_INT, GND (+10/−4 seg, +20/−3 via), Q10-G, OSC_SOC_XIN, U2-SW1/SW2, VCC3V3_HALOW, VDD_0V9.
+- Figures `scratch/t114/render.sh` → fig/, fig3d/.
+- Report section #t114 published (v1796440191-2b54): highlight before/after (board, RF, U2, bucks, HaLow, XIN), KiCad plots with notes, nets, whole board, In1/In2 both tools, 3D top/bottom/close-ups. #t113 marked done. Awaiting owner: approval to install, and phase 2 choice. Nothing committed.
+- T114 install 2026-12-05 (owner: "approve"): main md5 934b7b72 = copy base, main DRU = t114.kicad_dru base. Backup `hardware/kicad/backup/T114_install_pre` (pcb, dru, pro, prl, production). Installed `scratch/t114/drc_ab/linknode.kicad_pcb` (md5 830407db, refilled) and `scratch/t114/t114.kicad_dru`. drccheck on main (`scratch/t114/main_check`): saved = refilled = lib_footprint_mismatch 4, parity 0, unconnected 0; angles 0, bend45 0, silkedge 0. `t86_fab.py`: 298 placements, 90 BOM lines, 16-file zip; PTH 548 → 567 holes; pos and BOM unchanged. production/README hole count updated. Nothing committed. Phase 2 awaits the owner's choice.
+
+## T115 review phase 2, all four items (2026-12-05)
+- Owner: "do all four". Copy `scratch/t115/base.kicad_pcb` = main md5 830407db. Backup of the sheets and board before edits: `hardware/kicad/backup/T115_pre/`.
+- Schematic (text edits, ERC 0, schematic lint: wires crossing symbols 0 on both sheets): C22 100nF 50V C307331 at U1 VBUS (USB and Charger); C804-C806 100nF C1525 VCC5V0_SYS to GND (ESP32-C5 sheet, note "5 V to GND stitching at the C5 SPI vias"). Edited sheets kept in `scratch/t115/sch_new/` until approval; main sheets restored to the T115_pre copies.
+- Board scripts (pcbnew Python): `fix1.py` (SD_D2/SD_D3 jog west, SPI1 clock re-route), `addfp.py` (new footprints, `Duplicate(False)` so UUIDs are fresh; the copy constructor kept the template UUIDs), `fix2.py` (cap placement, 5 V links/vias, GND vias at the SPI vias).
+- Item 2: clock B.Cu path now y 140.66 → 140.515 at x 140.5-140.645 (kept 0.155 off the VDD_0V9 0.8 mm track at y 140.045), vertical x 143.95; SD_D3 vertical x 142.86, SD_D2 x 143.37. Clock to SD_D2 ≥ 0.195 edge (0.34 centre-gap target to be re-measured), clock to U6 FB pads 0.15 → (check).
+- Item 4 NOT done: the only free bottom area near Y501 pin 3 is inside the Y501 keep-out (HDG p.41 item 11; DRC "items not allowed" on the first try). West of x 150 is full of RV1106 decoupling, top has no spot within 2 mm. C502 stays; options for the owner.
+- Item 3 NOT done by part moves (In2 SD_CMD/SD_D3/SD_CLK cross U8's FB parts; no legal triple). Options for the owner.
+- Footguns this run: a GND via at (141.025,139.225) cut the In2 VDD_0V9 island neck to C613 (unconnected 1): `fix2.py` now rejects GND vias within 0.6 mm of that island. C805 at (152.4,141.45) cuts the B GND pour and isolates a piece (unconnected 1 even with a track to C502's GND stub); trying other C805 spots.
+- DRC lib_footprint_mismatch J1-J4 is pre-existing (same 4 in T114).
+- C805 final at (153.3,143.2) r90 + 5 V via (153.3,144.38) (spots 152.4/152.5 x 141.45-142.0 isolate a B GND piece; 154.0,142.5 also clean). GND vias added: (154.159,146.801), (152.345,142.52), (152.889,141.707), (153.462,142.027), (155.413,145.264). C804 (151.0,144.05) r270 on the existing 5 V via (151.425,143.145); C806 (174.5,138.4) r180 + 5 V via (175.6,138.4); C22 (131.24,158.0) bottom.
+- Checks on `scratch/t115/drc_s2` (sheets from `sch_new`): saved = refilled lib_footprint_mismatch 4 (J1-J4, as main), parity 0, unconnected 0; angles 0, bend45 0, silkedge 0. Copper diff: SD_D2, SD_D3, SPI1 clock, GND +5 vias, VCC5V0_SYS +2 vias/3 links, VBUS 1 link; new footprints C22, C804-C806 only. SD lengths: D2 39.99 → 39.70, D3 38.17 → 37.89 (group spread 3.61, rule 12).
+- Clock vs SD_D2 length with edge gap < 0.34 mm: 12.17 → 2.17 mm (min 0.135 → 0.195; the rest is beside the VDD_0V9 vias at x 139-140). Clock vs Net-(U6-FB) < 0.2 mm: 1.05 → 0.40 mm (min 0.15 unchanged).
+- Datasheets: ST_USBLC6-2.pdf p.9 Fig. 18 C_BUS = 100 nF at VBUS; Samsung_CL_MLCC.pdf p.4 voltage code O = 16 V, B = 50 V, dielectric B = X7R.
+- Schematic lint: U1↔C22 new bounding-box hit only (render clean); the rest are the same as the T115_pre sheet.
+- Report #t115 published (v1796448707-4687). Figures `scratch/t115/render.sh`. Awaiting owner approval; items 3/4 options A (leave) recommended. Install = copy drc_s2 board + sch_new sheets to main, backup first, regenerate fab, add C22/C804-C806 to the BOM via t86_fab.py.
+
+## T116 remove "Designed in Indonesia" (2026-12-05)
+- Owner: "also remove the `design in indonesia` text". Text edit on a copy of the T115 board: `scratch/t115/s3.kicad_pcb` = drc_s2 minus the one gr_text block (B.SilkS, at 166.296,148.296, 45°); diff = those 12 lines only.
+- `scratch/t110/gfx2.py`: the first_free/add lines for the text commented out (owner note), so a re-run does not bring it back. The map silhouette stays.
+- drccheck `scratch/t115/drc_s3`: saved = refilled lib_footprint_mismatch 4, parity 0, unconnected 0; silkedge 0 (77 texts).
+- Report #t116 published (v1796449117-134e), before/after bottom 3D. **Install copy for T115 + T116 is now `scratch/t115/drc_s3/linknode.kicad_pcb`** (+ sheets scratch/t115/sch_new).
+- T115 + T116 install 2026-12-05 (owner: "approve all"; items 3 and 4 option A, left as is). Main md5 830407db and the two sheets equal to the copy base (checked). Backup `hardware/kicad/backup/T115_install_pre` (pcb, pro, prl, dru, both sheets, production). Installed `scratch/t115/drc_s3/linknode.kicad_pcb` (md5 28f75f41) + `scratch/t115/sch_new/{usb_and_charger,esp32c5}.kicad_sch`. DRU unchanged.
+- Main checks (drccheck → `scratch/t115/drc_main`): saved = refilled lib_footprint_mismatch 4, parity 0, unconnected 0; refilled file byte-identical to main; ERC 0; bend45 0, angles 0, silkedge 0 (77 texts).
+- `t86_fab.py`: PTH 567 → 574, 302 placements (121 top, 181 bottom), 90 BOM lines, missing MPN none; C22 joins the C307331 line, C804-C806 the C1525 line. `production/README.md` counts updated. `hardware/datasheets/README.md`: C22 and C804-C806 added by hand (generator still stops on the C11092 gap).
+- Report #t115/#t116 marked installed (items 3/4 "A chosen"). Nothing committed.

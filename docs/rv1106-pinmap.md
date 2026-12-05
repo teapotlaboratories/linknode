@@ -33,17 +33,17 @@ Status: draft, 2026-11-20. Checked against `Rockchip RV1106G_PinOut_V1.1_2022050
 | HaLow | 58 | GPIO0_A0 | GPIO in | HALOW_BUSY | HT-HC01 V2 | PAD_34 MM_GPIO_0 (BUSY) | needed for power save; wakes the SoC from suspend-to-RAM (GPIO0 = PMU domain). UART0_RX_M0/CLK_32K/GPIO0_A0_z: resets with no pull, so firmware sets a pull-down. Moved from pin 105 (GPIO2_B0) on 2026-12-04 (T105) |
 | HaLow | 104 | GPIO2_B1 | GPIO out | HALOW_PWR_EN | Radio Power | TLV62569 EN (VBAT + VDD_IO) | default pull-down keeps HaLow off at boot |
 | HaLow | 117 | GPIO3_B0 | GPIO out | HALOW_FEM_EN | Radio Power | Q8 AO3400A gate (drives the VDD_FEM P-FET Q7) | 5 V front-end. VI_CIF_D0_M0/GPIO3_B0_d, default pull-down + R122 100k, so the FEM stays off at boot. VCCIO7 = 1.8 V, so Q8 is an AO3400A (VGS(th) 1.45 V max, `hardware/datasheets/AOS_AO3400A.pdf` p.2) instead of the 2N7002. Moved from pin 58 on 2026-12-02 (T93): on board B the FET sits where pin 58 cannot reach it |
-| ESP32 | 94 | GPIO1_C1 | SPI0_CLK_M0 | ESP32_SPI_CLK | ESP32-WROOM-32UE | GPIO18 (VSPICLK) | IO_MUX pins, ESP32 datasheet p.15 |
-| ESP32 | 93 | GPIO1_C2 | SPI0_MOSI_M0 | ESP32_SPI_MOSI | ESP32-WROOM-32UE | GPIO23 (VSPID) |  |
-| ESP32 | 92 | GPIO1_C3 | SPI0_MISO_M0 | ESP32_SPI_MISO | ESP32-WROOM-32UE | GPIO19 (VSPIQ) |  |
-| ESP32 | 95 | GPIO1_C0 | SPI0_CS0_M0 | ESP32_SPI_CS | ESP32-WROOM-32UE | GPIO5 (VSPICS0) | GPIO5 is a strap pin; CS idles high |
-| ESP32 | 91 | GPIO1_C4 | GPIO in | ESP32_HANDSHAKE | ESP32-WROOM-32UE | GPIO26 | ESP ready for next transfer |
-| ESP32 | 90 | GPIO1_C5 | GPIO in | ESP32_DATA_READY | ESP32-WROOM-32UE | GPIO27 | ESP has a frame for Linux |
-| ESP32 | 89 | GPIO1_D0 | UART3_TX_M1 | ESP32_UART_RX | ESP32-WROOM-32UE | U0RXD (GPIO3) | console + esptool |
-| ESP32 | 87 | GPIO1_D1 | UART3_RX_M1 | ESP32_UART_TX | ESP32-WROOM-32UE | U0TXD (GPIO1) |  |
-| ESP32 | 83 | GPIO1_C6 | GPIO out (open drain) | ESP32_EN | ESP32-WROOM-32UE | EN | 10k pull-up + 1 µF on EN |
-| ESP32 | 84 | GPIO1_C7 | GPIO out (open drain) | ESP32_BOOT | ESP32-WROOM-32UE | GPIO0 | 10k pull-up; low at reset = download mode (Table 6) |
-| ESP32 | 73 | GPIO1_A1 | GPIO out | ESP32_PWR_EN | Radio Power | TLV62569 EN |  |
+| ESP32 (removed 2026-11-20, T18; history only) | 94 | GPIO1_C1 | SPI0_CLK_M0 | ESP32_SPI_CLK | ESP32-WROOM-32UE | GPIO18 (VSPICLK) | IO_MUX pins, ESP32 datasheet p.15 |
+| ESP32 (removed 2026-11-20, T18; history only) | 93 | GPIO1_C2 | SPI0_MOSI_M0 | ESP32_SPI_MOSI | ESP32-WROOM-32UE | GPIO23 (VSPID) |  |
+| ESP32 (removed 2026-11-20, T18; history only) | 92 | GPIO1_C3 | SPI0_MISO_M0 | ESP32_SPI_MISO | ESP32-WROOM-32UE | GPIO19 (VSPIQ) |  |
+| ESP32 (removed 2026-11-20, T18; history only) | 95 | GPIO1_C0 | SPI0_CS0_M0 | ESP32_SPI_CS | ESP32-WROOM-32UE | GPIO5 (VSPICS0) | GPIO5 is a strap pin; CS idles high |
+| ESP32 (removed 2026-11-20, T18; history only) | 91 | GPIO1_C4 | GPIO in | ESP32_HANDSHAKE | ESP32-WROOM-32UE | GPIO26 | ESP ready for next transfer |
+| ESP32 (removed 2026-11-20, T18; history only) | 90 | GPIO1_C5 | GPIO in | ESP32_DATA_READY | ESP32-WROOM-32UE | GPIO27 | ESP has a frame for Linux |
+| ESP32 (removed 2026-11-20, T18; history only) | 89 | GPIO1_D0 | UART3_TX_M1 | ESP32_UART_RX | ESP32-WROOM-32UE | U0RXD (GPIO3) | console + esptool |
+| ESP32 (removed 2026-11-20, T18; history only) | 87 | GPIO1_D1 | UART3_RX_M1 | ESP32_UART_TX | ESP32-WROOM-32UE | U0TXD (GPIO1) |  |
+| ESP32 (removed 2026-11-20, T18; history only) | 83 | GPIO1_C6 | GPIO out (open drain) | ESP32_EN | ESP32-WROOM-32UE | EN | 10k pull-up + 1 µF on EN |
+| ESP32 (removed 2026-11-20, T18; history only) | 84 | GPIO1_C7 | GPIO out (open drain) | ESP32_BOOT | ESP32-WROOM-32UE | GPIO0 | 10k pull-up; low at reset = download mode (Table 6) |
+| ESP32 (removed 2026-11-20, T18; history only) | 73 | GPIO1_A1 | GPIO out | ESP32_PWR_EN | Radio Power | TLV62569 EN |  |
 | ESP32-C5 | 38 | GPIO4_A7 | SPI1_CLK_M0 | C5_SPI_CLK | ESP32-C5-WROOM-1U | SPI slave CLK (GPIO matrix) | C5 pins chosen on its sheet |
 | ESP32-C5 | 45 | GPIO4_A1 | SPI1_MOSI_M0 | C5_SPI_MOSI | ESP32-C5-WROOM-1U | SPI slave MOSI |  |
 | ESP32-C5 | 46 | GPIO4_A0 | SPI1_MISO_M0 | C5_SPI_MISO | ESP32-C5-WROOM-1U | SPI slave MISO |  |
@@ -83,7 +83,7 @@ which reuse pins the ESP32 freed. They are to be confirmed on the SoC sheet (T11
 | GPS_TXD | 87 | GPIO1_D1 | UART3_RX_M1 | TXD0 (2) |
 | GPS_RXD | 89 | GPIO1_D0 | UART3_TX_M1 | RXD0 (3) |
 | GPS_PPS | 91 | GPIO1_C4 | GPIO in | 1PPS (4) |
-| GPS_PWR_EN | 73 | GPIO1_A1 | GPIO out | ME6211 CE (100k pull-down) |
+| GPS_PWR_EN | 4 | GPIO3_C6 | GPIO out | ME6211 CE (100k pull-down) (was pin 73 GPIO1_A1; netlist 2026-12-04: U100.4 → R200, U21.3) |
 
 SPI0 is now unused, which removes the SPI0_M0 / SDIO_M1 overlap on GPIO1_C.
 

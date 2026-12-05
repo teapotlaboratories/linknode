@@ -28,7 +28,7 @@ def rail(tag,x,y,out,rtop,rtop_c,ren,ren_c,cen,cen_c,n):
     U=f'U{n}'; i=n*10
     return [
     (U,'Regulator_Switching:TLV62569DBV','TLV62569DBVR','Package_TO_SOT_SMD:SOT-23-5',(x,y),0,{'EN':f'{tag}_EN','VIN':'VCC5V0_SYS','SW':f'{tag}_SW','FB':f'{tag}_FB','GND':G},'C141836'),
-    (f'C{i}','Device:C_Small','4.7uF 16V',C6,(x-17.78,y+7.62),0,{'1':'VCC5V0_SYS','2':G},'C19666'),
+    (f'C{i}','Device:C_Small','4.7uF 16V',C6,(x-17.78,y+7.62),0,{'1':'VCC5V0_SYS','2':G},'C277476'),
     (f'R{i}','Device:R_Small',ren,R,(x-27.94,y-5.08),0,{'1':'VCC5V0_SYS','2':f'{tag}_EN'},ren_c),
     (f'C{i+1}','Device:C_Small',cen,C,(x-27.94,y+10.16),0,{'1':f'{tag}_EN','2':G},cen_c),
     (f'L{n}','Device:L_Small','2.2uH 3A','Inductor_SMD:L_1008_2520Metric',(x+17.78,y-7.62),90,{'1':f'{tag}_SW','2':out},'C22471111'),

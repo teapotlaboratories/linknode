@@ -26,7 +26,8 @@ DS = {
  'C1546': 'Fenghua_0402CG_C0G.pdf', 'C1549': 'Fenghua_0402CG_C0G.pdf', 'C1555': 'Fenghua_0402CG_C0G.pdf', 'C1561': 'Fenghua_0402CG_C0G.pdf', 'C1574': 'Fenghua_0402CG_C0G.pdf', 'C1576': 'Fenghua_0402CG_C0G.pdf',
 }
 for code in ('C1525', 'C15195', 'C23733', 'C52923', 'C307331'): DS[code] = 'Samsung_CL_MLCC.pdf'
-for code in ('C19702', 'C19666', 'C23630', 'C59461'): DS[code] = 'Samsung_CL_MLCC.pdf'
+for code in ('C19702', 'C23630', 'C59461'): DS[code] = 'Samsung_CL_MLCC.pdf'
+DS['C277476'] = 'YAGEO_CC_X5R.pdf'   # T112: replaces C19666 (stock 0, 2026-12-04)
 for code in ('C15850', 'C377773', 'C45783'): DS[code] = 'Samsung_CL_MLCC.pdf'
 GAP = {c: 'catalogue covers the CL part-number scheme but does not list this MPN; get the Samsung per-part spec (DC bias) before relying on effective capacitance'
        for c in ('C307331', 'C19702', 'C15850', 'C377773', 'C45783')}

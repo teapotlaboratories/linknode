@@ -28,7 +28,7 @@ def tlv(S,x,y,n,out,rtop,rtop_c,en_mode,en_net=None,ren=None,ren_c=None,cen=None
     # input
     S.pwr('VCC5V0_SYS',x-25.4,yt)
     S.w((x-25.4,yt),(x-12.7,yt),(x-12.7,y-2.54),(x-7.62,y-2.54))
-    S.part(f'C{i}','Device:C_Small','4.7uF 16V',C6,x-17.78,yt+2.54,0,'C19666'); S.pwr('GND',x-17.78,yt+5.08)
+    S.part(f'C{i}','Device:C_Small','4.7uF 16V',C6,x-17.78,yt+2.54,0,'C277476'); S.pwr('GND',x-17.78,yt+5.08)
     if en_mode=='rc':
         S.part(f'R{i}','Device:R_Small',ren,R,x-25.4,y-2.54,0,ren_c)
         S.w((x-25.4,y-5.08),(x-25.4,yt))

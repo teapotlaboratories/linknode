@@ -44,7 +44,8 @@ with open(os.path.join(P, 'linknode_pos.csv'), 'w', newline='') as fo:
         if r['Ref'] not in fit: continue
         w.writerow([r['Ref'], r['PosX'], r['PosY'], r['Rot'], 'Top' if r['Side'] == 'top' else 'Bottom', r['Val'], r['Package']]); n += 1
 os.remove(pos_all)
-OVERRIDE = {'C11092': {'brand': 'JUSHUO', 'mpn': 'AFC07-S24ECC-00'}}   # FPC A/B (T55; requirement H-17): newer than cost.json
+OVERRIDE = {'C11092': {'brand': 'JUSHUO', 'mpn': 'AFC07-S24ECC-00'},   # FPC A/B (T55; requirement H-17): newer than cost.json
+            'C277476': {'brand': 'YAGEO', 'mpn': 'CC0603KRX5R7BB475'}}   # T112: replaces C19666 (stock 0, 2026-12-04)
 cost = {x['lcsc']: x for x in json.load(open(os.path.join(ROOT, 'docs', 'reports', 'cost', 'cost.json')))['bom_lines'] if x.get('lcsc')}
 hal = [x for x in json.load(open(os.path.join(ROOT, 'docs', 'reports', 'cost', 'cost.json')))['bom_lines'] if 'HT-HC01' in x['value']]
 cost.update(OVERRIDE)

@@ -1959,7 +1959,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C19666" (at 147.32 35.56 0)
+    (property "LCSC" "C277476" (at 147.32 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -2784,7 +2784,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C19666" (at 147.32 86.36 0)
+    (property "LCSC" "C277476" (at 147.32 86.36 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
