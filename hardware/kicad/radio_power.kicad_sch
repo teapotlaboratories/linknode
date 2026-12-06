@@ -4103,7 +4103,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C1525" (at 256.54 33.02 0)
+    (property "LCSC" "C307331" (at 256.54 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"

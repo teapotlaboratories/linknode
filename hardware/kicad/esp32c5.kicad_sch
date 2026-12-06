@@ -1811,7 +1811,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C307331"
 			(at 142.24 60.96 0)
 			(effects
 				(font
@@ -2009,7 +2009,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C307331"
 			(at 223.52 63.5 0)
 			(effects
 				(font
@@ -2097,7 +2097,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C307331"
 			(at 236.22 63.5 0)
 			(effects
 				(font
@@ -2185,7 +2185,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C307331"
 			(at 248.92 63.5 0)
 			(effects
 				(font

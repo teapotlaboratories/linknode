@@ -7808,7 +7808,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF 16V"
+		(property "Value" "100nF 50V"
 			(at 114.13 167 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7851,7 +7851,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C307331"
 			(at 83.82 165.1 0)
 			(effects
 				(font

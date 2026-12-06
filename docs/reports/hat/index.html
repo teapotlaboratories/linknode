@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkNode HAT cost check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a decision memo for the owner, read on a phone
+   IDEA a central-bank bulletin: finding as title, one ruled chart, a column of figures
+   PICTURE stacked per-board cost bars for four builds at 10/50/100, plus the Pico header strip coloured by use
+   COLOUR white, ink #14161a, deep teal #0b5d63 leading, rule grey; night #0d1416
+   TYPE Libre Caslon Text for titles and big figures, Inter for text and tables
+   LAYOUT laptop: title across, chart 2/3 beside a ruled figure column; phone: title, chart, figures, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5b636b,#9aa6a8);--rule:light-dark(#d9dde0,#26363a);--teal:light-dark(#0b5d63,#3fb3ba);--teal2:light-dark(#6fa7ab,#2a7f86);--slate:light-dark(#4d5866,#8794a3);--pale:light-dark(#c9d3d8,#3a4a4f);--amber:light-dark(#c98a00,#e0a72a);--red:light-dark(#b23a1f,#e2704f);--blue:light-dark(#2b59c3,#7c9ef0);--soft:light-dark(#f2f5f5,#132024)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,48px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);margin-top:.2em}
+h3{font-size:17px;margin:1.2em 0 .3em}
+p{max-width:70ch;margin:.5em 0}
+.lede{font-size:17px;max-width:62ch}
+.mute{color:var(--mute)}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);font-size:14px;white-space:nowrap;background:var(--bg)}
+.nav a{color:var(--teal);text-decoration:none;flex:none;padding:8px 0}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:2}}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:18px}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.qty{margin:0 0 18px}
+.qty h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:19px;margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;align-items:center;gap:10px;margin:5px 0;font-size:14px}
+.bar .lab{line-height:1.2}
+.track{display:flex;height:22px}
+.seg{height:100%}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.bar.best .v{color:var(--teal)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:4px 0 14px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.figs{border-top:2px solid var(--ink)}
+.fig1{border-bottom:1px solid var(--rule);padding:12px 0}
+.fig1 b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.05;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sum td{font-weight:700;border-top:1.5px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.pins{display:grid;grid-template-columns:minmax(0,1fr) 2.2em 2.2em minmax(0,1fr);gap:3px 6px;font-size:13px;max-width:560px}
+.pin{display:flex;align-items:center;min-height:28px;padding:5px 10px;border-radius:3px;line-height:1.15}
+.pin.r{justify-content:flex-start}
+.pin.l{justify-content:flex-end;text-align:right}
+.pn{display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;color:var(--mute);border:1px solid var(--rule);border-radius:50%;width:2em;height:2em;font-size:12px}
+.g-halow{background:var(--teal);color:#fff}
+.g-c5{background:var(--blue);color:#fff}
+.g-gps{background:var(--amber);color:#1b1404}
+.g-chg{background:var(--red);color:#fff}
+.g-con{background:var(--pale);color:var(--ink)}
+.g-pwr{background:var(--ink);color:var(--bg)}
+.g-gnd{background:transparent;color:var(--mute);border:1px dashed var(--rule)}
+.g-spare{background:transparent;color:var(--ink);border:1.5px solid var(--slate)}
+.note{background:var(--soft);border-left:3px solid var(--teal);padding:12px 16px;margin:14px 0;max-width:76ch}
+.warn{border-left-color:var(--red)}
+.tldr li{margin:.35em 0}
+.tldr>li{list-style:none;margin-left:-1.2em;margin-top:1em}
+.tldr ul{padding-left:1.2em}
+.decide{border:2px solid var(--teal);padding:16px 18px;margin-top:22px;max-width:76ch}
+code{font-size:.92em;overflow-wrap:anywhere}
+a{color:var(--teal)}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.bar{grid-template-columns:7.4em minmax(0,1fr) 3.8em;font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none;max-width:45%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px">
+<div class="wrap">
+<p class="mute" style="margin:0 0 10px">LinkNode HAT · feasibility H1-H3 · 2026-12-06 · for the owner's go/no-go</p>
+<h1>At the Luckfox store price, the HAT is cheaper only at 10 boards</h1>
+<p class="lede">A HAT with a Pico Pro costs <b>$99 / $76 / $67</b> per board at 10 / 50 / 100, against <b>$110 / $68 / $56</b> for Rev 1 chip-down (G3). The pins fit and SDIO reaches the header. Whether the HAT wins comes down to one number: what a Pico costs in volume. It has to be under about <b>$23</b> at 100 boards. The store price is $33.99, with no volume tiers.</p>
+</div>
+</header>
+<nav class="nav" aria-label="Sections"><a href="#cost">Cost</a><a href="#breakeven">Break-even</a><a href="#pins">Pins (H1)</a><a href="#power">Power (H2)</a><a href="#detail">Breakdown</a><a href="#energy">Energy</a><a href="#sources">Sources</a><a href="#tldr">TL;DR</a></nav>
+
+<section class="band" id="cost" style="padding-top:20px">
+<div class="wrap top">
+<div>
+<h2>Per-board cost, everything PCBWay builds plus the Pico</h2>
+<div class="key" id="key"></div>
+<div id="chart"></div>
+<p class="mute" style="font-size:14px">HAT: 4-layer 80 × 74 mm HASL, top-side assembly, Pico in two 1×20 sockets ("M" Pico with pins fitted). Rev 1: board B as built, 4-layer ENIG, both sides, BOM trimmed to 90 unique lines (see the Rev 1 note below). Parts at LCSC price incl. minimum buys; HT-HC01 V2 at $11.90 in both. No PCBWay shipping, duty or VAT in any column.</p>
+</div>
+<aside class="figs" aria-label="Key figures">
+<div class="fig1"><b>−$10.70</b><span>HAT + Pico Pro vs Rev 1 G3 at 10 boards (the only quantity it wins)</span></div>
+<div class="fig1"><b>+$7.62 / +$10.78</b><span>HAT + Pico Pro vs Rev 1 G3 at 50 / 100 boards</span></div>
+<div class="fig1"><b>$23.21</b><span>Pico price at which the HAT ties Rev 1 G3 at 100 boards ($26.37 at 50)</span></div>
+<div class="fig1"><b>175 vs 303</b><span>parts placed: HAT (all top side) vs Rev 1 (181 on the bottom)</span></div>
+<div class="fig1"><b>29 of 29</b><span>host signals fit, with an I²C expander; 0 spare 3.3 V SoC pins</span></div>
+</aside>
+</div>
+</section>
+
+<section class="band" id="breakeven" style="background:var(--soft)">
+<div class="wrap cols">
+<div>
+<h2>A Pico at about $23 makes the HAT the cheaper build at every quantity</h2>
+<p>Everything except the Pico costs the HAT <b>$65.02 / $41.65 / $33.19</b> per board. Rev 1 G3 costs $109.71 / $68.02 / $56.40. The difference is the most a Pico can cost before the HAT stops paying.</p>
+<p>The comparison should also match the RAM. The Pico Pro has the RV1106<b>G2</b> (128 MB) and the Pico Max the <b>G3</b> (256 MB), the chip Rev 1 chose (H-1, open again as H4). Against a Rev 1 built with the G2, a Pico Pro has to cost under <b>$14.56</b> at 100.</p>
+<div class="note"><b>Prices found:</b> Luckfox store, today: Pro $32.99, Pro M $33.99, Max $37.99, Max M $38.99, all in stock, no quantity tiers. An undated AliExpress listing in a web-search snippet showed $16.66 (was $27.88); 2024 reviews quoted $12.71-14.81. Waveshare refused automated reads. None of the lower prices is verified.</div>
+</div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Most a Pico can cost</th><th class="n">10</th><th class="n">50</th><th class="n">100</th></tr></thead>
+<tbody>
+<tr><td>to tie Rev 1 G3</td><td class="n">$44.70</td><td class="n">$26.37</td><td class="n">$23.21</td></tr>
+<tr><td>to tie Rev 1 G2</td><td class="n">$35.65</td><td class="n">$18.71</td><td class="n">$14.56</td></tr>
+<tr><td>Pico Pro M, store</td><td class="n">$33.99</td><td class="n">$33.99</td><td class="n">$33.99</td></tr>
+<tr><td>Pico Max M, store</td><td class="n">$38.99</td><td class="n">$38.99</td><td class="n">$38.99</td></tr>
+<tr><td>HAT total if a Pico Pro were $16.66</td><td class="n">$81.68</td><td class="n">$58.31</td><td class="n">$49.85</td></tr>
+</tbody></table></div>
+<p class="mute" style="font-size:14px">2-layer HAT: subtract $3.78 / $1.34 / $0.71 per board. PCBWay's $29 assembly offer (≤ 200 parts, ≤ 20 boards) might cover a 10-board HAT run (175 parts) and save up to about $26 per board there. Not counted: check before ordering.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="pins">
+<div class="wrap cols">
+<div>
+<h2>All 29 signals fit, if an I²C expander takes the seven slow outputs</h2>
+<p>The Pico's 40-pin header carries 26 RV1106 GPIOs. 24 of them are at 3.3 V; two are 1.8 V ADC pins. None of the 24 is used on the Pico itself, apart from the console UART (pins 1-2). SPI NAND, microSD, camera and Ethernet all use other pins.</p>
+<p><b>SDIO reaches the header</b>, both pin options: SDIO_M0 on pins 21-27 and SDIO_M1 on pins 6-16. HaLow keeps SDIO_M0, the same SoC pins as Rev 1. The Pico already fits 22 Ω series resistors on CLK and D1 (R27, R25). The C5 moves to SPI0_M0. Rev 1 used SPI1, whose pins aren't on the header.</p>
+<p>Seven outputs go through a TCA9534 on the charger's I²C bus: the HaLow, FEM, C5 and GPS power enables, C5 EN and BOOT, and HaLow reset. 22 pins go to SoC functions, leaving <b>no spare 3.3 V pin</b>. The console and both ADC pins stay free.</p>
+<div class="note warn"><b>Wake risk.</b> No GPIO0 (PMU-domain) pin reaches the header. In suspend-to-RAM the RV1106 wakes only on GPIO0 or its PMU timer (Rev 1 T104/T105), so <b>HALOW_BUSY and C5_DATA_READY cannot wake a sleeping Pico</b>. GPS-timed windows (F-6) still work through the timer. Radio-initiated wake needs <code>freeze</code> (more power, no published figure), a kernel change for the PMU's SDIO wake, or the HAT switching the Pico off and on.</div>
+<p class="mute" style="font-size:14px">Full table: <code>docs/hat/pico-pinmap.md</code>. It traces every pin to the Pico Pro/Max schematic, the Luckfox wiki pin-out and Rockchip's pin-out spreadsheet.</p>
+</div>
+<div>
+<div class="key" id="pinkey"></div>
+<div class="pins" id="pinstrip" aria-label="Header pin allocation, physical layout, USB-C end at the top"></div>
+<p class="mute" style="font-size:13px">Physical layout with the USB-C end at the top, as on the Luckfox pin-out. Pin 37 enables only the Pico's 3.3 V buck.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="power" style="background:var(--soft)">
+<div class="wrap">
+<h2>The HAT feeds 5 V into VSYS and takes the laptop's VBUS from pin 40</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Header pin</th><th>Pico net</th><th>What the HAT does with it</th><th>Caveat</th></tr></thead>
+<tbody>
+<tr><td>39 VSYS</td><td>VCC5V0_SYS, feeds all four Pico regulators (0.9 V, 1.8 V, DDR, 3.3 V)</td><td>HAT 5 V boost output. The same chain Rev 1 uses for its SoC rails.</td><td>Input range not published; regulator part numbers aren't on the schematic. Treat it as 5 V nominal.</td></tr>
+<tr><td>40 VBUS</td><td>Raw USB-C VBUS, before Schottky D1 (MBR230LSFT1G)</td><td>To the BQ25798 VBUS input, so a laptop charges the battery and starts the node (P-13).</td><td>Default USB current only (the Pico has 5.1k CC pull-downs only).</td></tr>
+<tr><td>D1 path</td><td>VBUS → D1 → VSYS</td><td>With USB in, the laptop runs the Pico through D1, even when the HAT boost is off.</td><td>It also back-feeds the HAT's 5 V bus. Decide in the schematic: diode or switch on the HAT side.</td></tr>
+<tr><td>37 3V3_EN</td><td>PWR_EN → 200k → 3.3 V buck EN</td><td>Leave it alone.</td><td>Switches only 3.3 V; the 0.9 V, 1.8 V and DDR rails stay on. To turn the Pico off, switch VSYS.</td></tr>
+<tr><td>36 3V3 OUT</td><td>VCC_3V3</td><td>I/O reference, I²C pull-ups, expander supply.</td><td>Current rating unknown. The radios keep their own regulators.</td></tr>
+<tr><td>30 RESET</td><td>nPOR, 1k pull-up</td><td>Optional open-drain reset from the HAT.</td><td></td></tr>
+</tbody></table></div>
+<p><b>Idle and sleep current:</b> no source. Luckfox publishes none. Community figures of 22-56 mA at 5 V for whole Luckfox boards are unverified. <b>Measure</b> VSYS current in run, <code>freeze</code> and <code>mem</code> on a Pico before the power budget is redone.</p>
+</div>
+</section>
+
+<section class="band" id="detail">
+<div class="wrap">
+<h2>Where the money goes: the Pico replaces a $11-22 chip but saves assembly</h2>
+<p>HAT parts without the Pico ($23.64-27.66) cost about the same as Rev 1's non-SoC parts ($24.14-28.49). The HAT saves on assembly: 175 top-side placements instead of 303 on both sides, $29 / $13 / $7 per board against $50 / $20 / $11. It saves a little on the PCB too. Then it spends $34-39 on a Pico in place of a $11-22 chip.</p>
+<div class="scroll"><table id="tbl"></table></div>
+<div class="note"><b>Rev 1 side finding.</b> Board B's final BOM has 91 unique lines; the 12-03 quote assumed 90. PCBWay's price steps at that count: 91 lines costs <b>+$337 at 100 boards</b> (+$3.37 per board) and +$440 at 50 (+$8.79 per board). Merging the two 100 nF lines (C307331 50 V and C1525) would bring Rev 1 back to 90. The figures above use 90.</div>
+</div>
+</section>
+
+<section class="band" id="energy" style="background:var(--soft)">
+<div class="wrap cols">
+<div>
+<h2>The Pico's extra draw is unmeasured, and probably small</h2>
+<p>Rev 1 also runs its SoC rails from bucks on the 5 V boost, so the conversion chain is the same. What's new on the Pico: its own regulators (unknown parts and efficiency), the RV1106's internal Ethernet PHY (power it down in the device tree), a user LED, and a VBUS divider (about 0.18 mA, with USB in only).</p>
+<p>Sensitivity, using Rev 1's power budget: each extra <b>50 mW</b> of continuous draw costs 1.2 Wh a day. Over the three sunless days that is 3.6 Wh, about <b>18 %</b> of the two-cell budget (2 × 3.5 Ah × 3.6 V × 80 % = 20.2 Wh, Q-5). On the panel side it needs about 0.44 W more panel (4 peak-sun hours, 0.75 derate, 90 % charger). Rev 1 doesn't price cells or panels, so this is not in the dollar figures.</p>
+</div>
+<div>
+<h3>The bigger power question is wake, not draw</h3>
+<p>Rev 1 moved HALOW_BUSY and C5_DATA_READY onto GPIO0 (T105) so the radios could wake the SoC from suspend-to-RAM. The Pico can't do that from its header. If the duty-cycle plan relies on radio-initiated wakes, the HAT needs one of these:</p>
+<ul>
+<li>timer-only wakes in <code>mem</code> (GPS-timed windows);</li>
+<li><code>freeze</code> between windows, at an unmeasured cost;</li>
+<li>a kernel change to enable the PMU's SDIO wake (TRM p.264-265);</li>
+<li>HAT power-gating of VSYS, with the C5 as the always-on part. That wakes by booting, which takes seconds.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Every number, with its source and date</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Input</th><th>Value</th><th>Source</th><th>Date, status</th></tr></thead>
+<tbody>
+<tr><td>Pico Pro / Pro M / Max / Max M</td><td>$32.99 / $33.99 / $37.99 / $38.99</td><td><a href="https://www.luckfox.com/EN-Luckfox-Pico-Pro?tag=RV1106">luckfox.com product page</a>, schema.org offers in the page</td><td>2026-12-06, retail, single unit, no tiers</td></tr>
+<tr><td>Pico on AliExpress</td><td>$16.66 (was $27.88)</td><td><a href="https://www.aliexpress.com/i/3256807277250712.html">AliExpress listing</a> (web-search snippet)</td><td>undated, <b>unverified</b></td></tr>
+<tr><td>Pico shipping</td><td>$25 / $35 / $50 per order</td><td><a href="https://www.luckfox.com/Shipping">Luckfox shipping page</a>: DHL/FedEx/UPS priced at checkout by weight (22 g a board)</td><td><b>EST</b>, no published rate</td></tr>
+<tr><td>HAT and Rev 1 parts</td><td>$27.66 / $24.97 / $23.64 (HAT)</td><td>Rev 1 board B production BOM, minus the SoC, SoC rails, USB-C, microSD and expansion parts, plus TCA9534PWR C783615, 2 × 4.7k, 100 nF and 2 × 1×20 socket C50984. LCSC detail API for all 92 part numbers. Script <code>scratch/hat/h3/hatbom.py</code></td><td>2026-12-06, LCSC ladder prices incl. minimum buys</td></tr>
+<tr><td>RV1106G3 / G2</td><td>$22.07 (1+), $19.55 (30+) / $13.03 (10+), $11.89 (30+), $10.90 (100+)</td><td><a href="https://www.lcsc.com/product-detail/C5328706.html">LCSC C5328706</a>, <a href="https://www.lcsc.com/product-detail/C5272606.html">C5272606</a></td><td>2026-12-06 (G3 was $23.87 on 2026-11-23)</td></tr>
+<tr><td>HT-HC01 V2</td><td>$11.90</td><td><a href="https://heltec.org/project/ht-hc01">Heltec store</a>, from Rev 1 <code>docs/cost/cost.json</code></td><td>2026-11-23, single unit, consigned</td></tr>
+<tr><td>Assembly, turnkey</td><td>HAT $291.61 / $662.59 / $725.22; Rev 1 $504.11 / $982.86 / $1052.34 (90 lines), $511.71 / $1422.56 / $1389.59 (91)</td><td>PCBWay SMT calculator, numbers only, no files: HAT 70 unique, 170 SMD, 4 large ICs, 5 THT, top side; Rev 1 both sides, 9 large ICs, 3 THT. Script <code>scratch/hat/h3/quote.py</code>, results <code>quotes_2026-12-06.json</code></td><td>2026-12-06; the 12-03 Rev 1 inputs give the same prices today</td></tr>
+<tr><td>Bare PCB</td><td>HAT 4L HASL $56.95 / $136.32 / $180.27; 2L $19.22 / $69.41 / $108.74; Rev 1 4L ENIG $87.47 / $165.54 / $219.35</td><td>PCBWay PCB calculator, 80 × 74 mm, 1.6 mm, 5/5 mil (HAT), 4/4 mil (Rev 1), 0.2 mm vias</td><td>2026-12-06. A 65 × 55 mm HAT is the same at 10 and $140.45 (4L) at 100</td></tr>
+<tr><td>Pin map, power path</td><td>see <code>docs/hat/pico-pinmap.md</code></td><td>Luckfox Pico Pro/Max schematic (local), <a href="https://wiki.luckfox.com/Luckfox-Pico-Pro-Max/GPIO">Luckfox wiki pin-out</a>, Rockchip RV1106G pin-out V1.1, Rev 1 T104/T105</td><td>2026-12-06</td></tr>
+</tbody></table></div>
+<p class="mute" style="font-size:14px">Not counted on either side: PCBWay's part-sourcing markup (not published), shipping from PCBWay, duty and VAT, cells, panel, antennas, enclosure. The HAT also needs a new design pass (schematic, layout, reviews). Rev 1's fab files already exist.</p>
+</div>
+</section>
+
+<section class="band" id="tldr" style="background:var(--soft)">
+<div class="wrap">
+<h2>TL;DR</h2>
+<ul class="tldr">
+<li><b>Is the HAT cheaper than Rev 1?</b>
+<ul>
+<li>HAT + Pico Pro (store $33.99): $99 / $76 / $67 at 10 / 50 / 100. Beats Rev 1 G3 only at 10 (−$11); costs $8 more at 50 and $11 more at 100. Against a Rev 1 with the same G2 chip: −$2 / +$15 / +$19.</li>
+<li>HAT + Pico Max (G3, Rev 1's chip): $104 / $81 / $72, $5 more again.</li>
+<li>Rev 1 chip-down G3: $110 / $68 / $56, fab files ready. Merge one BOM line first, or PCBWay adds $9 per board at 50 and $3 at 100.</li>
+<li>The HAT wins at every quantity if a Pico costs under about $23 in volume (G3 comparison) or $15 (G2). Only an unverified AliExpress price is that low.</li>
+</ul></li>
+<li><b>Do the 29 host signals fit, and does SDIO reach the header?</b>
+<ul>
+<li>Yes, with a $0.43-0.55 TCA9534 for seven slow outputs; no spare 3.3 V pin is left.</li>
+<li>SDIO: yes, both pin options; HaLow keeps Rev 1's SDIO_M0 pins.</li>
+<li>Risk: no GPIO0 on the header, so the radios can't wake the Pico from suspend-to-RAM; timed wakes only.</li>
+</ul></li>
+<li><b>My pick: no-go on the schematic for now. Ask Luckfox for a written price on 50 and 100 Pico Max M (and Pro M) first.</b> At about $23 or less, go with the HAT: it's cheaper at every quantity, has half the parts and needs no 0.35 mm QFN. Above that, order Rev 1, which is cheaper from 50 boards and already designed. I won't contact Luckfox or anyone else without your OK.</li>
+</ul>
+<div class="decide"><b>Owner decision</b><br>Go on HAT schematic work / no-go (order Rev 1) / get a Luckfox volume quote first. Also open: G2 or G3 (H4), and whether timer-only wake is acceptable for duty cycling.</div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Teapot Laboratories · LinkNode HAT · H3 cost check, 2026-12-06. Worklog: <code>docs/worklog/2026-12-06-feasibility.md</code>.</div></footer>
+
+<script>
+{
+const S=[['Pico board / RV1106 chip','var(--teal)'],['Other parts','var(--teal2)'],['Assembly','var(--slate)'],['Bare PCB','var(--pale)'],['Pico shipping (EST)','var(--amber)']];
+const D=[
+[10,'HAT + Pico Pro',[33.99,27.66,29.16,5.70,2.50],99.01],
+[10,'HAT + Pico Max',[38.99,27.66,29.16,5.70,2.50],104.01],
+[10,'Rev 1 G3',[22.07,28.49,50.41,8.75,0],109.71],
+[10,'Rev 1 G2',[13.03,28.49,50.41,8.75,0],100.67],
+[50,'HAT + Pico Pro',[33.99,24.97,13.25,2.73,0.70],75.64],
+[50,'HAT + Pico Max',[38.99,24.97,13.25,2.73,0.70],80.64],
+[50,'Rev 1 G3',[19.55,25.50,19.66,3.31,0],68.02],
+[50,'Rev 1 G2',[11.89,25.50,19.66,3.31,0],60.36],
+[100,'HAT + Pico Pro',[33.99,23.64,7.25,1.80,0.50],67.18],
+[100,'HAT + Pico Max',[38.99,23.64,7.25,1.80,0.50],72.18],
+[100,'Rev 1 G3',[19.55,24.14,10.52,2.19,0],56.40],
+[100,'Rev 1 G2',[10.90,24.14,10.52,2.19,0],47.75]];
+const MAX=115,f=v=>'$'+v.toFixed(2);
+document.getElementById('key').innerHTML=S.map(s=>`<span><i style="background:${s[1]}"></i>${s[0]}</span>`).join('');
+document.getElementById('chart').innerHTML=[10,50,100].map(q=>{
+  const rows=D.filter(d=>d[0]===q),lo=Math.min(...rows.map(r=>r[3]));
+  return `<div class="qty"><h3>${q} boards</h3>`+rows.map(r=>`<div class="bar${r[3]===lo?' best':''}"><span class="lab">${r[1]}</span><span class="track" role="img" aria-label="${r[1]} ${f(r[3])}">${r[2].map((v,i)=>v?`<span class="seg" title="${S[i][0]} ${f(v)}" style="width:${v/MAX*100}%;background:${S[i][1]}"></span>`:'').join('')}</span><span class="v">${f(r[3])}</span></div>`).join('')+'</div>';
+}).join('');
+const H=['Build','Qty','Pico / chip','Other parts','Assembly','PCB','Pico ship','Total'];
+document.getElementById('tbl').innerHTML='<thead><tr>'+H.map((h,i)=>`<th${i>1?' class="n"':''}>${h}</th>`).join('')+'</tr></thead><tbody>'+D.map(r=>`<tr><td>${r[1]}</td><td class="n">${r[0]}</td>${r[2].map(v=>`<td class="n">${v?f(v):'-'}</td>`).join('')}<td class="n"><b>${f(r[3])}</b></td></tr>`).join('')+'</tbody>';
+const G={halow:'HaLow (SDIO, wake, busy)',c5:'ESP32-C5 (SPI, UART, GPIO)',gps:'GPS',chg:'Charger + expander I²C, CHG_INT',con:'Console (kept)',pwr:'Power / system',spare:'Spare (1.8 V ADC)',gnd:'GND / NC'};
+const P={1:['UART2 TX console','con'],2:['UART2 RX console','con'],3:['GND','gnd'],4:['GPS_PPS','gps'],5:['CHG_INT','chg'],6:['C5_HANDSHAKE','c5'],7:['C5_DATA_READY','c5'],8:['GND','gnd'],9:['C5 UART (host RX)','c5'],10:['C5 UART (host TX)','c5'],11:['I²C SDA','chg'],12:['C5 SPI CS','c5'],13:['GND','gnd'],14:['C5 SPI CLK','c5'],15:['C5 SPI MOSI','c5'],16:['C5 SPI MISO','c5'],17:['I²C SCL','chg'],18:['GND','gnd'],19:['GPS UART (host TX)','gps'],20:['GPS UART (host RX)','gps'],
+21:['SDIO D3','halow'],22:['SDIO D2','halow'],23:['GND','gnd'],24:['SDIO D1','halow'],25:['SDIO D0','halow'],26:['SDIO CLK','halow'],27:['SDIO CMD','halow'],28:['GND','gnd'],29:['HALOW_BUSY','halow'],30:['RESET','pwr'],31:['ADC0 (recovery)','spare'],32:['ADC1','spare'],33:['GND','gnd'],34:['HALOW_WAKE','halow'],35:['NC','gnd'],36:['3V3 OUT','pwr'],37:['3V3_EN','pwr'],38:['GND','gnd'],39:['VSYS ← HAT 5 V','pwr'],40:['VBUS → charger','pwr']};
+document.getElementById('pinkey').innerHTML=Object.entries(G).map(([k,v])=>`<span><i class="g-${k}" style="border-radius:2px"></i>${v}</span>`).join('');
+let h='';for(let i=1;i<=20;i++){const a=P[i],b=P[41-i];h+=`<div class="pin l g-${a[1]}">${a[0]}</div><div class="pn">${i}</div><div class="pn">${41-i}</div><div class="pin r g-${b[1]}">${b[0]}</div>`;}
+document.getElementById('pinstrip').innerHTML=h;
+}
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@ board change; do not edit these files by hand.
 | `linknode_gerbers_drill.zip` | Everything PCBWay needs for the bare board: the `gerbers/` and `drill/` folders below, flattened |
 | `gerbers/` | RS-274X (X2), Protel extensions: F.Cu `.gtl`, In1.Cu `.g1`, In2.Cu `.g2`, B.Cu `.gbl`, masks `.gts/.gbs`, pastes `.gtp/.gbp`, silks `.gto/.gbo`, outline `.gm1`, job file `.gbrjob`. Zones refilled on export; silkscreen clipped by the mask openings. **Origin = bottom-left corner of the board**, as in the drill and placement files |
 | `drill/` | Excellon, mm: `linknode-PTH.drl` (737 holes: 710 vias and 27 component holes), `linknode-NPTH.drl` (8 holes: 4 × M3 mounting, USB-C and microSD locating pegs), Gerber X2 drill maps. Same origin as the Gerbers |
-| `linknode_bom_pcbway.csv` | BOM in PCBWay's template columns, with LCSC part numbers: 91 lines, 303 parts |
+| `linknode_bom_pcbway.csv` | BOM in PCBWay's template columns, with LCSC part numbers: 90 lines, 303 parts |
 | `linknode_pos.csv` | Pick and place, both sides, mm, 303 parts (same set as the BOM). **Origin = bottom-left corner of the board** (KiCad auxiliary origin at the board corner), the same origin as the Gerbers and drill files; X right, Y up |
 | `linknode_assembly_top.pdf` | Assembly drawing, top: every reference designator on the F.Fab layer, pads sketched, DNP parts crossed out |
 | `linknode_assembly_bottom.pdf` | Assembly drawing, bottom, **mirrored** (seen from the bottom side) |
