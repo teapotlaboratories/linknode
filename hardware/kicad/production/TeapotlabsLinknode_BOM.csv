@@ -89,4 +89,5 @@ Id,Designator,Quantity,Manufacturer,Manufacturer Part Number,Value,Part Descript
 88,U801,1,ESPRESSIF,ESP32-C5-WROOM-1U-N16R8-V1.2,ESP32-C5-WROOM-1U-N16R8,"SMD,21.2x18mm RF Transceiver Modules and Modems ",ESP32-C5-WROOM-1U,SMD,LCSC,C54951857,https://www.lcsc.com/product-detail/C54951857.html,https://datasheet.lcsc.com/datasheet/pdf/7aba55206f9d0c0cb84e4266309ebd05.pdf?productCode=C54951857
 89,Y501,1,KYX,K3A240001210,24MHz,Crystal 24MHz ±10ppm 12pF 40Ω SMD3225-4P,Crystal_SMD_3225-4Pin_3.2x2.5mm,SMD,LCSC,C368741,https://www.lcsc.com/product-detail/C368741.html,https://datasheet.lcsc.com/datasheet/pdf/fa43630579cf076e9fa1a0da23136f3c.pdf?productCode=C368741
 90,Y502,1,EPSON,Q13FC13500004,32.768kHz,Crystal 32.768kHz ±20ppm 12.5pF 70kΩ SMD3215-2P,Crystal_SMD_3215-2Pin_3.2x1.5mm,SMD,LCSC,C32346,https://www.lcsc.com/product-detail/C32346.html,https://datasheet.lcsc.com/datasheet/pdf/d4d1bd2e87b2e72a8e8e7fe7d590f4c0.pdf?productCode=C32346
-91,"R26, R27, R403",3,-,-,DNP,-,R_0402_1005Metric,-,-,-,-,-
+91,J2-PLUG,1,Cixi Kefa Elec,KF2EDGK-3.81-2P,J2 plug,"SHIP LOOSE, DO NOT ASSEMBLE: 2 Position Plug 3.81mm Pitch (mates with J2)",-,Ship loose,LCSC,C440858,https://www.lcsc.com/product-detail/C440858.html,https://datasheet.lcsc.com/datasheet/pdf/f1fa25a05fc0098d3241ce3f0212a328.pdf?productCode=C440858
+92,"R26, R27, R403",3,-,-,DNP,-,R_0402_1005Metric,-,-,-,-,-

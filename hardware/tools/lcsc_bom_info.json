@@ -623,6 +623,13 @@
    "desc": "Crystal 32.768kHz ±20ppm 12.5pF 70kΩ SMD3215-2P",
    "pdf": "https://datasheet.lcsc.com/datasheet/pdf/d4d1bd2e87b2e72a8e8e7fe7d590f4c0.pdf?productCode=C32346",
    "fetched": "2026-12-07"
+  },
+  "C440858": {
+   "brand": "Cixi Kefa Elec",
+   "mpn": "KF2EDGK-3.81-2P",
+   "desc": "2 Position Plug 3.81mm Pitch",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/f1fa25a05fc0098d3241ce3f0212a328.pdf?productCode=C440858",
+   "fetched": "2026-12-08"
   }
  }
 }

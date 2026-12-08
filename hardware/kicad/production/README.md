@@ -10,7 +10,7 @@ Same set and names as the PlantPal production folder that PCBWay accepted (owner
 | File | What |
 |---|---|
 | `TeapotlabsLinknode_Gerber.zip` | Made by PCBWay's own KiCad plugin code (Fabrication Toolkit, `hardware/tools/pcbway_toolkit`): Gerbers `linknode-*.gbr` (X2, zones refilled, silkscreen clipped by the mask openings), Excellon drill `linknode-PTH.drl` / `linknode-NPTH.drl`, `PCBWay_netlist.ipc` (IPC-356 netlist for the electrical test), `PCBWay_bom.csv`, `PCBWay_positions.csv`. **Origin = bottom-left corner of the board** (KiCad aux origin), as in the CPL |
-| `TeapotlabsLinknode_BOM.csv` | BOM in the PlantPal columns: manufacturer, part number, description, distributor (LCSC, or Heltec for U701), distributor part number, product link, datasheet link; plus one DNP line |
+| `TeapotlabsLinknode_BOM.csv` | BOM in the PlantPal columns: manufacturer, part number, description, distributor (LCSC, or Heltec for U701), distributor part number, product link, datasheet link; plus a ship-loose line (J2 plug) and one DNP line |
 | `TeapotlabsLinknode_CPL.csv` | Pick and place, both sides, mm, fitted parts only (same set as the BOM). Origin = bottom-left corner of the board; X right, Y up; bottom-side positions seen from the top |
 | `TeapotlabsLinknode_ManufacturingInfo.txt` | Board spec, stack-up, order (5 PCBs, assemble 2) and the special assembly notes below, in short |
 | `TeapotlabsLinknode_InteractiveBOM.html` | Interactive BOM (InteractiveHtmlBom): click a line to see where the parts go, both sides |
@@ -56,7 +56,7 @@ The drill holes of these vias are inside solder-paste pads, so solder can wick i
 - **U701 centre pads:** the two large GND pads under the HaLow module are printed through 2 × 2 windows each (about 45–50 % of the pad area), not full pads.
 - **J1 (USB-C):** the 4 plated shell legs have no paste : please hand-solder them after reflow. The signal pads are SMD.
 - **U701, Heltec HT-HC01 V2 HaLow module (902–928 MHz):** LCSC does not stock it. PCBWay buys it from Heltec with the rest of the parts (owner 2026-12-07): https://heltec.org/project/ht-hc01-v2-wifi-halow-module/ (choose the 902–928 MHz option). The link is also in the BOM (Distributor Link).
-- **J2 plug not in the BOM:** the screw plug for J2 (Kefa KF2EDGK-3.81-2P, LCSC C440858) is bought separately and shipped with the board; PCBWay fits only the J2 header.
+- **J2 plug, ship loose (owner 2026-12-08, T128):** the screw plug for J2 (Kefa KF2EDGK-3.81-2P, LCSC C440858) is the BOM line `J2-PLUG`, type "Ship loose". PCBWay buys 1 per assembled board and ships it loose with the boards: not soldered, not pushed into J2, no CPL row. PCBWay fits only the J2 header.
 - Not on the board: the 18650 cells, solar panel, antennas and U.FL pigtails, microSD card.
 - **First order (owner 2026-12-07): 5 PCBs, assemble 2.** PCBWay makes at least 5 bare boards; please assemble 2 of them and ship the other 3 bare. All parts are sourced by PCBWay (turnkey), including 2 × HT-HC01 V2 (902–928 MHz) from Heltec.
 - PCBWay calculator 2026-12-07 (T127): PCB ENIG ×5 $62.04, stencil $15.00, turnkey assembly ×2 $143.02; parts are priced in PCBWay's BOM review. Prices in `docs/reports/cost/` are from 2026-11-23 (mid-routing).

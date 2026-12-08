@@ -3,7 +3,7 @@ approved by PCBWay"): PCBWay fab + assembly files from hardware/kicad/linknode.k
 like ~/Developments/plantpal/hardware/kicad/production:
   TeapotlabsLinknode_Gerber.zip     PCBWay Fabrication Toolkit output (hardware/tools/pcbway_toolkit, PCBWay's own KiCad plugin
                                     code): Gerbers .gbr, Excellon drill, PCBWay_netlist.ipc (IPC-356), PCBWay_bom.csv, PCBWay_positions.csv
-  TeapotlabsLinknode_BOM.csv        BOM, PlantPal columns (Distributor, Distributor Link, Datasheet), plus a DNP line
+  TeapotlabsLinknode_BOM.csv        BOM, PlantPal columns (Distributor, Distributor Link, Datasheet), plus ship-loose and DNP lines
   TeapotlabsLinknode_CPL.csv        pick and place, PlantPal columns (Designator, Mid X, Mid Y, Rotation, Layer)
   TeapotlabsLinknode_ManufacturingInfo.txt   board spec, stack-up, order and assembly notes
   TeapotlabsLinknode_InteractiveBOM.html     InteractiveHtmlBom (.tools/InteractiveHtmlBom)
@@ -72,7 +72,8 @@ Its two large GND centre pads are printed through 2 x 2 paste windows each (abou
 
 {hyb} (USB-C): the 4 plated shell legs have no paste. Please hand-solder them after reflow.
 
-J2: the screw plug (Kefa KF2EDGK-3.81-2P, LCSC C440858) is not fitted; only the J2 header is.
+J2-PLUG (BOM line {loose_id}): the screw plug for J2 (Kefa KF2EDGK-3.81-2P, LCSC C440858). Please buy 1 per assembled
+board and ship it loose with the boards. Do not solder it and do not push it into J2. It has no footprint and no CPL row.
 
 Vias inside pads (standard vias, unfilled, tented from the bottom; please check these 0402 parts for lifted ends):
 U100 exposed pad; C4.2, C13.2, C202.2, R2.2, R10.2; U10.2 + R100.2; U21.2 + C200.2; Q2.3; L11.2; J1001 MP.
@@ -178,9 +179,13 @@ with open(out('BOM.csv'), 'w', newline='') as fo:
         else: row = ['', '', g['val'], '', '', '', '', '']; missing.append((g['refs'], g['val'], g['lcsc']))
         typ = 'THT' if g['tht'] else 'SMD'   # PlantPal types; J1's hand-soldered shell legs are in ManufacturingInfo
         w.writerow([i, ', '.join(sorted(g['refs'], key=natural)), len(g['refs'])] + row[:4] + [g['fp'], typ] + row[4:])
+    # T128 (owner 2026-12-08: "ship them loose"): J2's screw plug, bought by PCBWay, not assembled, no footprint, no CPL row
+    x = info['C440858']; loose_id = len(items) + 1
+    w.writerow([loose_id, 'J2-PLUG', 1, x['brand'], x['mpn'], 'J2 plug', 'SHIP LOOSE, DO NOT ASSEMBLE: ' + x['desc'] + ' (mates with J2)', '-',
+                'Ship loose', 'LCSC', 'C440858', 'https://www.lcsc.com/product-detail/C440858.html', x['pdf']])
     if dnp:   # PlantPal lists not-fitted parts as one DNP line
         fps = sorted({f.GetFPIDAsString().split(':')[-1] for f in b.GetFootprints() if f.GetReference() in dnp})
-        w.writerow([len(items) + 1, ', '.join(sorted(dnp, key=natural)), len(dnp), '-', '-', 'DNP', '-', ' / '.join(fps), '-', '-', '-', '-', '-'])
+        w.writerow([len(items) + 2, ', '.join(sorted(dnp, key=natural)), len(dnp), '-', '-', 'DNP', '-', ' / '.join(fps), '-', '-', '-', '-', '-'])
 print('placements', n, 'fitted', len(fit), 'bom lines', len(groups), 'qty', sum(len(g['refs']) for g in groups.values()))
 print('missing mfr/MPN:', missing)
 # 4. Manufacturing info (PlantPal's ManufacturingInfo.txt: spec, stack-up, special notes)
@@ -189,7 +194,7 @@ tht = sorted((r for r, v in fit.items() if v['tht']), key=natural); hyb = sorted
 bb = b.GetBoardEdgesBoundingBox(); W, H = pcbnew.ToMM(bb.GetWidth()), pcbnew.ToMM(bb.GetHeight())
 nvia = sum(1 for t in b.GetTracks() if t.GetClass() == 'PCB_VIA')
 open(out('ManufacturingInfo.txt'), 'w', newline='\r\n').write(MFG.format(W=W, H=H, top=top, bot=bot, n=n, lines=len(groups), tht=', '.join(tht),
-     hyb=', '.join(hyb), dnp=', '.join(sorted(dnp, key=natural)), nvia=nvia))
+     hyb=', '.join(hyb), dnp=', '.join(sorted(dnp, key=natural)), nvia=nvia, loose_id=loose_id))
 # 5. Assembly drawing (F.Fab / B.Fab carry every reference designator; the silkscreen has none). Page 2 = bottom, mirrored.
 TOPPDF, BOTPDF = os.path.join(TMP, 'top.pdf'), os.path.join(TMP, 'bottom.pdf')
 run('pcb', 'export', 'pdf', '--layers', 'F.Fab,Edge.Cuts', '--sketch-pads-on-fab-layers', '--crossout-DNP-footprints-on-fab-layers', '--exclude-value', '--scale', '0', '--mode-single', '-o', TOPPDF, BRD)
