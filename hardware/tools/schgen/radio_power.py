@@ -13,8 +13,8 @@ def rail(tag,x,y,out,en,n):
     (f'R{i+1}','Device:R_Small','453k',R,(x+27.94,y+2.54),0,{'1':out,'2':f'{tag}_FB'},'C27009'),
     (f'R{i+2}','Device:R_Small','100k',R,(x+27.94,y+15.24),0,{'1':f'{tag}_FB','2':G},'C25741'),
     (f'C{i+1}','Device:C_Small','6.8pF',C,(x+38.1,y+2.54),0,{'1':out,'2':f'{tag}_FB'},'C1576'),
-    (f'C{i+2}','Device:C_Small','10uF 10V',C6,(x+48.26,y+7.62),0,{'1':out,'2':G},'C19702'),
-    (f'C{i+3}','Device:C_Small','10uF 10V',C6,(x+58.42,y+7.62),0,{'1':out,'2':G},'C19702'),
+    (f'C{i+2}','Device:C_Small','10uF 10V',C6,(x+48.26,y+7.62),0,{'1':out,'2':G},'C38898'),
+    (f'C{i+3}','Device:C_Small','10uF 10V',C6,(x+58.42,y+7.62),0,{'1':out,'2':G},'C38898'),
     (f'TP{n+10}','Connector:TestPoint',out,'TestPoint:TestPoint_Pad_D1.0mm',(x+68.58,y+2.54),0,{'1':out},None),
     ]
 spec=[]

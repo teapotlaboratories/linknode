@@ -47,6 +47,8 @@ with open(os.path.join(P, 'linknode_pos.csv'), 'w', newline='') as fo:
 os.remove(pos_all)
 OVERRIDE = {'C11092': {'brand': 'JUSHUO', 'mpn': 'AFC07-S24ECC-00'},   # FPC A/B (T55; requirement H-17): newer than cost.json
             'C277476': {'brand': 'YAGEO', 'mpn': 'CC0603KRX5R7BB475'},   # T112: replaces C19666 (stock 0, 2026-12-04)
+            'C38898': {'brand': 'FH (Guangdong Fenghua)', 'mpn': '0603X106K100NT'},   # T127: replaces C19702 (stock 60, 2026-12-07)
+            'C192432': {'brand': 'FH (Guangdong Fenghua)', 'mpn': '0402B224K160NT'},  # T127: replaces C16772 (stock 0, 2026-12-07)
             'C440198': {'brand': 'Murata Electronics', 'mpn': 'GRM21BR61H106KE43L'},   # T118: 10 uF 50 V input caps (C4/C5/C7-C9)
             'C16772': {'brand': 'Samsung Electro-Mechanics', 'mpn': 'CL05B224KO5NNNC'},   # T118: C81 220 nF
             'C25794': {'brand': 'UNI-ROYAL', 'mpn': '0402WGF5102TCE'}}   # T118: R51 51k
@@ -64,18 +66,33 @@ for c in root.iter('comp'):
     g['refs'].append(ref); g['sides'].add(fit[ref]['side'])
 os.remove(xmlp)
 natural = lambda r: (''.join(ch for ch in r if ch.isalpha()), int(''.join(ch for ch in r if ch.isdigit()) or 0))
+# T127 (owner 2026-12-07): same columns as the PlantPal BOM (Distributor, Distributor Part Number, Distributor Link,
+# Datasheet), plus Notes. Description and datasheet come from hardware/tools/lcsc_bom_info.json (LCSC product data).
+info = json.load(open(os.path.join(ROOT, 'hardware', 'tools', 'lcsc_bom_info.json')))['parts']
+HELTEC = dict(man='Heltec Automation', mpn='HT-HC01 V2 (902-928 MHz)', desc='Wi-Fi HaLow (802.11ah) module, Morse Micro MM6108 + FEM, 902-928 MHz option',
+              dist='Heltec', dpn='HT-HC01 V2, frequency option 902-928 MHz', link='https://heltec.org/project/ht-hc01-v2-wifi-halow-module/',
+              ds='https://resource.heltec.cn/download/HT-HC01_V2/Datasheet/HT-HC01_V2.pdf')   # owner 2026-12-07: PCBWay buys it (was consigned)
 with open(os.path.join(P, 'linknode_bom_pcbway.csv'), 'w', newline='') as fo:
     w = csv.writer(fo)
-    w.writerow(['Item #', 'Designator', 'Qty', 'Manufacturer', 'Mfg Part #', 'Description / Value', 'Package / Footprint', 'Type', 'LCSC Part #', 'Notes'])
-    for i, (k, g) in enumerate(sorted(groups.items(), key=lambda kv: natural(sorted(kv[1]['refs'], key=natural)[0])), 1):
-        c = cost.get(g['lcsc']); note = ''
-        if g['lcsc'] and c: man, mpn = c.get('brand', ''), c.get('mpn', '')
-        elif 'HT-HC01' in g['val']: man, mpn = 'Heltec', 'HT-HC01 V2 (902-928 MHz)'; note = 'Not stocked by LCSC: consigned by the customer (heltec.org). Please confirm receipt before assembly.'
-        else: man, mpn = '', ''; missing.append((g['refs'], g['val'], g['lcsc']))
+    w.writerow(['Id', 'Designator', 'Quantity', 'Manufacturer', 'Manufacturer Part Number', 'Value', 'Part Description', 'Footprint', 'Type',
+                'Distributor', 'Distributor Part Number', 'Distributor Link', 'Datasheet', 'Notes'])
+    items = sorted(groups.items(), key=lambda kv: natural(sorted(kv[1]['refs'], key=natural)[0]))
+    for i, (k, g) in enumerate(items, 1):
+        c = cost.get(g['lcsc']); x = info.get(g['lcsc']); note = ''
+        if g['lcsc'] and x:
+            row = [x['brand'], x['mpn'], g['val'], x['desc'], 'LCSC', g['lcsc'], 'https://www.lcsc.com/product-detail/%s.html' % g['lcsc'], x['pdf'].split('?')[0] + '?productCode=' + g['lcsc']]
+            if c and c.get('mpn') and c['mpn'].replace(' ', '') != x['mpn'].replace(' ', ''): missing.append(('MPN mismatch', g['lcsc'], c['mpn'], x['mpn']))
+        elif 'HT-HC01' in g['val']:
+            h = HELTEC; row = [h['man'], h['mpn'], g['val'], h['desc'], h['dist'], h['dpn'], h['link'], h['ds']]; note = 'Not stocked by LCSC: please buy from Heltec (link), 902-928 MHz option.'
+        else: row = ['', '', g['val'], '', '', '', '', '']; missing.append((g['refs'], g['val'], g['lcsc']))
         if g['hyb']: note = (note + ' ' if note else '') + 'SMD signal pads + plated shell legs without paste: please hand-solder the shell legs.'
         if g['sides'] == {'bottom'}: note = (note + ' ' if note else '') + 'Bottom side.'
         elif len(g['sides']) > 1: note = (note + ' ' if note else '') + 'Both sides.'
-        w.writerow([i, ','.join(sorted(g['refs'], key=natural)), len(g['refs']), man, mpn, g['val'], g['fp'], 'THT' if g['tht'] else ('Hybrid' if g['hyb'] else 'SMD'), g['lcsc'], note])
+        typ = 'THT' if g['tht'] else ('Hybrid' if g['hyb'] else 'SMD')
+        w.writerow([i, ', '.join(sorted(g['refs'], key=natural)), len(g['refs'])] + row[:4] + [g['fp'], typ] + row[4:] + [note])
+    if dnp:   # PlantPal lists not-fitted parts as one DNP line
+        fps = sorted({f.GetFPIDAsString().split(':')[-1] for f in b.GetFootprints() if f.GetReference() in dnp})
+        w.writerow([len(items) + 1, ', '.join(sorted(dnp, key=natural)), len(dnp), '-', '-', 'DNP', '-', ' / '.join(fps), '-', '-', '-', '-', '-', 'Do not fit: no part, no solder paste on these pads.'])
 print('placements', n, 'fitted', len(fit), 'bom lines', len(groups), 'qty', sum(len(g['refs']) for g in groups.values()))
 print('missing mfr/MPN:', missing)
 # T118: assembly drawings (Fab layers carry every reference designator; the silkscreen has none)

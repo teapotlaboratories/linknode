@@ -4536,7 +4536,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C38898"
 			(at 30.48 27.94 0)
 			(effects
 				(font
@@ -4800,7 +4800,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C38898"
 			(at 72.39 27.94 0)
 			(effects
 				(font
@@ -4888,7 +4888,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C38898"
 			(at 83.82 27.94 0)
 			(effects
 				(font
@@ -5944,7 +5944,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C38898"
 			(at 30.48 46.99 0)
 			(effects
 				(font
@@ -6032,7 +6032,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C38898"
 			(at 41.91 46.99 0)
 			(effects
 				(font

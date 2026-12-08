@@ -35,7 +35,7 @@ def rail(tag,x,y,out,rtop,rtop_c,ren,ren_c,cen,cen_c,n):
     (f'R{i+1}','Device:R_Small',rtop,R,(x+27.94,y+2.54),0,{'1':out,'2':f'{tag}_FB'},rtop_c),
     (f'R{i+2}','Device:R_Small','100k',R,(x+27.94,y+15.24),0,{'1':f'{tag}_FB','2':G},'C25741'),
     (f'C{i+2}','Device:C_Small','6.8pF',C,(x+38.1,y+2.54),0,{'1':out,'2':f'{tag}_FB'},'C1576'),
-    (f'C{i+3}','Device:C_Small','10uF 10V',C6,(x+48.26,y+7.62),0,{'1':out,'2':G},'C19702'),
+    (f'C{i+3}','Device:C_Small','10uF 10V',C6,(x+48.26,y+7.62),0,{'1':out,'2':G},'C38898'),
     (f'TP{n+10}','Connector:TestPoint',out,'TestPoint:TestPoint_Pad_D1.0mm',(x+58.42,y+2.54),0,{'1':out},None),
     ]
 spec+=rail('R09',165.1,40.64,'VDD_0V9','47k','C25792','100k','C25741','10nF','C15195',5)

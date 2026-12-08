@@ -80,12 +80,12 @@ S.part('R4','Device:R_Small','100R',R,167.64,124.46,90,'C25076'); S.w((162.56,12
 # --- VSYS / VBAT decoupling rows ---
 S.w((187.96,137.16),(279.4,137.16)); S.pwr('VSYS',187.96,137.16)
 for i,xx in enumerate((193.04,208.28,223.52,238.76,254.0)):
-    S.part(f'C{14+i}','Device:C_Small','10uF 10V',C6,xx,139.7,0,'C19702'); S.pwr('GND',xx,142.24)
+    S.part(f'C{14+i}','Device:C_Small','10uF 10V',C6,xx,139.7,0,'C38898'); S.pwr('GND',xx,142.24)
 S.part('C19','Device:C_Small','100nF 16V',C,269.24,139.7,0,'C1525'); S.pwr('GND',269.24,142.24)
 S.part('TP3','Connector:TestPoint','VSYS',TP,279.4,137.16,0,None)
 S.w((187.96,154.94),(223.52,154.94)); S.pwr('VBAT',187.96,154.94)
-S.part('C20','Device:C_Small','10uF 10V',C6,193.04,157.48,0,'C19702'); S.pwr('GND',193.04,160.02)
-S.part('C21','Device:C_Small','10uF 10V',C6,208.28,157.48,0,'C19702'); S.pwr('GND',208.28,160.02)
+S.part('C20','Device:C_Small','10uF 10V',C6,193.04,157.48,0,'C38898'); S.pwr('GND',193.04,160.02)
+S.part('C21','Device:C_Small','10uF 10V',C6,208.28,157.48,0,'C38898'); S.pwr('GND',208.28,160.02)
 S.part('TP4','Connector:TestPoint','VBAT',TP,223.52,154.94,0,None)
 S.part('TP5','Connector:TestPoint','GND',TP,238.76,160.02,0,None); S.pwr('GND',238.76,160.02)
 # --- solar input ---

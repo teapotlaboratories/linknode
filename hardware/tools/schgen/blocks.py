@@ -50,10 +50,10 @@ def tlv(S,x,y,n,out,rtop,rtop_c,en_mode,en_net=None,ren=None,ren_c=None,cen=None
     S.part(cff,'Device:C_Small','6.8pF',C,x+33.02,y,0,'C1576')
     S.w((x+22.86,y+2.54),(x+33.02,y+2.54))
     co=f'C{i+3}' if en_mode=='rc' else f'C{i+2}'
-    S.part(co,'Device:C_Small','10uF 10V',C6,x+43.18,y,0,'C19702'); S.pwr('GND',x+43.18,y+2.54)
+    S.part(co,'Device:C_Small','10uF 10V',C6,x+43.18,y,0,'C38898'); S.pwr('GND',x+43.18,y+2.54)
     if cout2:
         co2=f'C{i+3}'
-        S.part(co2,'Device:C_Small','10uF 10V',C6,x+53.34,y,0,'C19702'); S.pwr('GND',x+53.34,y+2.54)
+        S.part(co2,'Device:C_Small','10uF 10V',C6,x+53.34,y,0,'C38898'); S.pwr('GND',x+53.34,y+2.54)
     S.pwr(out,xe,y-2.54)
     if tp: S.part(tp,'Connector:TestPoint',out,TP,xe-2.54,y-2.54,0,None)
     S.pwr('FLAG',x+27.94,y-2.54,0)

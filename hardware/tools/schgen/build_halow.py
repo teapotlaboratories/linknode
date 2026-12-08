@@ -35,7 +35,7 @@ for k, r0 in enumerate((2, 7, 12, 17)):
         S.w((160.02, row(rr)), (165.1, row(rr))); S.w((175.26, row(rr)), (180.34, row(rr)))
 S.w((180.34, row(2)), (180.34, row(18) + 2.54)); S.pwr('GND', 180.34, row(18) + 2.54)
 # --- supplies with local decoupling (Heltec reference: 10u + 100n per supply)
-C10 = ('10uF', C6, 'C19702'); C01 = ('100nF', C, 'C1525')
+C10 = ('10uF', C6, 'C38898'); C01 = ('100nF', C, 'C1525')
 cn = [700]
 def cap(x, ytop, spec):
     cn[0] += 1; v, fp, l = spec; S.part('C%d' % cn[0], 'Device:C_Small', v, fp, x, ytop + 2.54, 0, l); S.pwr('GND', x, ytop + 5.08)

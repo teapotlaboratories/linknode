@@ -47,10 +47,10 @@ Generic passives cite one series datasheet from the same manufacturer as the LCS
 | [`Rockchip_RV1106_Datasheet_V2.2-20260602.pdf`](Rockchip_RV1106_Datasheet_V2.2-20260602.pdf) | C5328706 | RV1106G3 |  /  | U100 |
 | [`SMAJ24A_C19077541.pdf`](SMAJ24A_C19077541.pdf) | C19077541 | SMAJ24A | SMAJ24A / hongjiacheng | D1 |
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C15195 | 10nF | CL05B103KB5NNNC / Samsung Electro Mechanics | C51 C120 C302 C505 |
-| [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C16772 | 220nF | CL05B224KO5NNNC / Samsung Electro Mechanics | C81 |
+| [`FH_General_MLCC.pdf`](FH_General_MLCC.pdf) | C192432 | 220nF | 0402B224K160NT / FH (Guangdong Fenghua) | C81 |
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C15850 | 10uF 25V | CL21A106KAYNNNE / Samsung Electro Mechanics | C24 | ¹
-| [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C19702 | 10uF 10V | CL10A106KP8NNNC / Samsung Electro Mechanics | C14 C15 C16 C17 C18 C20 C21 C53 C63 C73 C83 C102 C103 C112 C113 C202 | ¹
-| [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C19702 | 10uF | CL10A106KP8NNNC / Samsung Electro Mechanics | C605 C608 C609 C621 C622 C702 C704 C706 | ¹
+| [`FH_General_MLCC.pdf`](FH_General_MLCC.pdf) | C38898 | 10uF 10V | 0603X106K100NT / FH (Guangdong Fenghua) | C14 C15 C16 C17 C18 C20 C21 C53 C63 C73 C83 C102 C103 C112 C113 C202 | ¹
+| [`FH_General_MLCC.pdf`](FH_General_MLCC.pdf) | C38898 | 10uF | 0603X106K100NT / FH (Guangdong Fenghua) | C605 C608 C609 C621 C622 C702 C704 C706 | ¹
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C23630 | 2.2uF | CL10A225KO8NNNC / Samsung Electro Mechanics | C27 |
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C23733 | 4.7uF | CL05A475MP5NRNC / Samsung Electro Mechanics | C401 C637 |
 | [`Samsung_CL_MLCC.pdf`](Samsung_CL_MLCC.pdf) | C307331 | 100nF 50V | CL05B104KB54PNC / Samsung Electro Mechanics | C1 C3 C6 C10 C19 C22 C23 C25 C26 C33 C61 C71 C122 C304 C402 C404 C506 C508 C601 C602 C603 C607 C612 C613 C614 C615 C616 C617 C618 C619 C620 C624 C625 C626 C629 C630 C631 C632 C633 C634 C635 C636 C701 C703 C705 C803 C804 C805 C806 (T123: the C1525 16 V parts merged into this line, 2026-12-06) | ¹
@@ -104,7 +104,7 @@ Generic passives cite one series datasheet from the same manufacturer as the LCS
 
 ¹ The Samsung catalogue covers the CL part-number scheme but does not list this MPN; get the Samsung per-part spec (DC bias) before relying on effective capacitance.
 
-92 BOM lines (index rows), 51 datasheet files. Test points, the debug UART header (J501) and the
+92 BOM lines (index rows), 52 datasheet files. Test points, the debug UART header (J501) and the
 RECOVERY pad (TP501) have no LCSC part or datasheet.
 
 ## Other documents

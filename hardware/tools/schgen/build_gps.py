@@ -18,7 +18,7 @@ S.w((83.82,73.66),(86.36,73.66),(86.36,66.04),(134.62,66.04),(134.62,78.74),(139
 S.part('C201','Device:C_Small','1uF 25V',C,91.44,68.58,0,'C52923'); S.pwr('GND',91.44,71.12)
 S.part('TP23','Connector:TestPoint','VCC3V3_GPS',TP,99.06,66.04,0,None)
 S.pwr('VCC3V3_GPS',106.68,66.04)
-S.part('C202','Device:C_Small','10uF 10V',C6,127.0,68.58,0,'C19702'); S.pwr('GND',127.0,71.12)
+S.part('C202','Device:C_Small','10uF 10V',C6,127.0,68.58,0,'C38898'); S.pwr('GND',127.0,71.12)
 # Backup LDO: VBAT (cell side, always on) -> GPS VBAT (1.5-3.6 V) for hot start
 S.part('U22','Regulator_Linear:XC6206PxxxMR','XC6206P332MR','Package_TO_SOT_SMD:SOT-23',76.2,106.68,0,'C5446')
 S.pwr('GND',76.2,114.3)

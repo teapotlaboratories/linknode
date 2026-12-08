@@ -2451,7 +2451,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C19702" (at 127 35.56 0)
+    (property "LCSC" "C38898" (at 127 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -2533,7 +2533,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C19702" (at 142.24 35.56 0)
+    (property "LCSC" "C38898" (at 142.24 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -3276,7 +3276,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C19702" (at 127 88.9 0)
+    (property "LCSC" "C38898" (at 127 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"
@@ -3358,7 +3358,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C19702" (at 142.24 88.9 0)
+    (property "LCSC" "C38898" (at 142.24 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"

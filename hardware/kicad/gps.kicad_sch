@@ -2399,7 +2399,7 @@
 				)
 			)
 		)
-    (property "LCSC" "C19702" (at 83.82 63.5 0)
+    (property "LCSC" "C38898" (at 83.82 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes))
     )
 		(pin "1"

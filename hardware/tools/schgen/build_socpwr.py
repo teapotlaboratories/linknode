@@ -13,7 +13,7 @@ S = Sheet()
 SOC = 'linknode:RV1106G3'; FP = 'linknode:Rockchip_QFN-128-1EP_12.3x12.3mm_P0.35mm_EP7x7mm'
 n = {'C': 600, 'R': 600}
 def nxt(k): n[k] += 1; return '%s%d' % (k, n[k])
-CAP = {'10uF': (C6, 'C19702'), '1uF': (C, 'C52923'), '100nF': (C, 'C1525'), '4.7uF': (C, 'C23733')}
+CAP = {'10uF': (C6, 'C38898'), '1uF': (C, 'C52923'), '100nF': (C, 'C1525'), '4.7uF': (C, 'C23733')}
 
 # ===================== unit 1 at (60.96, 99.06): left pins x=35.56, right x=86.36, bottom y=147.32
 UX, UY = 60.96, 99.06
