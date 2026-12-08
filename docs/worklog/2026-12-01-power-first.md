@@ -779,3 +779,29 @@ Tools: own pcbnew Python scripts throughout (no KiCad scripting server board edi
 - Tools: lcsc_bom_info.json + C440858 (LCSC API, 2026-12-08); t86_fab.py writes the line before the DNP line and a ManufacturingInfo special note; production README updated.
 - Backup of the files before: scratch/t128/pre/.
 - Regenerated with t86_fab.py: BOM line 91 = J2-PLUG, DNP line now 92; ManufacturingInfo note added. Checked against scratch/t128/pre: CPL byte-identical; Gerber zip identical apart from date lines (17 files); iBOM identical; assembly PDFs/PNGs differ only as re-renders. Not committed.
+
+## 2026-12-08 T129: PCBWay order driven in a browser
+
+- Owner asked to save the PCBWay login to ~/Developments/.pcbway-creds (mode 600, outside any repo), overriding the project no-secrets rule for this file; owner approved accepting PCBWay's updated terms (2026-12-08).
+- Tool: system Google Chrome on Xvfb :101 (screen windows t129x/t129c), profile in scratch/t129/profile, driven over CDP with Playwright (scratch/t129/drv.py). Login passed through an environment variable only.
+- PCB form: single pieces, 80.1 x 74.1 mm, qty 5, 4 layers (layer order F_Cu/In1/In2/B_Cu), FR-4 S1000H TG150, 1.6 mm, 4/4 mil, 0.2 mm min hole, green/white, ENIG 1u", tented vias, 1 oz outer + inner, product no. not removed. PCB note (600-char limit) in scratch/t129/pcb_note.txt.
+- Assembly: turnkey, single pieces, both sides, qty 2, sensitive parts No, China substitutes No, no test/firmware; 90 unique / 300 SMD / 9 BGA-QFP / 3 THT. Note in scratch/t129/smt_note.txt. The separate SMD-stencil box cannot be ticked together with assembly (PCBWay makes the stencil for assembly).
+- Price: PCB $62.04 (4-5 days) + assembly $143.02 - 3% member $6.15, shipping $28.95 discounted to 0: total $198.91 before parts, customs and VAT. Matches the T127 quote.
+- Export-control "Special Notes" pop-up agreed (civil design, public on GitHub). Saved to cart (cart id 6345220, 2 items). Files attached in the upload dialog: Gerber zip, BOM, CPL, Assembly zip, all "100% Success". "Submit the File Now" NOT clicked: waiting for the owner.
+- Owner removed the cart order and asked to restart: "dont submit without my approval". Found that Save to Cart had already put the 2 items in "Under Review" (counter went 0 -> 2), so Save to Cart, Agree pop-ups and uploads also count as sending. Account after removal: cart 0, Under Review 0.
+- Restart: scratch/t129/fill_quote.py fills the same form and presses Calculate only. Same settings, same price $198.91. Stopped before Save to Cart; screenshots 20-22 sent to the owner.
+- Notes trimmed with the owner (PCB 404 chars, assembly 475; scratch/t129/pcb_note.txt, smt_note.txt; v1 kept as *_v1.txt); stack-up left as "standard" (owner). Owner "ok looks good" -> step 1 only: Calculate ($198.91), Save to Cart, export-control Agree. Cart id 6345299, 2 items, Under Review (2), product no. W210002ASJ80. Upload dialog open, no files attached; stopped.
+- Owner "yes" -> step 2: attached Gerber zip (md5 f0834745), BOM (c9f5f741), CPL (d1d31cbd), Assembly zip (14bd6392), the committed files (production folder clean vs 624c36a); all 100% Success. "Submit the File Now" not clicked.
+- Owner "yes" -> step 3: clicked "Submit the File Now" (no alert). Result: dialog closed, but both cart items still say "File not upload / Not Completed" after reload; Under Review (2), Awaiting Payment (0). Per-item Add File (PCB cart 6345299, assembly 6345300) opens a different dialog (Gerber only for the PCB, "review in 5-10 mins except SMT"). Closed it without uploading; asked the owner.
+- Owner removed the order and asked to try again. Redid the approved sequence: fill_quote.py ($198.91), Save to Cart + Agree (cart 6345378), attached the 4 files, checked the form's hidden fields (gerber/bom/centroid/SupplyFile S3 URLs, proid 4214467) before Submit. Submit posts to /Order/DealAfterUpload (HTTP 200), cart reloads. Now: PCB W210002ASJ82 with TeapotlabsLinknode_Gerber.zip, assembly T-J83W210002A with Gerber/BOM/CPL/Assembly zip, both "Subject to audit"; Under Review (2), Awaiting Payment (0). The first attempt's failure cause is unknown (same click; possibly a race in the old dialog).
+- Next: PCBWay review (1-2 days), then the owner pays. Chrome left running on Xvfb :101 (screens t129x/t129c).
+- 2026-12-08 after reboot: previous order no longer in the account (cart empty, Under Review 0). Owner: redo with a red solder mask. fill_quote.py takes MASK=Red; same price $198.91, 4-5 days; stopped before Save to Cart.
+- Owner "yes" -> step 1 (red): Save to Cart + Agree done; upload dialog open, no files attached.
+- Owner "yes" -> step 2 (red): 4 committed files attached (same md5 as before), hidden file references filled; Submit not clicked.
+- Owner "yes" -> step 3 (red): Submit -> DealAfterUpload 200; PCB W210002ASJ84 (red mask, white silk) + assembly T-J85W210002A, files attached, both "Subject to audit"; Under Review (2), Awaiting Payment (0). Owner pays after review.
+
+## T130 via-in-pad wording (2026-12-08)
+
+- PCBWay engineering email (W210002ASJ84): our note asked for the vias in pads to stay tented, but a via in a pad can only be open (mask over it would cover the pad). Owner: reply "open is fine" (still option B, no filling); "yes update the manufacturing".
+- Far side of the via-in-pad holes (pcbnew, scratch/t130 vip.py): nearest other-net pad centre ≥ 1.08 mm (C200.1 at U21.2, C629.1 at U100 EP), so solder coming through cannot bridge.
+- t86_fab.py ManufacturingInfo line and production README now say "open: no solder mask, no filling or capping". Regenerated: only that line changed (ManufacturingInfo.txt + inside Assembly.zip); BOM/CPL/iBOM byte-identical; Gerbers identical apart from dates; board unchanged (227d3ad8). Not committed. The files already on the PCBWay order keep the old wording; the email reply covers it.

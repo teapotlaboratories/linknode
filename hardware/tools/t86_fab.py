@@ -75,7 +75,7 @@ Its two large GND centre pads are printed through 2 x 2 paste windows each (abou
 J2-PLUG (BOM line {loose_id}): the screw plug for J2 (Kefa KF2EDGK-3.81-2P, LCSC C440858). Please buy 1 per assembled
 board and ship it loose with the boards. Do not solder it and do not push it into J2. It has no footprint and no CPL row.
 
-Vias inside pads (standard vias, unfilled, tented from the bottom; please check these 0402 parts for lifted ends):
+Vias inside pads (open: no solder mask, no filling or capping; PCBWay 2026-12-08; please check these 0402 parts for lifted ends):
 U100 exposed pad; C4.2, C13.2, C202.2, R2.2, R10.2; U10.2 + R100.2; U21.2 + C200.2; Q2.3; L11.2; J1001 MP.
 
 Panel: please add >= 5mm process rails on the top and bottom edges with fiducials, tooling holes and mouse bites

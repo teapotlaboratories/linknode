@@ -44,7 +44,7 @@ The drill holes of these vias are inside solder-paste pads, so solder can wick i
 - U10.2 and R100.2 (one shared via), U21.2 and C200.2 (one shared via), Q2.3, L11.2
 - J1001 MP
 
-**Order them as standard vias: unfilled, tented from the bottom** (owner 2026-12-05: cheapest option; no via-in-pad filling). Some solder may wick into these 0.2 mm holes: please inspect the 0402 parts above after reflow for lifted ends.
+**Order them as standard vias, left open: no solder mask, no filling or capping** (owner 2026-12-05: cheapest option; PCBWay engineering 2026-12-08: vias inside pads can only be open, T130). The Gerber mask layers may still cover the far side of a few of these holes; PCBWay opens them. Some solder may wick into these 0.2 mm holes: please inspect the 0402 parts above after reflow for lifted ends.
 
 ## Panel and assembly notes
 
