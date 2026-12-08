@@ -44,6 +44,7 @@ figcaption{font-size:.84rem;color:var(--muted)} figcaption b{color:var(--fg)}
 ul.tight{margin:0;padding-left:1.1rem;display:grid;gap:.25rem}
 .ask{border:1px dashed var(--warn);background:var(--warn-soft);border-radius:6px;padding:.8rem 1rem;display:grid;gap:.35rem}
 .ask b{color:var(--warn)}
+.cost{display:grid;gap:.45rem;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem}.cost .r{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'n v' 'b b';column-gap:.6rem;row-gap:.2rem;align-items:center;font-size:.88rem}.cost .r>span:first-child{grid-area:n}.cost .b{grid-area:b;height:.7rem;background:var(--copper);border-radius:2px;min-width:3px}.cost .v{grid-area:v}.cost .v{font-family:var(--f-mono);text-align:right;white-space:nowrap}.cost .t{font-weight:600;border-top:1px solid var(--line);padding-top:.4rem}.steps{counter-reset:s;display:grid;gap:.5rem;padding:0;margin:0;list-style:none}.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--copper);border-radius:6px;padding:.55rem .8rem}.steps li::before{content:counter(s) '. ';font-family:var(--f-mono);color:var(--copper);font-weight:600}
 section.current{border:2px solid var(--copper);border-radius:10px;padding:1rem;background:color-mix(in srgb,var(--copper-soft) 40%,transparent)}
 section{scroll-margin-top:1rem}
 .status{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.86rem;color:var(--muted);align-items:center}
@@ -134,12 +135,13 @@ section>:not(.figs):not(.tablewrap):not(figure){max-width:92ch}
 <li><a href="#t120"><span class="t">B · review fixes 4</span><span class="pill ok">✓ installed</span></a></li>
 <li><a href="#t121"><span class="t">Schematic tidy</span><span class="pill ok">✓ installed</span></a></li>
 <li><a href="#t123"><span class="t">100 nF merge</span><span class="pill ok">✓ installed</span></a></li>
+<li><a href="#t127"><span class="t">PCBWay order prep</span><span class="pill ok">✓ installed</span></a></li>
 </ol></nav>
 <header><div class="wrap">
   <div class="eyebrow">LinkNode Rev 1 · power-first re-layout · branch power-first · 2026-12-01</div>
   <h1>LinkNode: power-first layout</h1>
   <p class="lede">Starting the placement again with one priority: the shortest possible power paths, without hurting signal integrity. Each step is reviewed here before the next. The routed board on <code>section-4a</code> stays untouched as the baseline.</p>
-  <div class="status"><a href="#brief">Brief</a> <span class="pill ok">✓ decided</span> <a href="#baseline">Baseline today</a> <span class="pill ok">✓ measured</span> <a href="#p1">Concept P1</a> <span class="pill ok">✓ approved</span> <a href="#v1">Placement v1 + A/B</a> <span class="pill ok">✓ done</span> <a href="#a">Option A · power routed</a> <span class="pill">set aside</span> <a href="#b">Option B · power routed</a> <span class="pill ok">✓ chosen</span> <a href="#b2">B · widths + edge rule</a> <span class="pill ok">✓ decided</span> <a href="#q">B · Q1/Q2 re-placed</a> <span class="pill ok">✓ approved</span> <a href="#t91">B · track angles</a> <span class="pill ok">✓ approved</span> <a href="#t92a">B · signals 4a</a> <span class="pill ok">✓ approved</span> <a href="#t93">B · enable pins + silk rule</a> <span class="pill ok">✓ applied</span> <a href="#t92b">B · signals 4b USB</a> <span class="pill ok">✓ approved</span> <a href="#t92c">B · signals 4c microSD</a> <span class="pill ok">✓ approved</span> <a href="#t92d">B · signals 4d audio</a> <span class="pill ok">✓ approved</span> <a href="#t96">B · SDIO GND reference</a> <span class="pill ok">✓ approved</span> <a href="#t97">B · wasted copper / U801 pocket</a> <span class="pill ok">✓ approved</span> <a href="#t98">B · longest nets</a> <span class="pill ok">info</span> <a href="#t99">B · group lines + labels</a> <span class="pill ok">✓ approved</span> <a href="#t100">B · Indonesia map, bottom</a> <span class="pill ok">✓ approved</span> <a href="#t101">B · SDIO strip notch filled</a> <span class="pill ok">✓ approved</span> <a href="#t102">B · PCBWay quote</a> <span class="pill ok">info</span> <a href="#t103">B · Cost-down options</a> <span class="pill ok">info</span> <a href="#t104">B · RV1106 power modes</a> <span class="pill ok">info</span> <a href="#t105">B · radio wake lines on GPIO0</a> <span class="pill ok">✓ approved</span> <a href="#t106">B · pre-order review</a> <span class="pill wait">◷ for review</span> <a href="#t107">B · cells + temperature</a> <span class="pill ok">✓ decided</span> <a href="#t108">B · vias to 0.15 mm ring</a> <span class="pill ok">✓ approved</span> <a href="#t109">B · group lines tidied</a> <span class="pill ok">✓ approved</span> <a href="#t110">B · silkscreen graphics</a> <span class="pill ok">✓ approved</span> <a href="#t111">B · info markings</a> <span class="pill ok">✓ approved</span> <a href="#t112">B · pre-order fixes</a> <span class="pill ok">✓ installed</span> <a href="#t113">B · adversarial review</a> <span class="pill ok">✓ done</span> <a href="#t114">B · review fixes 1</a> <span class="pill ok">✓ installed</span> <a href="#t115">B · review fixes 2</a> <span class="pill ok">✓ installed</span> <a href="#t116">B · text removed</a> <span class="pill ok">✓ installed</span> <a href="#t117">B · final review</a> <span class="pill ok">✓ done</span> <a href="#t118">B · review fixes 3</a> <span class="pill ok">✓ installed</span> <a href="#t119">B · second final review</a> <span class="pill ok">✓ done</span> <a href="#t120">B · review fixes 4</a> <span class="pill ok">✓ installed</span> <a href="#t121">Schematic tidy</a> <span class="pill ok">✓ installed</span> <a href="#t123">100 nF merge</a> <span class="pill ok">✓ installed</span></div>
+  <div class="status"><a href="#brief">Brief</a> <span class="pill ok">✓ decided</span> <a href="#baseline">Baseline today</a> <span class="pill ok">✓ measured</span> <a href="#p1">Concept P1</a> <span class="pill ok">✓ approved</span> <a href="#v1">Placement v1 + A/B</a> <span class="pill ok">✓ done</span> <a href="#a">Option A · power routed</a> <span class="pill">set aside</span> <a href="#b">Option B · power routed</a> <span class="pill ok">✓ chosen</span> <a href="#b2">B · widths + edge rule</a> <span class="pill ok">✓ decided</span> <a href="#q">B · Q1/Q2 re-placed</a> <span class="pill ok">✓ approved</span> <a href="#t91">B · track angles</a> <span class="pill ok">✓ approved</span> <a href="#t92a">B · signals 4a</a> <span class="pill ok">✓ approved</span> <a href="#t93">B · enable pins + silk rule</a> <span class="pill ok">✓ applied</span> <a href="#t92b">B · signals 4b USB</a> <span class="pill ok">✓ approved</span> <a href="#t92c">B · signals 4c microSD</a> <span class="pill ok">✓ approved</span> <a href="#t92d">B · signals 4d audio</a> <span class="pill ok">✓ approved</span> <a href="#t96">B · SDIO GND reference</a> <span class="pill ok">✓ approved</span> <a href="#t97">B · wasted copper / U801 pocket</a> <span class="pill ok">✓ approved</span> <a href="#t98">B · longest nets</a> <span class="pill ok">info</span> <a href="#t99">B · group lines + labels</a> <span class="pill ok">✓ approved</span> <a href="#t100">B · Indonesia map, bottom</a> <span class="pill ok">✓ approved</span> <a href="#t101">B · SDIO strip notch filled</a> <span class="pill ok">✓ approved</span> <a href="#t102">B · PCBWay quote</a> <span class="pill ok">info</span> <a href="#t103">B · Cost-down options</a> <span class="pill ok">info</span> <a href="#t104">B · RV1106 power modes</a> <span class="pill ok">info</span> <a href="#t105">B · radio wake lines on GPIO0</a> <span class="pill ok">✓ approved</span> <a href="#t106">B · pre-order review</a> <span class="pill wait">◷ for review</span> <a href="#t107">B · cells + temperature</a> <span class="pill ok">✓ decided</span> <a href="#t108">B · vias to 0.15 mm ring</a> <span class="pill ok">✓ approved</span> <a href="#t109">B · group lines tidied</a> <span class="pill ok">✓ approved</span> <a href="#t110">B · silkscreen graphics</a> <span class="pill ok">✓ approved</span> <a href="#t111">B · info markings</a> <span class="pill ok">✓ approved</span> <a href="#t112">B · pre-order fixes</a> <span class="pill ok">✓ installed</span> <a href="#t113">B · adversarial review</a> <span class="pill ok">✓ done</span> <a href="#t114">B · review fixes 1</a> <span class="pill ok">✓ installed</span> <a href="#t115">B · review fixes 2</a> <span class="pill ok">✓ installed</span> <a href="#t116">B · text removed</a> <span class="pill ok">✓ installed</span> <a href="#t117">B · final review</a> <span class="pill ok">✓ done</span> <a href="#t118">B · review fixes 3</a> <span class="pill ok">✓ installed</span> <a href="#t119">B · second final review</a> <span class="pill ok">✓ done</span> <a href="#t120">B · review fixes 4</a> <span class="pill ok">✓ installed</span> <a href="#t121">Schematic tidy</a> <span class="pill ok">✓ installed</span> <a href="#t123">100 nF merge</a> <span class="pill ok">✓ installed</span> <a href="#t127">PCBWay order prep</a> <span class="pill ok">✓ installed</span></div>
 </div></header>
 <main class="wrap">
 
@@ -2163,7 +2165,7 @@ section>:not(.figs):not(.tablewrap):not(figure){max-width:92ch}
   </ul></div>
   <p class="note"><b>Installed on main 2026-12-05</b> (owner: "yes"). Backup of the 14 old sheets in <code>hardware/kicad/backup/T121_install_pre/</code>. On main: netlist identical to before (271 nets, 324 parts), ERC 0, parity 0, unconnected 0, text clearance 0 below 0.6 mm. The board file is untouched (md5 76848ba9). The fab script, re-run on a copy, gives a byte-identical BOM and placement file, so <code>production/</code> needs no update. Not committed or pushed.</p>
 </section>
-<section id="t123" class="current">
+<section id="t123">
   <div><span class="pill ok">✓ installed</span> <span class="num">100 nF merge (T123)</span></div>
   <h2>One 100 nF part instead of two: 90 BOM lines, under PCBWay's assembly price step</h2>
   <p>The HAT cost check (2026-12-06) found that PCBWay's assembly price steps up when a board goes from 90 to 91 unique parts: about +$337 at 100 boards and +$440 at 50. Board B had 91. Two of its lines were both Samsung 0402 100 nF capacitors, at different voltage ratings. You said <i>"ok let do it"</i>.</p>
@@ -2195,6 +2197,76 @@ section>:not(.figs):not(.tablewrap):not(figure){max-width:92ch}
   </ul></div>
   <p class="note"><b>Installed on main 2026-12-06</b> (owner: "yes"). Backup in <code>hardware/kicad/backup/T123_install_pre/</code> (sheets, board, production). Script <code>scratch/t123/t123.py</code>.</p>
 </section>
+
+<section id="t127" class="current">
+  <div><span class="pill ok">✓ installed</span> <span class="num">PCBWay order prep (T127)</span></div>
+  <h2>Ready to order: 5 PCBs, 2 assembled, all parts in stock</h2>
+  <p class="note"><b>Decided 2026-12-07.</b> You chose <i>"yes both"</i> for the two capacitor swaps and <i>"assemble just 2"</i>. The swaps are installed on main and the fab files are regenerated. PCBWay makes at least 5 bare boards, so the order is <b>5 PCBs with 2 assembled</b>; the other 3 stay bare.</p>
+  <div class="tablewrap"><table>
+    <tr><th>2 assembled boards (PCBWay calculator 2026-12-07)</th><th>Price</th></tr>
+    <tr><td>PCB, 5 bare boards, ENIG (2 bare boards: no quote, 5 is the minimum)</td><td class="n">$62.04</td></tr>
+    <tr><td>Stencil</td><td class="n">$15.00</td></tr>
+    <tr><td>Assembly, 2 boards (1 board: $96.87, 3: $189.17)</td><td class="n">$143.02</td></tr>
+    <tr><td>Parts, my LCSC estimate: minimum order quantities only / with spares</td><td class="n">$105–174</td></tr>
+    <tr><td>HaLow modules, 2 × $11.90</td><td class="n">$23.80</td></tr>
+    <tr><td><b>Total, before shipping and duty</b></td><td class="n"><b>≈ $350–420 (≈ $175–210 per board)</b></td></tr>
+  </table></div>
+  <p>You said <i>"ok let's prepare pcbway order"</i>. I checked everything PCBWay will see, on 2026-12-07: the fab files against the board on main, every BOM line's stock at LCSC, a fresh PCBWay quote and the HaLow module. Two capacitor lines ran out at LCSC; same-spec replacements are ready on a copy. Nothing is uploaded or ordered.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>Fab files match the board on main</td><td class="good">Yes. Regenerated on a copy: BOM, placement and all 16 Gerber/drill files identical apart from their dates</td></tr>
+    <tr><td>ERC / DRC on main</td><td class="good">ERC 0. DRC: the 4 old footprint-library warnings only, 0 unconnected, parity 0 (saved file and refilled)</td></tr>
+    <tr><td>LCSC stock, 89 lines, for 10 boards + spares</td><td>87 fine (at least 3× the need). <b>2 short</b>: C19702 10 µF (60 left, 252 needed) and C16772 220 nF (0 left)</td></tr>
+    <tr><td>After the swaps (copy)</td><td class="good">89 of 89 fine. ERC 0, DRC as main, netlist: same 271 nets, only the 25 part numbers differ</td></tr>
+    <tr><td>HT-HC01 V2 (not at LCSC)</td><td>PCBWay buys it from Heltec: the product link is in the BOM notes (you chose this 2026-12-07). Heltec lists $11.90 with a 902–928 MHz option; its stock loads by script, so PCBWay confirms it in the BOM review</td></tr>
+    <tr><td>J2 plug KF2EDGK-3.81-2P (C440858, ships loose)</td><td class="good">58,600 in stock, $0.13 at 50</td></tr>
+  </table></div>
+  <h3>The two swaps (same value, size, dielectric, voltage and tolerance)</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Parts</th><th>Now (out of stock)</th><th>Replacement</th><th>Stock 2026-12-07</th><th>Price</th></tr>
+    <tr><td>24 × 10 µF 10 V X5R 0603: buck inputs/outputs, USB, GPS, HaLow</td><td>Samsung CL10A106KP8NNNC (C19702)</td><td><b>FH 0603X106K100NT (C38898)</b></td><td class="n">61,350</td><td class="n">$0.0227 at 50</td></tr>
+    <tr><td>C81, 220 nF 16 V X7R 0402: the RC on U8 EN that delays VCC_3V3 at power-up</td><td>Samsung CL05B224KO5NNNC (C16772)</td><td><b>FH 0402B224K160NT (C192432)</b></td><td class="n">195,700</td><td class="n">$0.0041 at 100</td></tr>
+  </table></div>
+  <figure><img src="img/t127_fh_0603.png" width="1300" height="379" alt="FH datasheet, 0603 capacitance table" loading="lazy"><figcaption><b>FH general MLCC datasheet, 0603 table.</b> 10 µF X5R at 10 V is a standard part (code DB, 0.8 ± 0.2 mm thick). Ordering code (p.4): X = X5R, 106 = 10 µF, K = ±10 %, 100 = 10 V.</figcaption></figure>
+  <figure><img src="img/t127_fh_0402.png" width="1300" height="256" alt="FH datasheet, 0402 capacitance table" loading="lazy"><figcaption><b>Same datasheet, 0402 table.</b> 220 nF X7R at 16 V (code CB). B = X7R, 224 = 220 nF, 160 = 16 V. C81 keeps its ±10 % X7R tolerance, so the VCC_3V3 start-up delay is unchanged.</figcaption></figure>
+  <p>Other in-stock options: CCTC TCC0603X5R106K100CT (C380314, 225,690, $0.0219 at 100), YAGEO CC0603KRX5R6BB106 (C326057, about 6× the price), Murata GCM155R71C224KE02D (C126524, $0.0198). I picked FH: cheapest, plenty of stock, and one datasheet covers both. Only the <code>LCSC</code> field changes; values, footprints and copper stay.</p>
+  <h3>For comparison: 5 and 10 assembled boards</h3>
+  <p><b>10 boards: about $1,197 ($120 per board)</b></p>
+  <div class="cost"><div class="r"><span>Assembly (turnkey)</span><div class="b" style="width:100.0%"></div><span class="v">$511.71</span></div><div class="r"><span>Parts, LCSC estimate</span><div class="b" style="width:90.5%"></div><span class="v">$463.35</span></div><div class="r"><span>HaLow modules, Heltec</span><div class="b" style="width:23.3%"></div><span class="v">$119.00</span></div><div class="r"><span>PCB, ENIG</span><div class="b" style="width:17.1%"></div><span class="v">$87.47</span></div><div class="r"><span>Stencil</span><div class="b" style="width:2.9%"></div><span class="v">$15.00</span></div><div class="r t"><span>Total</span><span></span><span class="v">$1,196.53</span></div></div>
+  <p><b>5 boards: about $707 ($141 per board)</b></p>
+  <div class="cost"><div class="r"><span>Assembly (turnkey)</span><div class="b" style="width:97.3%"></div><span class="v">$281.21</span></div><div class="r"><span>Parts, LCSC estimate</span><div class="b" style="width:100.0%"></div><span class="v">$288.92</span></div><div class="r"><span>HaLow modules, Heltec</span><div class="b" style="width:20.6%"></div><span class="v">$59.50</span></div><div class="r"><span>PCB, ENIG</span><div class="b" style="width:21.5%"></div><span class="v">$62.04</span></div><div class="r"><span>Stencil</span><div class="b" style="width:5.2%"></div><span class="v">$15.00</span></div><div class="r t"><span>Total</span><span></span><span class="v">$706.67</span></div></div>
+  <ul class="tight">
+    <li>PCB $87.47 (10) / $62.04 (5), ENIG, 4 layers, 80.1 × 74.1 mm, 4-5 days; unchanged since 2026-12-03. Stencil $15.</li>
+    <li>Assembly (turnkey, both sides, 90 unique, 300 SMD, 3 through-hole): $511.71 (10) / $281.21 (5), 5-6 days. It was $504.11 for 10 on 2026-12-03.</li>
+    <li>Parts are my LCSC estimate with PCBWay-style spares (5 % or at least 2 per line) and minimum order quantities. PCBWay sets its own parts price in its BOM review; its markup is unknown.</li>
+    <li>HaLow: one HT-HC01 V2 per board at $11.90. Add a spare if you like. Not included: shipping, PCBWay's handling of the Heltec parts, import duty, the J2 plugs (10 × $0.13).</li>
+  </ul>
+  <h3>How the order goes</h3>
+  <ol class="steps">
+    <li><b>Done:</b> the two swaps are installed on main (backup first), the fab files are regenerated and checked again.</li>
+    <li>Nothing to buy yourself: PCBWay sources every part, including the 2 HT-HC01 V2 modules from Heltec (link in the BOM).</li>
+    <li>You order at PCBWay: 5 PCBs + assembly of 2, with the settings in <code>hardware/kicad/production/README.md</code> (4 layers, 1.6 mm, ENIG, 4/4 mil, 0.2 mm vias tented, rails top and bottom, stencil 0.10 mm). Upload the Gerber zip, the BOM and the placement file, and paste the README's assembly notes.</li>
+    <li>PCBWay reviews the BOM. Send me any part they want to substitute: I check it against the datasheet before you accept.</li>
+    <li>Boards arrive: the board-1 measurements in the README (rails, currents, temperatures, cold start).</li>
+  </ol>
+  <h3>Files follow PlantPal (PCBWay-approved), 2026-12-07</h3>
+  <p>You chose <i>"follow whatever PlantPal is doing as that is approved by PCBWay"</i>. <code>hardware/kicad/production/</code> now has PlantPal's file set and names:</p>
+  <ul class="tight">
+    <li><code>TeapotlabsLinknode_Gerber.zip</code>: made by PCBWay's own KiCad plugin code (Fabrication Toolkit), as PlantPal's was. Gerbers <code>.gbr</code>, drill, IPC-356 netlist for the electrical test, PCBWay_bom.csv, PCBWay_positions.csv. Copper, mask, paste, silkscreen and outline are identical to the checked set; all 733 holes, 8 NPTH and 4 slots match within 2 µm (the plugin writes inches).</li>
+    <li><code>TeapotlabsLinknode_BOM.csv</code>: PlantPal's 13 columns: distributor (LCSC, or Heltec for U701), product link and datasheet on every line, plus a DNP line. All 180 links open.</li>
+    <li><code>TeapotlabsLinknode_CPL.csv</code>: PlantPal's columns; the same 303 placements as before.</li>
+    <li><code>TeapotlabsLinknode_ManufacturingInfo.txt</code>: spec, stack-up, order (5 PCBs, assemble 2) and the special notes (Heltec module, J1 shell legs, vias in pads, panel rails).</li>
+    <li><code>TeapotlabsLinknode_InteractiveBOM.html</code> and <code>TeapotlabsLinknode_Assembly.zip</code> (assembly PDFs, top/bottom renders, interactive BOM, manufacturing info).</li>
+  </ul>
+  <div class="tldr"><b>TL;DR</b><ul class="tight">
+    <li>Fab files, ERC and DRC are current and clean on main. Nothing has been sent to PCBWay.</li>
+    <li>Two Samsung capacitors that ran out at LCSC are now FH parts with the same value, voltage, size, dielectric and tolerance. All 89 LCSC lines are in stock.</li>
+    <li>Order: 5 PCBs (PCBWay's minimum), 2 assembled, all parts sourced by PCBWay, including the HT-HC01 V2 from Heltec. About $350–420 before shipping and duty.</li>
+    <li>Installed on main 2026-12-07 (backups <code>T127_install_pre</code>, <code>T127b_plantpal_pre</code>); production files now in PlantPal's format; not committed.</li>
+  </ul></div>
+  <p class="note">Installed on main 2026-12-07. Data: <code>scratch/t127/</code> (LCSC JSON, stock tables, quote JSON, fab regeneration, ERC/DRC). Copy with the swaps: <code>scratch/t127/proj/</code>. Main unchanged; the only main-tree edit is two override lines in <code>hardware/tools/t86_fab.py</code> for the new part numbers.</p>
+</section>
+
 
 </main>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer">

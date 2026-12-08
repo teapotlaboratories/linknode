@@ -1,5 +1,7 @@
 # LinkNode HAT (Luckfox Pico Pro carrier): feasibility results
 
+**Dropped (owner, 2026-12-07).** LinkNode stays RV1106 chip-down (Rev 1). These results are kept as history.
+
 Owner idea 2026-12-06: a LinkNode HAT for the Luckfox Pico Pro instead of RV1106 chip-down. The work was done in a
 separate folder (`~/Developments/linknodehat`, local repo `linknode-hat`, commit e127a5d) and copied back here on
 2026-12-06 before that folder was deleted.

@@ -679,3 +679,103 @@ Tools: own pcbnew Python scripts throughout (no KiCad scripting server board edi
 - T123 (owner 2026-12-06 "ok let do it"): 100 nF merge on copy `scratch/t123/proj` (script `scratch/t123/t123.py`, text edit of property values; schematic via the T121 sed.py item parser, board by footprint blocks). 44 × LCSC C1525 → C307331 (CL05B104KB54PNC 50 V) in 10 sheets and on the board; C19 Value "100nF 16V" → "100nF 50V"; the other 43 keep "100nF". First try set all 44 to "100nF 50V": clear.py 43 hits (value text 0.47 mm / −0.15 mm from neighbouring caps), rejected (kept as proj_v1_rejected). Checks: netlist nets 271 = 271, comps 324, diff = the 44 LCSC fields + C19 value only; ERC 0; clear.py 0 at 0.6 mm; DRC (copy with library) lib_footprint_mismatch 4 only = main, unconnected 0, parity 0; t86_fab on the copy: **90 BOM lines** (was 91), 303 parts, line 1 = 49 × C307331, no missing MPN; pos differs only in C19's value; Gerbers/drill identical except dates. BOM description of the merged line reads "100nF" (first value seen) with MPN CL05B104KB54PNC. Awaiting the owner's OK to install.
 - T123 installed on main 2026-12-06 (owner: "yes"): backup hardware/kicad/backup/T123_install_pre/ (14 sheets, board, production); 10 sheets + board copied from scratch/t123/proj (all files cmp-identical to the copy); board md5 5956bf1c. Main: netlist MATCH vs the copy (271/324), ERC 0, DRC lib_footprint_mismatch 4 only, unconnected 0, parity 0, clear.py 0. t86_fab on main: 90 lines, 303 parts, BOM and pos byte-identical to the copy run. production/README 91 → 90 lines; datasheets README C1525 rows merged into the C307331 row (92 index rows). Report #t123 v1796551179-ac77. Not committed.
 - T124 2026-12-06: README.md at the repo root (owner: "do you have the readme with visuals ... all the details", then "and all other details"). Images in docs/images/: 3D renders from kicad-cli pcb render (hero, top, bottom, back; high quality) and a 36-frame turntable GIF (scratch/t124/render3d.sh), KiCad plots of the top and bottom (t47_kicadplot.py, scaled to 2400 px) and In1/In2 (t57_kicadinner.py, whole board); schematic PDF docs/linknode_schematic.pdf (kicad-cli) and 14 page PNGs (page order checked against the title blocks). Connector pinouts read from the T123 netlist (FPC B pins 13/14 = MIC1P/MIC1N through C1004/C1003). Four mermaid diagrams (system, mesh, power tree, power states). All local links resolve; nothing git-ignored. Preview page published for the owner. Commit next, then fast-forward main; push only after the owner says push.
+- 2026-12-06 owner: "push". `git push origin main`: 14d77dd..daacb8d (18 commits). GitHub main now = daacb8d. power-first local only; origin/section-4a left in place.
+- T125 2026-12-07: Hutani handoff in ~/Developments/hutani (owner: same workflow, rules and tools for a new board, a forest sensor node). Rules file at the root (LinkNode rules made generic, owner feedback notes folded in, Hutani footguns from the owner's feasibility review), docs/HANDOFF.md (board per the review, what carries over, open questions U1-U8, first steps, git setup only when asked), docs/todo.md, worklog, pcbway.md, docs/calc, hardware/tools from the cleaned HAT bundle (identical to ours + schematic kit + quote probe), 14 datasheets, reference/linknode_rev1 (rules, requirements, power budget, backlog, feedback notes, KiCad project + library, production README). The owner's feasibility files are unchanged (md5). No git repo created.
+- T126 2026-12-07: owner dropped the HAT work ("let's drop hat work"). docs/hat/README.md marked dropped; the results stay as history. No Luckfox quote needed.
+
+## T127 PCBWay order prep (2026-12-07)
+
+- Owner: "ok let's prepare pcbway order". Nothing uploaded or ordered.
+- (a) Fab files: regenerated on a copy (`scratch/t127/k`, T86_K) from main. BOM and placement are byte-identical, and all 16 Gerber/drill files are identical apart from their date lines. So `production/` matches the board on main (md5 5956bf1c).
+- (e) ERC 0. DRC (saved file and refilled): lib_footprint_mismatch 4 only, unconnected 0, parity 0. pcbnew unconnected 0.
+- (b) LCSC (product detail API, 2026-12-07, `scratch/t127/lcsc/`, 89 codes, no errors; `stock.py`). Need per line = qty × N + max(2, 5 %). That spare rule is my assumption, not PCBWay's.
+  - Short: C19702 (Samsung CL10A106KP8NNNC, 10 µF 10 V X5R 0603, ×24) has 60 in stock against 252 needed. C16772 (CL05B224KO5NNNC, 220 nF 16 V X7R 0402, C81 = the RC on U8 EN that sets the VCC_3V3 start-up delay) has 0. Every other line has at least 3× the need, and all are productCycle normal.
+  - J2 plug C440858: 58,600 in stock.
+- Replacements (alternatives LCSC lists, details fetched to `scratch/t127/alt/`):
+  - FH 0603X106K100NT C38898: 61,350 in stock, $0.0227 at 50.
+  - FH 0402B224K160NT C192432: 195,700 in stock, $0.0041 at 100.
+  - Also checked: CCTC C380314, YAGEO C326057 (about 6× the price), Murata C126524, YAGEO C326590.
+  - FH general MLCC datasheet (LCSC copy, `scratch/t127/ds/FH.pdf`):
+    - p.4 ordering code: X = X5R, B = X7R, K = ±10 %, 100 = 10 V, 160 = 16 V.
+    - 0603 table: 10 µF X5R is offered at 6.3/10/16/25 V (code DB).
+    - 0402 table: 220 nF X7R is offered at 6.3-25 V (code CB).
+    - Crops with the cells outlined: report img/t127_fh_*.png.
+- Swap made on the copy `scratch/t127/proj`: only the LCSC field changed (24 symbols + 24 footprints C19702 → C38898; C81 C16772 → C192432). Added two OVERRIDE lines to `hardware/tools/t86_fab.py` (the brand and part numbers predate cost.json).
+- Copy checks:
+  - ERC 0. DRC the same as main.
+  - Netlist: 271 nets the same; only 25 part numbers differ.
+  - BOM: only lines 6 and 14 changed. Placement file identical. Drill files the same apart from dates.
+  - Stock re-check: 89 of 89 lines have at least 3× the need.
+- (d) PCBWay public calculator (`scratch/t127/quote.py`, replaying the saved T102 requests, no files, no email; `pcbway_quote.json`):
+  - PCB ENIG, 80.1 × 74.1 mm, 4 layers: $62.04 (5) / $87.47 (10). Unchanged since 12-03.
+  - Stencil: $15.
+  - SMT turnkey (90 unique, 300 SMD, 9 fine-pitch, 3 THT, both sides): $281.21 (5) / $511.71 (10). It was $504.11 on 12-03.
+- (c) Heltec page (fetched 2026-12-07): HT-HC01 V2 at $11.90 (was $13.90), with 863-870 and 902-928 MHz options. Stock is loaded by script, so not verified.
+- Estimated total, with parts at my LCSC estimate including spares and minimum orders, before shipping and duty:
+  - 10 boards: $1,196.53 ($120 each).
+  - 5 boards: $706.67 ($141 each).
+- Report #t127 published (v1796679439-4b30). Waiting for the owner:
+  - Q1: install the swaps?
+  - Q2: 5 or 10 boards?
+  
+  Main is unchanged apart from the t86_fab.py overrides. To do at install: README price line, datasheet index rows (FH MLCC), file the FH datasheet.
+- 2026-12-07, the owner chose "i want to assemblt just 2" and then "yes both".
+  - **Quote for 2 boards** (`scratch/t127/quote2.py`, `pcbway_quote2.json`):
+    - PCB qty 2: no quote, so 5 is the minimum. PCB ENIG ×5: $62.04.
+    - Turnkey assembly: ×1 $96.87, ×2 $143.02, ×3 $189.17.
+    - LCSC parts for 2 boards: $105.37 with minimum order quantities only, $174.29 with spares.
+    - Total for 2 boards: about $350-420 before shipping and duty.
+  - **Installed on main.** Backup in `hardware/kicad/backup/T127_install_pre/`: the board, 6 sheets and production. Board md5 5956bf1c → 227d3ad8; the files are identical to the copy.
+  - **Fab files regenerated:**
+    - BOM identical to the copy (lines 6 and 14 changed).
+    - Placement file unchanged.
+    - Gerber and drill content unchanged apart from dates.
+  - **Main checks:**
+    - ERC 0.
+    - DRC, saved file and refilled: lib_footprint_mismatch 4 only, unconnected 0, parity 0. pcbnew unconnected 0.
+    - Netlist: the same 271 nets; only the 25 LCSC fields differ.
+  - **Docs and scripts:**
+    - Production README: order note "5 PCBs, assemble 2", 2 consigned modules, the quote, the swap note.
+    - FH datasheet filed as `hardware/datasheets/FH_General_MLCC.pdf`, with its index rows; datasheet count 51 → 52.
+    - The schgen scripts now use C38898 and C192432.
+  - Report #t127 updated (v1796680990-32fe). Not committed.
+- 2026-12-07 owner: "for heltec just put the link in the BOM, I want eveyrhing handhled by pcbway". t86_fab.py: the U701 BOM note now asks PCBWay to buy it from Heltec, with the 902-928 MHz option and https://heltec.org/project/ht-hc01-v2-wifi-halow-module/ (no longer consigned). BOM regenerated: only that line changed. Production README, root README and report #t127 updated to say PCBWay sources every part.
+- 2026-12-07 owner: "the BOM does not have a link column? can you compare your template with PlantPal?" PlantPal BOM (~/Developments/plantpal/hardware/kicad/production/TeapotlabsPlantpal_BOM.csv) has 13 columns: Id, Designator, Quantity, Manufacturer, Manufacturer Part Number, Value, Part Description, Footprint, Type, Distributor, Distributor Part Number, Distributor Link, Datasheet, plus a DNP line. t86_fab.py BOM writer rewritten to those columns + Notes; data from new hardware/tools/lcsc_bom_info.json (89 codes, LCSC API 2026-12-07; all MPNs match the old BOM). U701: Distributor Heltec, product link, Heltec datasheet URL (same md5 as hardware/datasheets/Heltec_HT-HC01_V2.pdf). Generated on copy scratch/t127/k2: same 90 groups, LCSC codes and quantities (303), pos identical, + DNP line R26/R27/R403; all 180 links and datasheet URLs return 200 (datasheets application/pdf). Awaiting owner before regenerating main production.
+- 2026-12-07 owner: "let's follow whatever PlantPal is doing as that is approved by PCBWay".
+  - **What PlantPal's production folder has** (`~/Developments/plantpal/hardware/kicad/production`, commit 7fc2219 "Revision 5", 2024-04-18):
+    - `TeapotlabsPlantpal_Gerber.zip`: the PCBWay Fabrication Toolkit plugin output. Gerbers `.gbr`, PTH/NPTH `.drl`, `PCBWay_netlist.ipc`, `PCBWay_bom.csv`, `PCBWay_positions.csv`.
+    - `_BOM.csv`: 13 columns, no Notes column.
+    - `_CPL.csv`: Designator, Mid X, Mid Y, Rotation, Layer (top/bottom); UTF-8 with BOM; CRLF.
+    - `_ManufacturingInfo.txt`: spec, stack-up, sensitive-component notes.
+    - `_InteractiveBOM.html`.
+    - `_Assembly.zip`: assembly PDF, PNGs, iBOM, manufacturing info.
+  - **Plugin code:** cloned github.com/pcbway/PCBWay-Plug-in-for-Kicad (d15ae69, MIT) into scratch and read it before running anything.
+    - `thread.py` uploads to pcbway.com/Common/KiCadUpFile and opens a browser, so it was left out.
+    - Copied `process.py`, `config.py` and `utils.py` unchanged into `hardware/tools/pcbway_toolkit/`.
+    - Runs without the KiCad window on KiCad 10 (wx 4.2.1 imports; setting `m_SolderMaskMargin` on the design settings does not raise; the board's pad_to_mask_clearance is 0 anyway).
+  - **Interactive BOM generator:** InteractiveHtmlBom (363d5df) cloned into `.tools/` (gitignored). Its only network-ish code is the open-browser option, and `--no-browser` turns it off.
+  - **`t86_fab.py` rewritten to the PlantPal set** (prefix TeapotlabsLinknode). On the temporary board copy only: no paste on DNP pads, test pads marked exclude-from-BOM, zones filled. The old-layout outputs are removed by name.
+  - **Notes:** the BOM Notes column was dropped, as in PlantPal. Its content moved to ManufacturingInfo.txt (special notes).
+  - **READMEs:** production and root README updated to the new file names.
+  - **Copy run** (`scratch/t127/k2`) and checks (`scratch/t127/cmp_fab.py`):
+    - Plugin Gerbers against the verified kicad-cli set: F/In1/In2/B copper, masks, pastes, silkscreens and Edge.Cuts are identical line for line, apart from attribute and comment lines.
+    - Drill: the plugin writes inches. All 733 PTH and 8 NPTH hits plus the 4 routed USB-C slots match within 0.002 mm.
+    - User_Comments: only the 4 mounting-hole outlines (the plugin plots this layer; PlantPal's zip has it too).
+  - **CPL:** the same 303 placements, coordinates and rotations; UTF-8 with BOM, CRLF.
+  - **BOM:** 90 lines + DNP line, 303 parts.
+  - **PCBWay_bom.csv / positions:** 306 entries, including R26/R27/R403 with DNP=Yes (the plugin's behaviour).
+  - **IPC-356:** 271 nets.
+  - **Renders:** checked visually.
+  - **Installed on main:**
+    - Backup `hardware/kicad/backup/T127b_plantpal_pre/` (old production folder + old t86_fab.py).
+    - Main output identical to the copy (BOM, CPL and info byte-identical; Gerber zip identical apart from dates).
+    - Old files removed: gerbers/, drill/, linknode_*.
+  - Report #t127 updated. Not committed.
+
+## 2026-12-08 T128: J2 screw plug ships loose
+
+- Owner asked what J2 is; sent a figure (board render crop + LCSC photos of KF2EDGR header and KF2EDGK plug, scratch/t127/j2img/J2_what_it_is.png).
+- Owner 2026-12-08: "ship them loose". The plug (Kefa KF2EDGK-3.81-2P, LCSC C440858, stock 58,490, $0.1535 at 5) goes into the BOM as line `J2-PLUG`, qty 1 per board, type "Ship loose", description "SHIP LOOSE, DO NOT ASSEMBLE". Not in the CPL (no footprint).
+- Tools: lcsc_bom_info.json + C440858 (LCSC API, 2026-12-08); t86_fab.py writes the line before the DNP line and a ManufacturingInfo special note; production README updated.
+- Backup of the files before: scratch/t128/pre/.
+- Regenerated with t86_fab.py: BOM line 91 = J2-PLUG, DNP line now 92; ManufacturingInfo note added. Checked against scratch/t128/pre: CPL byte-identical; Gerber zip identical apart from date lines (17 files); iBOM identical; assembly PDFs/PNGs differ only as re-renders. Not committed.
