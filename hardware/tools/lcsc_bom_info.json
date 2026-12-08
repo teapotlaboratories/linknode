@@ -1,0 +1,628 @@
+{
+ "source": "LCSC product detail API (wmsc.lcsc.com/ftps/wm/product/detail), fetched 2026-12-07 (T127)",
+ "parts": {
+  "C307331": {
+   "brand": "Samsung Electro-Mechanics",
+   "mpn": "CL05B104KB54PNC",
+   "desc": "100nF ±10% 50V Ceramic Capacitor X7R 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C307331",
+   "fetched": "2026-12-07"
+  },
+  "C377773": {
+   "brand": "Samsung Electro-Mechanics",
+   "mpn": "CL21A225KBQNNNE",
+   "desc": "2.2uF ±10% 50V Ceramic Capacitor X5R 0805",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C377773",
+   "fetched": "2026-12-07"
+  },
+  "C440198": {
+   "brand": "muRata",
+   "mpn": "GRM21BR61H106KE43L",
+   "desc": "10uF ±10% 50V Ceramic Capacitor X5R 0805",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/8cca754305bc7d881114d4ba10b82bf2.pdf?productCode=C440198",
+   "fetched": "2026-12-07"
+  },
+  "C880605": {
+   "brand": "CCTC",
+   "mpn": "TCC0402X7R473K500AT",
+   "desc": "47nF ±10% 50V Ceramic Capacitor X7R 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/960fc76f20dcdbc93ff4d1e2164767dc.pdf?productCode=C880605",
+   "fetched": "2026-12-07"
+  },
+  "C277476": {
+   "brand": "YAGEO",
+   "mpn": "CC0603KRX5R7BB475",
+   "desc": "4.7uF ±10% 16V Ceramic Capacitor X5R 0603",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/5b3aae1e7925073bc9bd92db48d7aba2.pdf?productCode=C277476",
+   "fetched": "2026-12-07"
+  },
+  "C38898": {
+   "brand": "FH",
+   "mpn": "0603X106K100NT",
+   "desc": "10uF ±10% 10V Ceramic Capacitor X5R 0603",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C38898",
+   "fetched": "2026-12-07"
+  },
+  "C15850": {
+   "brand": "Samsung Electro-Mechanics",
+   "mpn": "CL21A106KAYNNNE",
+   "desc": "10uF ±10% 25V Ceramic Capacitor X5R 0805",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15850",
+   "fetched": "2026-12-07"
+  },
+  "C23630": {
+   "brand": "Samsung Electro-Mechanics",
+   "mpn": "CL10A225KO8NNNC",
+   "desc": "2.2uF ±10% 16V Ceramic Capacitor X5R 0603",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C23630",
+   "fetched": "2026-12-07"
+  },
+  "C1542": {
+   "brand": "FH",
+   "mpn": "0402B682K500NT",
+   "desc": "6.8nF ±10% 50V Ceramic Capacitor X7R 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C1542",
+   "fetched": "2026-12-07"
+  },
+  "C1555": {
+   "brand": "FH",
+   "mpn": "0402CG220J500NT",
+   "desc": "22pF ±5% 50V Ceramic Capacitor C0G 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C1555",
+   "fetched": "2026-12-07"
+  },
+  "C45783": {
+   "brand": "Samsung Electro-Mechanics",
+   "mpn": "CL21A226MAQNNNE",
+   "desc": "22uF ±20% 25V Ceramic Capacitor X5R 0805",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C45783",
+   "fetched": "2026-12-07"
+  },
+  "C15195": {
+   "brand": "Samsung Electro-Mechanics",
+   "mpn": "CL05B103KB5NNNC",
+   "desc": "10nF ±10% 50V Ceramic Capacitor X7R 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C15195",
+   "fetched": "2026-12-07"
+  },
+  "C1576": {
+   "brand": "FH",
+   "mpn": "0402CG6R8C500NT",
+   "desc": "6.8pF 50V Ceramic Capacitor C0G 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C1576",
+   "fetched": "2026-12-07"
+  },
+  "C192432": {
+   "brand": "FH",
+   "mpn": "0402B224K160NT",
+   "desc": "220nF ±10% 16V Ceramic Capacitor X7R 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C192432",
+   "fetched": "2026-12-07"
+  },
+  "C52923": {
+   "brand": "Samsung Electro-Mechanics",
+   "mpn": "CL05A105KA5NQNC",
+   "desc": "1uF ±10% 25V Ceramic Capacitor X5R 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C52923",
+   "fetched": "2026-12-07"
+  },
+  "C23733": {
+   "brand": "Samsung Electro-Mechanics",
+   "mpn": "CL05A475MP5NRNC",
+   "desc": "4.7uF ±20% 10V Ceramic Capacitor X5R 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C23733",
+   "fetched": "2026-12-07"
+  },
+  "C1549": {
+   "brand": "FH",
+   "mpn": "0402CG180J500NT",
+   "desc": "18pF ±5% 50V Ceramic Capacitor C0G 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C1549",
+   "fetched": "2026-12-07"
+  },
+  "C1523": {
+   "brand": "FH",
+   "mpn": "0402B102K500NT",
+   "desc": "1nF ±10% 50V Ceramic Capacitor X7R 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C1523",
+   "fetched": "2026-12-07"
+  },
+  "C59461": {
+   "brand": "Samsung Electro-Mechanics",
+   "mpn": "CL10A226MQ8NRNC",
+   "desc": "22uF ±20% 6.3V Ceramic Capacitor X5R 0603",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C59461",
+   "fetched": "2026-12-07"
+  },
+  "C1546": {
+   "brand": "FH",
+   "mpn": "0402CG101J500NT",
+   "desc": "100pF ±5% 50V Ceramic Capacitor C0G 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C1546",
+   "fetched": "2026-12-07"
+  },
+  "C1561": {
+   "brand": "FH",
+   "mpn": "0402CG2R7C500NT",
+   "desc": "2.7pF 50V Ceramic Capacitor C0G 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C1561",
+   "fetched": "2026-12-07"
+  },
+  "C1574": {
+   "brand": "FH",
+   "mpn": "0402CG5R6C500NT",
+   "desc": "5.6pF 50V Ceramic Capacitor C0G 0402",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf?productCode=C1574",
+   "fetched": "2026-12-07"
+  },
+  "C19077541": {
+   "brand": "R+O",
+   "mpn": "SMAJ24A",
+   "desc": "38.9VC Clamp 10.3A@10/1000us Ipp TVS DIODE DO-214AC(SMA)",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/f3d2c9df3269749880b305befd579c39.pdf?productCode=C19077541",
+   "fetched": "2026-12-07"
+  },
+  "C2286": {
+   "brand": "Hubei KENTO Elec",
+   "mpn": "KT-0603R",
+   "desc": "Red 645nm LED Indication - Discrete 2.4V 0603",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/011ec3e8cb1e825f6961d29bc4db4c7a.pdf?productCode=C2286",
+   "fetched": "2026-12-07"
+  },
+  "C2891780": {
+   "brand": "YONGYUTAI",
+   "mpn": "BZT52C12",
+   "desc": "Zener Diode Independent 12V 500mW Surface Mount SOD-123",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0d3a818ca6dd0c435d315710b9407515.pdf?productCode=C2891780",
+   "fetched": "2026-12-07"
+  },
+  "C173431": {
+   "brand": "MDD(Microdiode Semiconductor)",
+   "mpn": "BZT52C10",
+   "desc": "Zener Diode Independent 10V 500mW Surface Mount SOD-123",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/61190d79e0f948958471ae8476bcd111.pdf?productCode=C173431",
+   "fetched": "2026-12-07"
+  },
+  "C76891": {
+   "brand": "muRata",
+   "mpn": "BLM15PD121SN1D",
+   "desc": "120Ω@100MHz 1 Line Ferrite Bead 0402 1.3A 90mΩ",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/f85b01b3a1a015a5ec4a9f03876e0063.pdf?productCode=C76891",
+   "fetched": "2026-12-07"
+  },
+  "C165948": {
+   "brand": "Korean Hroparts Elec",
+   "mpn": "TYPE-C-31-M-12",
+   "desc": "USB-C (USB TYPE-C) Receptacle Connector 16 Position Surface Mount",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948",
+   "fetched": "2026-12-07"
+  },
+  "C441182": {
+   "brand": "Cixi Kefa Elec",
+   "mpn": "KF2EDGR-3.81-2P",
+   "desc": "2 Position Board Side/Socket - Closed 3.81mm Pitch Right-Angle Pin",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/11686e49efb193cb1c7cfe22ba6039ad.pdf?productCode=C441182",
+   "fetched": "2026-12-07"
+  },
+  "C157931": {
+   "brand": "JST",
+   "mpn": "S2B-XH-A(LF)(SN)",
+   "desc": "Connector Header 2 position 2.5mm Pitch 3A Right Angle -25℃~+85℃",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/51bbcb0476af7caf7f697437212da775.pdf?productCode=C157931",
+   "fetched": "2026-12-07"
+  },
+  "C173752": {
+   "brand": "JST",
+   "mpn": "S2B-PH-K-S(LF)(SN)",
+   "desc": "Connector Header 2 position 2mm Pitch 2A Right Angle -25℃~+85℃",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/6c6fce4367275d84ec6a99bf09f1250f.pdf?productCode=C173752",
+   "fetched": "2026-12-07"
+  },
+  "C88374": {
+   "brand": "HRS",
+   "mpn": "U.FL-R-SMT-1(80)",
+   "desc": "Connector Receptacle IPEX Male Pin 50Ω Surface Mount",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/ade8681cf25347ad817fa65440db6a2c.pdf?productCode=C88374",
+   "fetched": "2026-12-07"
+  },
+  "C393941": {
+   "brand": "SHOU HAN",
+   "mpn": "TF PUSH",
+   "desc": "Micro SD card (TF card) Connector and Ejector Push-Push Surface Mount",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/dc83ceb7bc09989eab2815b685da60e4.pdf?productCode=C393941",
+   "fetched": "2026-12-07"
+  },
+  "C11092": {
+   "brand": "JUSHUO",
+   "mpn": "AFC07-S24ECC-00",
+   "desc": "FFC/FPC Connector 24 Position 0.5mm Pitch Top Contact Surface Mount, Right Angle",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/93c085d9b9b74e9ba64fc7ed436b255b.pdf?productCode=C11092",
+   "fetched": "2026-12-07"
+  },
+  "C602029": {
+   "brand": "cjiang",
+   "mpn": "FHD4020S-2R2MT",
+   "desc": "4.8A 2.2uH ±20% 7.5A 46mΩ SMD,4x4mm Fixed Inductors RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/895b2de440259a112d2e51bc5015ac76.pdf?productCode=C602029",
+   "fetched": "2026-12-07"
+  },
+  "C22471111": {
+   "brand": "XR",
+   "mpn": "XRIM252012S2R2MBCA",
+   "desc": "3A 2.2uH ±20% 55mΩ 3.8A Molded inductor 1008 Fixed Inductors ",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/52dddbe5ca02cf78d9f1109596ae5b7b.pdf?productCode=C22471111",
+   "fetched": "2026-12-07"
+  },
+  "C395068": {
+   "brand": "FH",
+   "mpn": "VHF100505HQ47NJT",
+   "desc": "47nH ±5% 0402 Fixed Inductors RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/1207972738ba6e1183e8478657da9085.pdf?productCode=C395068",
+   "fetched": "2026-12-07"
+  },
+  "C84404": {
+   "brand": "muRata",
+   "mpn": "LQW15AN8N2G00D",
+   "desc": "540mA 8.2nH ±2% 140mΩ Unshielded Inductor 0402 Fixed Inductors RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/222d5d05b1fe4dd69d8d4924c7bb7163.pdf?productCode=C84404",
+   "fetched": "2026-12-07"
+  },
+  "C20917": {
+   "brand": "AOS",
+   "mpn": "AO3400A",
+   "desc": "N-Channel 30V Surface Mount SOT-23-3L",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/130876b936da464599428c58fd8de8f6.pdf?productCode=C20917",
+   "fetched": "2026-12-07"
+  },
+  "C2681218": {
+   "brand": "UMW",
+   "mpn": "SI2318A",
+   "desc": "N-Channel 40V 5.6A 2.1W Surface Mount SOT-23",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/05de1d952250cce68f35206d6e03d06d.pdf?productCode=C2681218",
+   "fetched": "2026-12-07"
+  },
+  "C908265": {
+   "brand": "FUXINSEMI",
+   "mpn": "FS8205A",
+   "desc": "N-Channel Array 20V 6A 1.5W Surface Mount SOT-23-6L",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/5d5d336ed528176185784e3faf8fb551.pdf?productCode=C908265",
+   "fetched": "2026-12-07"
+  },
+  "C15127": {
+   "brand": "AOS",
+   "mpn": "AO3401A",
+   "desc": "30V 4A Surface Mount SOT-23",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/fee353dd1e9e0bc90b295f14f381aa4c.pdf?productCode=C15127",
+   "fetched": "2026-12-07"
+  },
+  "C8545": {
+   "brand": "JSCJ",
+   "mpn": "2N7002",
+   "desc": "N-Channel 60V 115mA 0.225W Surface Mount SOT-23",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/a141b8bd86b14475955ac8c4d3eea0a8.pdf?productCode=C8545",
+   "fetched": "2026-12-07"
+  },
+  "C2906299": {
+   "brand": "Winsok Semicon",
+   "mpn": "WST2319",
+   "desc": "P-Channel 40V 6A 1.4W Surface Mount SOT-23-3L",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/71f66c4272ead7ba22580b3807b7b9be.pdf?productCode=C2906299",
+   "fetched": "2026-12-07"
+  },
+  "C25905": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF5101TCE",
+   "desc": "5.1kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25905",
+   "fetched": "2026-12-07"
+  },
+  "C22977": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0603WAF200KT5E",
+   "desc": "2Ω ±1% 100mW 0603 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22977",
+   "fetched": "2026-12-07"
+  },
+  "C25076": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF1000TCE",
+   "desc": "100Ω ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25076",
+   "fetched": "2026-12-07"
+  },
+  "C25744": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF1002TCE",
+   "desc": "10kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25744",
+   "fetched": "2026-12-07"
+  },
+  "C25900": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF4701TCE",
+   "desc": "4.7kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25900",
+   "fetched": "2026-12-07"
+  },
+  "C11631": {
+   "brand": "RALEC",
+   "mpn": "RTT025231FTH",
+   "desc": "5.23kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/3d470e0637e571efd399bafc5121c254.pdf?productCode=C11631",
+   "fetched": "2026-12-07"
+  },
+  "C2076806": {
+   "brand": "PANASONIC",
+   "mpn": "ERJ2RKF3012X",
+   "desc": "30.1kΩ ±1% 100mW 0402 Thick Film Resistor AEC-Q200",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/e720f0c2b9774fa78e84999f6a9cef69.pdf?productCode=C2076806",
+   "fetched": "2026-12-07"
+  },
+  "C25879": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF2201TCE",
+   "desc": "2.2kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25879",
+   "fetched": "2026-12-07"
+  },
+  "C11702": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF1001TCE",
+   "desc": "1kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C11702",
+   "fetched": "2026-12-07"
+  },
+  "C25777": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF3163TCE",
+   "desc": "316kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25777",
+   "fetched": "2026-12-07"
+  },
+  "C25760": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF1803TCE",
+   "desc": "180kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25760",
+   "fetched": "2026-12-07"
+  },
+  "C25741": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF1003TCE",
+   "desc": "100kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25741",
+   "fetched": "2026-12-07"
+  },
+  "C276278": {
+   "brand": "YAGEO",
+   "mpn": "RC0402FR-078K06L",
+   "desc": "8.06kΩ 62.5mW 50V Thick Film Resistor ±100ppm/℃ ±1% 0402 Chip Resistor - Surface Mount RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf?productCode=C276278",
+   "fetched": "2026-12-07"
+  },
+  "C17168": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF0000TCE",
+   "desc": "0Ω ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17168",
+   "fetched": "2026-12-07"
+  },
+  "C477682": {
+   "brand": "YAGEO",
+   "mpn": "RC0402FR-07294RL",
+   "desc": "62.5mW 294Ω 50V Thick Film Resistor ±100ppm/℃ ±1% 0402 Chip Resistor - Surface Mount RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf?productCode=C477682",
+   "fetched": "2026-12-07"
+  },
+  "C25794": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF5102TCE",
+   "desc": "51kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25794",
+   "fetched": "2026-12-07"
+  },
+  "C36777": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF1243TCE",
+   "desc": "124kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C36777",
+   "fetched": "2026-12-07"
+  },
+  "C25764": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF2003TCE",
+   "desc": "200kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25764",
+   "fetched": "2026-12-07"
+  },
+  "C27009": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF4533TCE",
+   "desc": "453kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C27009",
+   "fetched": "2026-12-07"
+  },
+  "C25787": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF4323TCE",
+   "desc": "432kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25787",
+   "fetched": "2026-12-07"
+  },
+  "C423127": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF8873TCE",
+   "desc": "887kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C423127",
+   "fetched": "2026-12-07"
+  },
+  "C25092": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF220JTCE",
+   "desc": "22Ω ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25092",
+   "fetched": "2026-12-07"
+  },
+  "C26083": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF1004TCE",
+   "desc": "1MΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C26083",
+   "fetched": "2026-12-07"
+  },
+  "C25756": {
+   "brand": "UNI-ROYAL",
+   "mpn": "0402WGF1502TCE",
+   "desc": "15kΩ ±1% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25756",
+   "fetched": "2026-12-07"
+  },
+  "C2906903": {
+   "brand": "FOJAN",
+   "mpn": "FRC0402J2R2 TS",
+   "desc": "2.2Ω ±5% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/10b101aabc31b8d52f24ab595abb1b9f.pdf?productCode=C2906903",
+   "fetched": "2026-12-07"
+  },
+  "C2906901": {
+   "brand": "FOJAN",
+   "mpn": "FRC0402J1R0 TS",
+   "desc": "1Ω ±5% 62.5mW 0402 Thick Film Resistor",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/10b101aabc31b8d52f24ab595abb1b9f.pdf?productCode=C2906901",
+   "fetched": "2026-12-07"
+  },
+  "C114755": {
+   "brand": "YAGEO",
+   "mpn": "RC0402FR-07240RL",
+   "desc": "240Ω 62.5mW 50V Thick Film Resistor ±100ppm/℃ ±1% 0402 Chip Resistor - Surface Mount RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf?productCode=C114755",
+   "fetched": "2026-12-07"
+  },
+  "C97819": {
+   "brand": "YAGEO",
+   "mpn": "RC0402FR-076K04L",
+   "desc": "6.04kΩ 62.5mW 50V Thick Film Resistor ±100ppm/℃ ±1% 0402 Chip Resistor - Surface Mount RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/b426be3ce22c6de3e0c3a2248e49159e.pdf?productCode=C97819",
+   "fetched": "2026-12-07"
+  },
+  "C25725": {
+   "brand": "UNI-ROYAL",
+   "mpn": "4D02WGJ0103TCE",
+   "desc": "10kΩ ±5% 62.5mW 0402x4 Resistor Networks, Arrays",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/27ea7f29d169b3fd0e42802e546ced43.pdf?productCode=C25725",
+   "fetched": "2026-12-07"
+  },
+  "C318884": {
+   "brand": "XKB Connection",
+   "mpn": "TS-1187A-B-A-B",
+   "desc": "Tactile Switch SPST 160gf 1.5mm 5.1mm x 5.1mm Surface Mount",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
+   "fetched": "2026-12-07"
+  },
+  "C2827654": {
+   "brand": "TECH PUBLIC",
+   "mpn": "USBLC6-2SC6",
+   "desc": "12VC Clamp 6A Ipp ESD DIODE SOT-23-6",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/fc4eb899b8e4021ee1843f8c3ea5a928.pdf?productCode=C2827654",
+   "fetched": "2026-12-07"
+  },
+  "C2876593": {
+   "brand": "TI",
+   "mpn": "BQ25798RQMR",
+   "desc": "Battery Charging IC Lithium Battery QFN-29(4x4)",
+   "pdf": "https://www.ti.com/cn/lit/ds/symlink/bq25798.pdf",
+   "fetched": "2026-12-07"
+  },
+  "C351410": {
+   "brand": "PUOLOP",
+   "mpn": "DW01A",
+   "desc": "Lithium Battery SOT-23-6L Battery Management RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0d2b2b5e8d1207bf276387cb4ff3a495.pdf?productCode=C351410",
+   "fetched": "2026-12-07"
+  },
+  "C165129": {
+   "brand": "TI",
+   "mpn": "TPS61089RNRR",
+   "desc": "2.2MHz Boost Adjustable 4.5V~12.6V 7A VQFN-11-HR-EP(2x2.5) Voltage Regulators - DC DC Switching Regulators RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/d91bfd082fd79f0ee00f271b81efb90f.pdf?productCode=C165129",
+   "fetched": "2026-12-07"
+  },
+  "C141836": {
+   "brand": "TI",
+   "mpn": "TLV62569DBVR",
+   "desc": "1.5MHz Step-down type Adjustable 600mV~5.5V 2A SOT-23-5 Voltage Regulators - DC DC Switching Regulators RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/17b330e62cea45956cc310f229e6bb45.pdf?productCode=C141836",
+   "fetched": "2026-12-07"
+  },
+  "C49233943": {
+   "brand": "ZHONGKEWEI",
+   "mpn": "ATGM336H-5NR32-G",
+   "desc": "2.5m UART -148dBm 1.8V~3.6V SMD,10x9.6mm RF Receivers RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/16c9972c2eb2f9c3a2b7299045a6834f.pdf?productCode=C49233943",
+   "fetched": "2026-12-07"
+  },
+  "C82942": {
+   "brand": "MICRONE",
+   "mpn": "ME6211C33M5G-N",
+   "desc": "3.3V Positive Fixed SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/d15331d096a848ac81a26b001a32d4e3.pdf?productCode=C82942",
+   "fetched": "2026-12-07"
+  },
+  "C5446": {
+   "brand": "TOREX",
+   "mpn": "XC6206P332MR-G",
+   "desc": "3.3V Positive Fixed SOT-23-3L Voltage Regulators - Linear, Low Drop Out (LDO) Regulators RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/221c990eb3a74b8a8233f22168ce0d59.pdf?productCode=C5446",
+   "fetched": "2026-12-07"
+  },
+  "C57474": {
+   "brand": "onsemi",
+   "mpn": "LM2903DR2G",
+   "desc": "2 400uA 2mV SOIC-8 Comparators RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/723be47130548e1726a4514b1744bc71.pdf?productCode=C57474",
+   "fetched": "2026-12-07"
+  },
+  "C545558": {
+   "brand": "UMW",
+   "mpn": "TL432 0.5%",
+   "desc": "1.25V ±0.5% 50mA Adjustable SOT-23-3 Voltage Reference RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/7cd410c07928c652cbf5677fdfb46ecf.pdf?productCode=C545558",
+   "fetched": "2026-12-07"
+  },
+  "C5328706": {
+   "brand": "Rockchip",
+   "mpn": "RV1106G3",
+   "desc": "ARM Cortex-A7 32 Bit QFN-128(12.3x12.3) Microcontrollers RoHS",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/8dc02a624f68a139ee5d3819a355348e.pdf?productCode=C5328706",
+   "fetched": "2026-12-07"
+  },
+  "C22390021": {
+   "brand": "DOWO",
+   "mpn": "TPD4E05U06DQAR",
+   "desc": "15VC Clamp TVS DIODE DFN2510-10L",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/0c15d1c4b149ef029b0347bbd38767df.pdf?productCode=C22390021",
+   "fetched": "2026-12-07"
+  },
+  "C54951857": {
+   "brand": "ESPRESSIF",
+   "mpn": "ESP32-C5-WROOM-1U-N16R8-V1.2",
+   "desc": "SMD,21.2x18mm RF Transceiver Modules and Modems ",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/7aba55206f9d0c0cb84e4266309ebd05.pdf?productCode=C54951857",
+   "fetched": "2026-12-07"
+  },
+  "C368741": {
+   "brand": "KYX",
+   "mpn": "K3A240001210",
+   "desc": "Crystal 24MHz ±10ppm 12pF 40Ω SMD3225-4P",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/fa43630579cf076e9fa1a0da23136f3c.pdf?productCode=C368741",
+   "fetched": "2026-12-07"
+  },
+  "C32346": {
+   "brand": "EPSON",
+   "mpn": "Q13FC13500004",
+   "desc": "Crystal 32.768kHz ±20ppm 12.5pF 70kΩ SMD3215-2P",
+   "pdf": "https://datasheet.lcsc.com/datasheet/pdf/d4d1bd2e87b2e72a8e8e7fe7d590f4c0.pdf?productCode=C32346",
+   "fetched": "2026-12-07"
+  }
+ }
+}

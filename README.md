@@ -370,13 +370,13 @@ Estimated cost per board (LCSC part prices and PCBWay instant quotes, December 2
 | 50 | ≈ $45 | $3.31 | $19.66 | **≈ $68** |
 | 100 | ≈ $44 | $2.19 | $10.52 | **≈ $57** |
 
-The RV1106G3 is about half of the parts cost. The HT-HC01 V2 is not stocked by LCSC: it is bought from Heltec and
-consigned to the assembler.
+The RV1106G3 is about half of the parts cost. The HT-HC01 V2 is not stocked by LCSC: the assembler buys it from Heltec
+(the link is in the BOM).
 
 ## Bill of materials
 
-Full BOM: [`hardware/kicad/production/linknode_bom_pcbway.csv`](hardware/kicad/production/linknode_bom_pcbway.csv)
-(90 lines, every line with an LCSC part number). Datasheets index: [`hardware/datasheets`](hardware/datasheets/README.md).
+Full BOM: [`hardware/kicad/production/TeapotlabsLinknode_BOM.csv`](hardware/kicad/production/TeapotlabsLinknode_BOM.csv)
+(90 lines plus a DNP line; every part with a distributor, product link and datasheet: LCSC, and Heltec for the HaLow module). Datasheets index: [`hardware/datasheets`](hardware/datasheets/README.md).
 
 | Part | Function | LCSC |
 |---|---|---|
